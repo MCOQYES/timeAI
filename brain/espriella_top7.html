@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top 7 Defectos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0d0d0d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Libre Baskerville', Georgia, serif;
+  }
+
+  .card {
+    width: 680px;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* diagonal accent stripe */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #c8102e 0%, #f5a623 50%, #c8102e 100%);
+  }
+
+  .header {
+    padding: 28px 36px 20px;
+    border-bottom: 1px solid #222;
+    position: relative;
+  }
+
+  .label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #c8102e;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 46px;
+    line-height: 1;
+    color: #f0ece4;
+    letter-spacing: 2px;
+  }
+
+  .title span {
+    color: #c8102e;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: #666;
+    margin-top: 8px;
+    font-style: italic;
+    letter-spacing: 0.3px;
+  }
+
+  .tiger-badge {
+    position: absolute;
+    right: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 48px;
+    opacity: 0.15;
+  }
+
+  .rows {
+    padding: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    border-bottom: 1px solid #1c1c1c;
+    transition: background 0.2s;
+  }
+
+  .row:last-child { border-bottom: none; }
+
+  .row:nth-child(odd) { background: #111; }
+  .row:nth-child(even) { background: #131313; }
+
+  .num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: #c8102e;
+    border-right: 1px solid #1e1e1e;
+    opacity: 0.85;
+    padding: 14px 0;
+  }
+
+  .content {
+    padding: 14px 20px 14px 18px;
+  }
+
+  .defecto {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    color: #f0ece4;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .desc {
+    font-size: 11.5px;
+    color: #888;
+    line-height: 1.55;
+    font-style: italic;
+  }
+
+  .desc em {
+    color: #aaa;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .footer {
+    padding: 14px 36px;
+    border-top: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0d0d0d;
+  }
+
+  .source {
+    font-size: 10px;
+    color: #3a3a3a;
+    letter-spacing: 1px;
+    font-style: italic;
+  }
+
+  .date {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #3a3a3a;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="label">Radiografía política · Colombia 2026</div>
+    <div class="title">TOP 7 DEFECTOS DE<br><span>DE LA ESPRIELLA</span></div>
+    <div class="subtitle">El Tigre bajo la lupa · Candidato presidencial · Defensores de la Patria</div>
+    <div class="tiger-badge">🐯</div>
+  </div>
+
+  <div class="rows">
+
+    <div class="row">
+      <div class="num">1</div>
+      <div class="content">
+        <div class="defecto">Arrogancia & condescendencia</div>
+        <div class="desc">Su trato a periodistas fue calificado como <em>mansplaining</em> clásico: intentar verse enorme humillando a quienes lo cuestionan.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="num">2</div>
+      <div class="content">
+        <div class="defecto">Machismo documentado</div>
+        <div class="desc">Criticado por comentarios sexistas en campaña. Ante las acusaciones, <em>contraatacó sin disculpas</em>, llamándolas "cortina de humo".</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="num">3</div>
+      <div class="content">
+        <div class="defecto">Clientes profundamente cuestionables</div>
+        <div class="desc">Defendió a <em>Álex Saab</em> (señalado testaferro de Maduro) y a <em>David Murcia Guzmán</em>, condenado por la mayor estafa piramidal de Colombia.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="num">4</div>
+      <div class="content">
+        <div class="defecto">Populismo sin sustancia</div>
+        <div class="desc">Retórica de ultraderecha basada en <em>polarización calculada</em>. Un extremo construido para contrarrestar otro, sin propuesta de fondo.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="num">5</div>
+      <div class="content">
+        <div class="defecto">Incapacidad de autocrítica</div>
+        <div class="desc">Candidatos como Fajardo, Paloma Valencia y Cepeda lo llamaron <em>"intolerante" y "misógino"</em>. Su respuesta: atacar rivales, nunca reflexionar.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="num">6</div>
+      <div class="content">
+        <div class="defecto">Contradicciones flagrantes</div>
+        <div class="desc">Juró <em>múltiples veces</em> que no entraría a la política. Predica ética pública defendiendo figuras acusadas de los peores delitos económicos.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="num">7</div>
+      <div class="content">
+        <div class="defecto">Frivolidad electoral</div>
+        <div class="desc">En campaña presidencial mostró su foto diciendo: <em>"con esa foto me gané votos del electorado femenino"</em>. El voto femenino reducido a atractivo físico.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="source">Fuentes: Infobae · El Espectador · CNN en Español · EFE · Pulzo</div>
+    <div class="date">Junio 2026</div>
+  </div>
+</div>
+</body>
+</html>
