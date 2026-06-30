@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Sendero del Dharma · Guía de Budismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14110D;
+    --ink-deep:#0C0A07;
+    --panel:#1C1812;
+    --panel-soft:#221C14;
+    --gold:#C9A227;
+    --gold-bright:#E8C468;
+    --saffron:#C9763B;
+    --ivory:#F3ECDF;
+    --muted:#A89C82;
+    --line:rgba(201,162,39,0.22);
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:var(--sans);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold); color:var(--ink-deep);}
+
+  /* ---------- LANG TOGGLE ---------- */
+  [data-i18n]{ }
+  body.lang-en [data-lang="es"]{display:none !important;}
+  body:not(.lang-en) [data-lang="en"]{display:none !important;}
+
+  .lang-switch{
+    position:fixed; top:22px; right:22px; z-index:200;
+    display:flex; background:rgba(20,17,13,0.7);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--line);
+    border-radius:999px; padding:4px;
+    font-family:var(--mono); font-size:12px; letter-spacing:0.05em;
+  }
+  .lang-switch button{
+    border:none; background:transparent; color:var(--muted);
+    padding:7px 14px; border-radius:999px; cursor:pointer;
+    transition:all .35s ease; font-family:var(--mono); font-size:12px;
+  }
+  .lang-switch button.active{ background:var(--gold); color:var(--ink-deep); font-weight:600;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:flex-end;
+    overflow:hidden; padding:0 6vw 8vh;
+    background:var(--ink-deep);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:url('buddha.jpg');
+    background-size:cover; background-position:center 18%;
+    opacity:0.62;
+    filter:saturate(1.05) contrast(1.05);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(12,10,7,0.15) 0%, rgba(12,10,7,0.55) 55%, var(--ink-deep) 96%),
+      radial-gradient(ellipse at 50% 15%, rgba(232,196,104,0.18), transparent 60%);
+  }
+  .hero-content{ position:relative; z-index:2; max-width:880px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold-bright); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:24px; height:1px; background:var(--gold-bright); display:inline-block;}
+  h1.hero-title{
+    font-family:var(--serif); font-weight:500; font-style:italic;
+    font-size:clamp(2.6rem, 7vw, 5.4rem);
+    line-height:0.98; margin:0 0 22px; color:var(--ivory);
+    letter-spacing:-0.01em;
+  }
+  .hero-sub{
+    font-size:clamp(1rem,1.6vw,1.2rem); color:var(--muted); max-width:560px; font-weight:400;
+  }
+  .scroll-cue{
+    position:absolute; bottom:36px; left:6vw; z-index:2;
+    font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:0.15em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--gold), transparent); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+  /* ---------- LAYOUT ---------- */
+  main{ max-width:880px; margin:0 auto; padding:0 6vw; }
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  .section-head{ margin-bottom:48px; }
+  .section-num{
+    font-family:var(--mono); font-size:12px; color:var(--gold); letter-spacing:0.15em;
+    display:block; margin-bottom:14px;
+  }
+  h2{
+    font-family:var(--serif); font-weight:500; font-size:clamp(1.9rem,4vw,2.7rem);
+    margin:0 0 8px; color:var(--ivory); letter-spacing:-0.01em;
+  }
+  .section-intro{ color:var(--muted); font-size:1.02rem; max-width:620px; margin-top:10px;}
+
+  h3{
+    font-family:var(--serif); font-weight:500; font-size:1.45rem; color:var(--gold-bright);
+    margin:0 0 14px; font-style:italic;
+  }
+  p{ margin:0 0 18px; font-size:1.01rem; color:#DCD4C2; }
+  .block{ margin-bottom:44px; }
+  .block:last-child{ margin-bottom:0; }
+
+  strong{ color:var(--ivory); font-weight:600; }
+  em.term{ font-style:italic; color:var(--gold-bright); font-weight:500; }
+
+  .quote{
+    font-family:var(--serif); font-style:italic; font-size:1.5rem; line-height:1.5;
+    color:var(--gold-bright); border-left:2px solid var(--gold);
+    padding-left:28px; margin:36px 0;
+  }
+  .quote cite{ display:block; font-family:var(--mono); font-style:normal; font-size:12px;
+    color:var(--muted); margin-top:14px; letter-spacing:0.05em;}
+
+  /* card grid for cosmogonia */
+  .card-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    padding:28px 24px; position:relative; overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; top:0; left:0; width:100%; height:3px;
+    background:linear-gradient(90deg, var(--gold), transparent);
+  }
+  .card h4{
+    font-family:var(--serif); font-style:italic; font-weight:500; color:var(--gold-bright);
+    font-size:1.25rem; margin:0 0 12px;
+  }
+  .card p{ font-size:0.93rem; color:var(--muted); margin-bottom:0; }
+
+  /* 4 noble truths */
+  .truths{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:32px;}
+  .truth{
+    border:1px solid var(--line); border-radius:6px; padding:24px;
+    background:linear-gradient(160deg, var(--panel-soft), transparent);
+  }
+  .truth .tn{ font-family:var(--mono); font-size:11px; color:var(--gold); letter-spacing:0.1em;}
+  .truth h4{ font-family:var(--serif); font-style:italic; color:var(--ivory); font-size:1.2rem; margin:8px 0 10px; font-weight:500;}
+  .truth p{ font-size:0.92rem; color:var(--muted); margin:0;}
+
+  /* attributes tags */
+  .tags{ display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 8px;}
+  .tag{
+    font-family:var(--mono); font-size:11.5px; color:var(--gold-bright);
+    border:1px solid var(--line); padding:7px 13px; border-radius:999px; letter-spacing:0.03em;
+  }
+
+  /* ---------- EIGHTFOLD PATH vs OBSTACLES (signature section) ---------- */
+  .wheel-wrap{ display:flex; align-items:center; gap:18px; margin-bottom:8px;}
+  .wheel-wrap svg{ width:38px; height:38px; flex-shrink:0;}
+
+  .path-groups{ display:flex; flex-direction:column; gap:28px; margin-top:36px;}
+  .path-group-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--saffron); margin-bottom:16px; display:block;
+  }
+  .path-row{
+    display:grid; grid-template-columns:46px 1fr; gap:18px; align-items:start;
+    padding:18px 0; border-top:1px dashed var(--line);
+  }
+  .path-row:first-of-type{ border-top:none; padding-top:0; }
+  .spoke{
+    width:38px; height:38px; border-radius:50%; border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:13px; color:var(--gold-bright); flex-shrink:0;
+  }
+  .path-row h4{ font-family:var(--serif); font-style:italic; font-weight:500; color:var(--ivory); font-size:1.08rem; margin:0 0 6px;}
+  .path-row p{ font-size:0.93rem; color:var(--muted); margin:0;}
+
+  /* obstacles - water ripple cards */
+  .obstacles{ margin-top:60px; }
+  .ripple-divider{ width:100%; height:30px; margin-bottom:40px; opacity:0.5;}
+  .obstacle{
+    display:grid; grid-template-columns:1fr 200px; gap:24px; align-items:center;
+    padding:22px 0; border-top:1px solid var(--line);
+  }
+  .obstacle:last-child{ border-bottom:1px solid var(--line);}
+  .obstacle h4{ font-family:var(--serif); font-style:italic; color:var(--gold-bright); font-size:1.1rem; margin:0 0 6px; font-weight:500;}
+  .obstacle p{ font-size:0.91rem; color:var(--muted); margin:0;}
+  .water-tag{
+    font-family:var(--mono); font-size:11px; color:var(--ink); background:var(--gold);
+    padding:9px 14px; border-radius:4px; text-align:center; letter-spacing:0.02em;
+    justify-self:end;
+  }
+
+  /* protocol steps */
+  .protocol{ counter-reset:step; margin-top:30px; }
+  .step{
+    position:relative; padding:24px 0 24px 56px; border-top:1px solid var(--line);
+  }
+  .step:first-child{ border-top:none; }
+  .step::before{
+    counter-increment:step; content:counter(step);
+    position:absolute; left:0; top:24px;
+    font-family:var(--serif); font-style:italic; font-size:1.8rem; color:var(--gold); font-weight:500;
+    width:40px;
+  }
+  .step h4{ font-family:var(--serif); font-style:italic; color:var(--ivory); font-size:1.1rem; margin:0 0 8px; font-weight:500;}
+  .step p{ font-size:0.93rem; color:var(--muted); margin:0;}
+  .step .metaphor{ font-style:italic; color:var(--saffron); }
+
+  /* lucid presence box */
+  .presence-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    padding:32px; margin-top:30px;
+  }
+  .presence-box ul{ margin:0; padding-left:0; list-style:none; }
+  .presence-box li{
+    padding:12px 0 12px 26px; position:relative; font-size:0.95rem; color:#DCD4C2;
+    border-top:1px dashed var(--line);
+  }
+  .presence-box li:first-child{ border-top:none; }
+  .presence-box li::before{ content:"◆"; position:absolute; left:0; top:13px; font-size:9px; color:var(--gold); }
+
+  /* footer */
+  footer{
+    text-align:center; padding:90px 6vw 60px; position:relative;
+  }
+  footer .quote{ margin:0 auto 30px; max-width:600px; border:none; padding:0; text-align:center; font-size:1.7rem;}
+  footer .quote cite{ margin-top:18px; }
+  .footer-mark{ font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:0.1em; margin-top:40px;}
+
+  /* responsive */
+  @media (max-width:760px){
+    .card-grid{ grid-template-columns:1fr; }
+    .truths{ grid-template-columns:1fr; }
+    .obstacle{ grid-template-columns:1fr; gap:10px; }
+    .water-tag{ justify-self:start; }
+    section{ padding:64px 0; }
+    .hero{ padding:0 6vw 7vh; align-items:flex-end;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .scroll-cue .line{ animation:none; }
+  }
+
+  a.skip-target{ position:absolute; top:-999px; }
+  :focus-visible{ outline:2px solid var(--gold-bright); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="Selector de idioma / Language selector">
+  <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+  <button id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="border-bottom:none; padding-top:0;">
+  <div class="hero-content">
+    <span class="eyebrow">
+      <span data-lang="es">Guía rápida de consulta</span>
+      <span data-lang="en">A quick-reference guide</span>
+    </span>
+    <h1 class="hero-title">
+      <span data-lang="es">El Sendero<br>del Dharma</span>
+      <span data-lang="en">The Path<br>of Dharma</span>
+    </h1>
+    <p class="hero-sub">
+      <span data-lang="es">Origen, cosmogonía y práctica del Budismo — de la vida de Siddhartha Gautama al protocolo mental contra el sufrimiento.</span>
+      <span data-lang="en">Origins, cosmology, and practice of Buddhism — from the life of Siddhartha Gautama to the mental protocol against suffering.</span>
+    </p>
+  </div>
+  <div class="scroll-cue">
+    <span class="line"></span>
+    <span data-lang="es">DESCENDER</span>
+    <span data-lang="en">SCROLL</span>
+  </div>
+</section>
+
+<main>
+
+<!-- ============ 1. ORIGEN SIMBÓLICO Y VIDA DE BUDA ============ -->
+<section id="origen">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2><span data-lang="es">El origen simbólico y la vida de Buda</span><span data-lang="en">Symbolic origin and the life of the Buddha</span></h2>
+  </div>
+
+  <div class="block">
+    <h3><span data-lang="es">Simbología del tejado</span><span data-lang="en">Rooftop symbolism</span></h3>
+    <p data-lang="es">Los dos ciervos —macho y hembra— que coronan muchos templos encarnan a los discípulos escuchando en perfecta paz y armonía; conmemoran el Parque de los Ciervos en Sarnath, donde Buda dio su primer sermón. La "barquita" entre ellos es en realidad la <em class="term">Rueda del Dharma (Dharmachakra)</em>, cuyos ocho radios representan el Noble Camino Óctuple, asentado sobre la pureza de un loto.</p>
+    <p data-lang="en">The two deer — male and female — that crown many temple roofs embody the disciples listening in perfect peace and harmony; they commemorate the Deer Park in Sarnath, where the Buddha gave his first sermon. The small "boat" shape between them is in fact the <em class="term">Wheel of Dharma (Dharmachakra)</em>, whose eight spokes represent the Noble Eightfold Path, resting on the purity of a lotus.</p>
+  </div>
+
+  <div class="block">
+    <h3><span data-lang="es">De príncipe a asceta</span><span data-lang="en">From prince to ascetic</span></h3>
+    <p data-lang="es">Siddhartha Gautama nació rodeado de una opulencia artificial. A los 29 años experimentó <strong>los Cuatro Encuentros</strong> fuera del palacio: la vejez (un anciano), la enfermedad (un enfermo agonizante), la muerte (un cadáver) y la búsqueda de paz (un asceta errante). Esto provocó su renuncia radical. Tras seis años de ascetismo e inanición extrema, descubrió el <em class="term">Camino Medio</em> al aceptar el tazón de arroz con leche ofrecido por Sujata, comprendiendo que el cuerpo necesita salud para liberar la mente.</p>
+    <p data-lang="en">Siddhartha Gautama was born into an artificial opulence. At 29, he experienced <strong>the Four Encounters</strong> outside the palace walls: old age (an elderly man), sickness (a dying man), death (a corpse), and the search for peace (a wandering ascetic). This provoked his radical renunciation. After six years of asceticism and extreme starvation, he discovered the <em class="term">Middle Way</em> upon accepting a bowl of rice milk offered by Sujata, understanding that the body needs health in order to free the mind.</p>
+  </div>
+
+  <div class="block">
+    <h3><span data-lang="es">Iluminación y retorno</span><span data-lang="en">Enlightenment and return</span></h3>
+    <p data-lang="es">Bajo el Árbol Bodhi resistió los ataques de Mara: el miedo (monstruos), el deseo (sus hijas) y la duda (cuestionando su derecho al despertar). Tocando la tierra —el mudra Bhumisparsha— la llamó como testigo de sus vidas pasadas. Al amanecer se convirtió en el Buda. Su despertar transformó a toda su familia: su padre abandonó el orgullo, su esposa Yashodhara fundó la orden de monjas, su hijo Rahula recibió el Dharma como herencia, y su primo Ananda memorizó textualmente cada una de sus palabras.</p>
+    <p data-lang="en">Under the Bodhi Tree he withstood Mara's assault: fear (monsters), desire (his daughters), and doubt (questioning his right to awaken). Touching the earth — the Bhumisparsha mudra — he called it as witness to his past lives. At dawn he became the Buddha. His awakening transformed his entire family: his father set aside his pride, his wife Yashodhara founded the order of nuns, his son Rahula received the Dharma as inheritance, and his cousin Ananda memorized every one of his words verbatim.</p>
+  </div>
+</section>
+
+<!-- ============ 2. PARINIRVANA Y CONSOLIDACIÓN ============ -->
+<section id="parinirvana">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2><span data-lang="es">El Parinirvana y la consolidación del dogma</span><span data-lang="en">Parinirvana and the consolidation of doctrine</span></h2>
+  </div>
+
+  <div class="block">
+    <h3><span data-lang="es">El fin de sus días</span><span data-lang="en">The end of his days</span></h3>
+    <p data-lang="es">A los 80 años, en Kushinagar, Buda aceptó por compasión el alimento en mal estado del herrero Cunda. Postrado sobre su flanco derecho entre árboles Sala que florecieron milagrosamente, recordó que la devoción real es vivir el Dharma. Sin sucesor humano, designó al <em class="term">Dharma</em> (doctrina) y al <em class="term">Vinaya</em> (disciplina) como guías para siempre.</p>
+    <p data-lang="en">At 80, in Kushinagar, the Buddha compassionately accepted spoiled food from the blacksmith Cunda. Lying on his right side between Sala trees that miraculously blossomed, he reminded his followers that true devotion is living the Dharma. With no human successor, he designated the <em class="term">Dharma</em> (doctrine) and the <em class="term">Vinaya</em> (discipline) as guides forever.</p>
+    <div class="quote">
+      <span data-lang="es">"Todas las cosas construidas son impermanentes. Trabajen por su propia salvación con diligencia."</span>
+      <span data-lang="en">"All conditioned things are impermanent. Work out your own salvation with diligence."</span>
+      <cite><span data-lang="es">— Últimas palabras de Buda, Kushinagar</span><span data-lang="en">— The Buddha's final words, Kushinagar</span></cite>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3><span data-lang="es">Organización de la Sangha</span><span data-lang="en">Organizing the Sangha</span></h3>
+    <p data-lang="es">Tres meses después de su muerte se celebró el Primer Concilio en Rajagrha: Ananda recitó los sermones (Suttas) y Upali las reglas, compilando el <em class="term">Tripitaka</em> (Tres Cestos). Cien años después, el Segundo Concilio produjo el gran cisma entre el budismo ortodoxo tradicional —<strong>Theravada</strong>— y el flexible de masas —<strong>Mahayana</strong>—, transformando la filosofía en una religión de alcance universal.</p>
+    <p data-lang="en">Three months after his death, the First Council convened in Rajagrha: Ananda recited the sermons (Suttas) and Upali the rules, compiling the <em class="term">Tripitaka</em> (Three Baskets). A hundred years later, the Second Council produced the great schism between traditional orthodox Buddhism — <strong>Theravada</strong> — and the more flexible, mass-oriented <strong>Mahayana</strong> — turning the philosophy into a religion of universal reach.</p>
+  </div>
+</section>
+
+<!-- ============ 3. COSMOGONÍA ============ -->
+<section id="cosmogonia">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2><span data-lang="es">Evolución de la cosmogonía budista</span><span data-lang="en">Evolution of Buddhist cosmology</span></h2>
+    <p class="section-intro" data-lang="es">A medida que el budismo se expandió por Asia, absorbió mitologías locales e integró sus deidades dentro del mapa del cosmos.</p>
+    <p class="section-intro" data-lang="en">As Buddhism spread across Asia, it absorbed local mythologies and folded their deities into its map of the cosmos.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4><span data-lang="es">Devas, dioses tradicionales</span><span data-lang="en">Devas, traditional gods</span></h4>
+      <p data-lang="es">Extraídos del hinduismo (Brahma, Indra). No son creadores ni inmortales; disfrutan eones de placer por su buen karma, pero al no practicar el Dharma —distraídos por el goce— reencarnan en reinos inferiores. Veneran a Buda porque él está libre del Samsara.</p>
+      <p data-lang="en">Drawn from Hinduism (Brahma, Indra). They are neither creators nor immortal; they enjoy eons of pleasure thanks to good karma, but failing to practice the Dharma — distracted by enjoyment — they reincarnate into lower realms. They venerate the Buddha because he is free of Samsara.</p>
+    </div>
+    <div class="card">
+      <h4><span data-lang="es">Bodhisattvas, salvadores compasivos</span><span data-lang="en">Bodhisattvas, compassionate saviors</span></h4>
+      <p data-lang="es">Figuras arquetípicas del Mahayana que, en el umbral del Nirvana, juran no entrar hasta liberar a todos los seres sintientes. Destacan Avalokiteshvara/Guan Yin (compasión de mil brazos), Manjushri (sabiduría, espada que corta la ignorancia) y Maitreya (el Buda del futuro, en el cielo Tushita).</p>
+      <p data-lang="en">Archetypal Mahayana figures who, standing at the threshold of Nirvana, vow not to enter until every sentient being is liberated. Among them: Avalokiteshvara/Guan Yin (thousand-armed compassion), Manjushri (wisdom, the flaming sword that cuts through ignorance), and Maitreya (the future Buddha, waiting in Tushita heaven).</p>
+    </div>
+    <div class="card">
+      <h4><span data-lang="es">Dharmapalas, protectores del Dharma</span><span data-lang="en">Dharmapalas, protectors of the Dharma</span></h4>
+      <p data-lang="es">Deidades coléricas, espíritus y demonios locales domesticados por maestros como Padmasambhava en el Tíbet. Rostros aterradores, colmillos y fuego — pero su furia es compasiva: destruyen la ignorancia y los bloqueos del practicante.</p>
+      <p data-lang="en">Wrathful deities, spirits, and local demons tamed by masters such as Padmasambhava in Tibet. Terrifying faces, fangs, and fire — yet their fury is compassionate: it destroys ignorance and the practitioner's inner obstructions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. DHARMA Y CUATRO NOBLES VERDADES ============ -->
+<section id="dharma">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <h2><span data-lang="es">El Dharma y las Cuatro Nobles Verdades</span><span data-lang="en">The Dharma and the Four Noble Truths</span></h2>
+    <p class="section-intro" data-lang="es">El Dharma (raíz <em>dhr</em>, "sostener") es la Ley Universal de la realidad, y se despliega en tres niveles: <em class="term">Pariyatti</em> (teoría), <em class="term">Patipatti</em> (práctica diaria) y <em class="term">Pativedha</em> (realización directa).</p>
+    <p class="section-intro" data-lang="en">The Dharma (root <em>dhr</em>, "to hold up") is the Universal Law of reality, unfolding across three levels: <em class="term">Pariyatti</em> (theory), <em class="term">Patipatti</em> (daily practice), and <em class="term">Pativedha</em> (direct realization).</p>
+  </div>
+
+  <div class="tags">
+    <span class="tag" data-lang="es">Proclamado con claridad</span><span class="tag" data-lang="en">Clearly proclaimed</span>
+    <span class="tag" data-lang="es">Visible aquí y ahora</span><span class="tag" data-lang="en">Visible here and now</span>
+    <span class="tag" data-lang="es">Intemporal</span><span class="tag" data-lang="en">Timeless</span>
+    <span class="tag" data-lang="es">Empírico — ven y mira</span><span class="tag" data-lang="en">Empirical — come and see</span>
+    <span class="tag" data-lang="es">Introspectivo</span><span class="tag" data-lang="en">Introspective</span>
+    <span class="tag" data-lang="es">De realización individual</span><span class="tag" data-lang="en">Individually realized</span>
+  </div>
+
+  <div class="quote">
+    <span data-lang="es">El Dharma es una balsa: sirve para cruzar el río del sufrimiento, pero una vez en la orilla de la liberación, debe soltarse.</span>
+    <span data-lang="en">The Dharma is a raft: it serves to cross the river of suffering, but once on the shore of liberation, it must be let go.</span>
+    <cite><span data-lang="es">— Metáfora de la balsa</span><span data-lang="en">— The Raft Parable</span></cite>
+  </div>
+
+  <div class="block" style="margin-top:40px;">
+    <h3><span data-lang="es">Las Tres Características de la Existencia</span><span data-lang="en">The Three Characteristics of Existence</span></h3>
+    <p data-lang="es"><em class="term">Anicca</em> — la impermanencia de todo lo construido. <em class="term">Dukkha</em> — la insatisfacción inherente cuando nos aferramos. <em class="term">Anatta</em> — la inexistencia de un alma o ego sólido y permanente. Comprenderlas a fondo es la puerta de entrada al Nirvana.</p>
+    <p data-lang="en"><em class="term">Anicca</em> — the impermanence of everything conditioned. <em class="term">Dukkha</em> — the inherent dissatisfaction that arises when we cling. <em class="term">Anatta</em> — the absence of a solid, permanent self or ego. Fully grasping these is the gateway to Nirvana.</p>
+  </div>
+
+  <div class="block">
+    <h3><span data-lang="es">El diagnóstico médico-mental</span><span data-lang="en">The medical-mental diagnosis</span></h3>
+    <div class="truths">
+      <div class="truth">
+        <span class="tn">DUKKHA</span>
+        <h4><span data-lang="es">El sufrimiento</span><span data-lang="en">Suffering</span></h4>
+        <p data-lang="es">Toda existencia condicionada convive con el sufrimiento, la pérdida, el dolor y la insatisfacción.</p>
+        <p data-lang="en">All conditioned existence coexists with suffering, loss, pain, and dissatisfaction.</p>
+      </div>
+      <div class="truth">
+        <span class="tn">SAMUDAYA</span>
+        <h4><span data-lang="es">El origen</span><span data-lang="en">The origin</span></h4>
+        <p data-lang="es">El origen del sufrimiento es el anhelo ciego, el apego egoísta y la ignorancia provocada por los tres venenos.</p>
+        <p data-lang="en">The origin of suffering is blind craving, selfish attachment, and the ignorance caused by the three poisons.</p>
+      </div>
+      <div class="truth">
+        <span class="tn">NIRODHA</span>
+        <h4><span data-lang="es">La cesación</span><span data-lang="en">Cessation</span></h4>
+        <p data-lang="es">Es totalmente posible extinguir el sufrimiento y sus causas para alcanzar la paz absoluta del Nirvana.</p>
+        <p data-lang="en">It is entirely possible to extinguish suffering and its causes, reaching the absolute peace of Nirvana.</p>
+      </div>
+      <div class="truth">
+        <span class="tn">MAGGA</span>
+        <h4><span data-lang="es">El tratamiento</span><span data-lang="en">The treatment</span></h4>
+        <p data-lang="es">El tratamiento exacto para lograr la cesación es la práctica integrada del Noble Camino Óctuple.</p>
+        <p data-lang="en">The precise treatment for achieving cessation is the integrated practice of the Noble Eightfold Path.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SENDERO VS OBSTÁCULOS ============ -->
+<section id="sendero">
+  <div class="section-head">
+    <div class="wheel-wrap">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="44" stroke="#C9A227" stroke-width="3"/>
+        <circle cx="50" cy="50" r="6" fill="#E8C468"/>
+        <g stroke="#C9A227" stroke-width="3">
+          <line x1="50" y1="6" x2="50" y2="94"/>
+          <line x1="6" y1="50" x2="94" y2="50"/>
+          <line x1="18" y1="18" x2="82" y2="82"/>
+          <line x1="82" y1="18" x2="18" y2="82"/>
+        </g>
+      </svg>
+      <span class="section-num" style="margin-bottom:0;">05</span>
+    </div>
+    <h2><span data-lang="es">El Noble Camino Óctuple frente a los cinco obstáculos</span><span data-lang="en">The Noble Eightfold Path versus the Five Obstacles</span></h2>
+    <p class="section-intro" data-lang="es">Ocho antídotos estructurados en tres pilares, y cinco velos mentales que el propio Buda describió como estados del agua de un lago.</p>
+    <p class="section-intro" data-lang="en">Eight antidotes structured around three pillars, and five mental veils the Buddha himself described as states of a lake's water.</p>
+  </div>
+
+  <div class="path-groups">
+    <div>
+      <span class="path-group-label"><span data-lang="es">I · Sabiduría (Panna) — el mapa real</span><span data-lang="en">I · Wisdom (Panna) — the real map</span></span>
+      <div class="path-row">
+        <div class="spoke">1</div>
+        <div>
+          <h4><span data-lang="es">Visión correcta — Samma Ditthi</span><span data-lang="en">Right View — Samma Ditthi</span></h4>
+          <p data-lang="es">Comprender la ley de causa y efecto (Karma) y las Cuatro Nobles Verdades.</p>
+          <p data-lang="en">Understanding the law of cause and effect (Karma) and the Four Noble Truths.</p>
+        </div>
+      </div>
+      <div class="path-row">
+        <div class="spoke">2</div>
+        <div>
+          <h4><span data-lang="es">Intención correcta — Samma Sankappa</span><span data-lang="en">Right Intention — Samma Sankappa</span></h4>
+          <p data-lang="es">Actuar movido por la renuncia, la buena voluntad y la no violencia.</p>
+          <p data-lang="en">Acting from renunciation, goodwill, and non-violence.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <span class="path-group-label"><span data-lang="es">II · Conducta ética (Sila) — armonía exterior</span><span data-lang="en">II · Ethical Conduct (Sila) — outer harmony</span></span>
+      <div class="path-row">
+        <div class="spoke">3</div>
+        <div>
+          <h4><span data-lang="es">Habla correcta — Samma Vaca</span><span data-lang="en">Right Speech — Samma Vaca</span></h4>
+          <p data-lang="es">Evitar la mentira, el chisme, el insulto y la charla superflua.</p>
+          <p data-lang="en">Avoiding lying, gossip, insult, and idle chatter.</p>
+        </div>
+      </div>
+      <div class="path-row">
+        <div class="spoke">4</div>
+        <div>
+          <h4><span data-lang="es">Acción correcta — Samma Kammanta</span><span data-lang="en">Right Action — Samma Kammanta</span></h4>
+          <p data-lang="es">No matar ni dañar seres vivos, no robar y evitar la mala conducta sexual.</p>
+          <p data-lang="en">Not killing or harming living beings, not stealing, and avoiding sexual misconduct.</p>
+        </div>
+      </div>
+      <div class="path-row">
+        <div class="spoke">5</div>
+        <div>
+          <h4><span data-lang="es">Sustento correcto — Samma Ajiva</span><span data-lang="en">Right Livelihood — Samma Ajiva</span></h4>
+          <p data-lang="es">Trabajar en oficios que no dañen, exploten ni causen muerte a terceros.</p>
+          <p data-lang="en">Earning a living through work that doesn't harm, exploit, or cause death to others.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <span class="path-group-label"><span data-lang="es">III · Entrenamiento mental (Samadhi) — el despertar</span><span data-lang="en">III · Mental Training (Samadhi) — the awakening</span></span>
+      <div class="path-row">
+        <div class="spoke">6</div>
+        <div>
+          <h4><span data-lang="es">Esfuerzo correcto — Samma Vayama</span><span data-lang="en">Right Effort — Samma Vayama</span></h4>
+          <p data-lang="es">Evitar y abandonar lo insano; cultivar y mantener estados sanos.</p>
+          <p data-lang="en">Preventing and abandoning the unwholesome; cultivating and sustaining the wholesome.</p>
+        </div>
+      </div>
+      <div class="path-row">
+        <div class="spoke">7</div>
+        <div>
+          <h4><span data-lang="es">Atención plena correcta — Samma Sati</span><span data-lang="en">Right Mindfulness — Samma Sati</span></h4>
+          <p data-lang="es">Conciencia ecuánime del cuerpo, las sensaciones, la mente y los pensamientos.</p>
+          <p data-lang="en">Equanimous awareness of body, sensations, mind, and thoughts.</p>
+        </div>
+      </div>
+      <div class="path-row">
+        <div class="spoke">8</div>
+        <div>
+          <h4><span data-lang="es">Concentración correcta — Samma Samadhi</span><span data-lang="en">Right Concentration — Samma Samadhi</span></h4>
+          <p data-lang="es">Enfoque unificado y absorciones profundas (Jhanas) que aquietan el ego.</p>
+          <p data-lang="en">Unified focus and deep absorptions (Jhanas) that quiet the ego.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obstacles">
+    <svg class="ripple-divider" viewBox="0 0 400 30" preserveAspectRatio="none">
+      <path d="M0,15 Q25,0 50,15 T100,15 T150,15 T200,15 T250,15 T300,15 T350,15 T400,15" stroke="#C9A227" fill="none" stroke-width="1.5"/>
+    </svg>
+    <h3 style="margin-bottom:6px;"><span data-lang="es">Los cinco obstáculos mentales — los velos del lago</span><span data-lang="en">The five mental hindrances — veils on the lake</span></h3>
+    <p class="section-intro" style="margin-bottom:30px;" data-lang="es">Buda describía cada obstáculo como un estado del agua que impide ver el propio reflejo con claridad.</p>
+    <p class="section-intro" style="margin-bottom:30px;" data-lang="en">The Buddha described each hindrance as a state of water that prevents seeing one's own reflection clearly.</p>
+
+    <div class="obstacle">
+      <div>
+        <h4><span data-lang="es">Deseo sensual — Kamachanda</span><span data-lang="en">Sensual Desire — Kamachanda</span></h4>
+        <p data-lang="es">Búsqueda obsesiva de placeres sensoriales y aferramiento a experiencias gratas.</p>
+        <p data-lang="en">Obsessive pursuit of sensory pleasures and clinging to pleasant experiences.</p>
+      </div>
+      <span class="water-tag"><span data-lang="es">Agua teñida de colores</span><span data-lang="en">Water tinted with dye</span></span>
+    </div>
+    <div class="obstacle">
+      <div>
+        <h4><span data-lang="es">Mala voluntad — Vyapada</span><span data-lang="en">Ill Will — Vyapada</span></h4>
+        <p data-lang="es">Ira, resentimiento, rechazo u odio hacia lo que ocurre en el presente.</p>
+        <p data-lang="en">Anger, resentment, rejection, or hatred toward what is happening in the present.</p>
+      </div>
+      <span class="water-tag"><span data-lang="es">Agua hirviendo</span><span data-lang="en">Boiling water</span></span>
+    </div>
+    <div class="obstacle">
+      <div>
+        <h4><span data-lang="es">Pereza y letargo — Thina-middha</span><span data-lang="en">Sloth and Torpor — Thina-middha</span></h4>
+        <p data-lang="es">Pesadez corporal, somnolencia, apatía y estancamiento espiritual.</p>
+        <p data-lang="en">Bodily heaviness, drowsiness, apathy, and spiritual stagnation.</p>
+      </div>
+      <span class="water-tag"><span data-lang="es">Agua con algas y lodo</span><span data-lang="en">Water choked with algae</span></span>
+    </div>
+    <div class="obstacle">
+      <div>
+        <h4><span data-lang="es">Inquietud y remordimiento — Uddhacca-kukkucca</span><span data-lang="en">Restlessness and Worry — Uddhacca-kukkucca</span></h4>
+        <p data-lang="es">Hiperactividad, mente de mono, culpa y ansiedad.</p>
+        <p data-lang="en">Hyperactivity, monkey mind, guilt, and anxiety.</p>
+      </div>
+      <span class="water-tag"><span data-lang="es">Agua azotada por el viento</span><span data-lang="en">Water whipped by wind</span></span>
+    </div>
+    <div class="obstacle">
+      <div>
+        <h4><span data-lang="es">Duda escéptica — Vicikiccha</span><span data-lang="en">Skeptical Doubt — Vicikiccha</span></h4>
+        <p data-lang="es">Indecisión paralizante, falta de confianza en uno mismo o en el sendero.</p>
+        <p data-lang="en">Paralyzing indecision, lack of confidence in oneself or in the path.</p>
+      </div>
+      <span class="water-tag"><span data-lang="es">Agua en oscuridad total</span><span data-lang="en">Water in total darkness</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. APLICACIÓN EN LA VIDA DIARIA ============ -->
+<section id="aplicacion">
+  <div class="section-head">
+    <span class="section-num">06</span>
+    <h2><span data-lang="es">Aplicación en la vida diaria</span><span data-lang="en">Application in daily life</span></h2>
+  </div>
+
+  <div class="block">
+    <h3><span data-lang="es">Presencia lúcida cotidiana</span><span data-lang="en">Lucid presence, day to day</span></h3>
+    <p data-lang="es">Entrenar la atención plena (<em class="term">Sati</em>) en las cuatro posturas: caminar, estar de pie, sentarse y acostarse.</p>
+    <p data-lang="en">Training mindfulness (<em class="term">Sati</em>) across the four postures: walking, standing, sitting, and lying down.</p>
+    <div class="presence-box">
+      <ul>
+        <li data-lang="es">Anclarse en la corporalidad física del presente.</li>
+        <li data-lang="en">Anchoring in the physical body of the present moment.</li>
+        <li data-lang="es">Monitorizar neutralmente el tono emocional de las sensaciones —agradable, desagradable, neutro— sin reaccionar de forma visceral.</li>
+        <li data-lang="en">Neutrally monitoring the emotional tone of sensations — pleasant, unpleasant, neutral — without a visceral reaction.</li>
+        <li data-lang="es">Ejecutar una sola tarea a la vez, barriendo la dispersión mental.</li>
+        <li data-lang="en">Doing one single task at a time, sweeping away mental dispersion.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:54px;">
+    <h3><span data-lang="es">Protocolo de emergencia ante pensamientos negativos</span><span data-lang="en">Emergency protocol against negative thoughts</span></h3>
+    <p class="section-intro" data-lang="es">Vitakkasanthana Sutta — cinco movimientos progresivos, del más sutil al más directo.</p>
+    <p class="section-intro" data-lang="en">Vitakkasanthana Sutta — five progressive moves, from the subtlest to the most direct.</p>
+
+    <div class="protocol">
+      <div class="step">
+        <h4><span data-lang="es">Cambiar la clavija</span><span data-lang="en">Switch the peg</span></h4>
+        <p data-lang="es">Desplazar el enfoque deliberadamente hacia un pensamiento opuesto y virtuoso. <span class="metaphor">Como golpear una clavija de madera vieja y podrida con una nueva y firme.</span></p>
+        <p data-lang="en">Deliberately shifting focus toward an opposite, wholesome thought. <span class="metaphor">Like driving out an old, rotten wooden peg with a new, sturdy one.</span></p>
+      </div>
+      <div class="step">
+        <h4><span data-lang="es">Examinar el peligro</span><span data-lang="en">Examine the danger</span></h4>
+        <p data-lang="es">Analizar el daño a largo plazo que causará albergar esa emoción dañina. <span class="metaphor">El horror de llevar colgado al cuello el cadáver descompuesto de una serpiente.</span></p>
+        <p data-lang="en">Analyzing the long-term harm of harboring that damaging emotion. <span class="metaphor">The horror of carrying a decomposing snake's corpse hung around one's neck.</span></p>
+      </div>
+      <div class="step">
+        <h4><span data-lang="es">Ignorarlo por completo</span><span data-lang="en">Ignore it entirely</span></h4>
+        <p data-lang="es">Retirar toda la atención del pensamiento destructivo; dejar de alimentarlo. <span class="metaphor">Cerrar los ojos o mirar hacia otra dirección ante un espectáculo deprimente.</span></p>
+        <p data-lang="en">Withdrawing all attention from the destructive thought; starving it. <span class="metaphor">Closing one's eyes or looking away from a depressing spectacle.</span></p>
+      </div>
+      <div class="step">
+        <h4><span data-lang="es">Rastrear su origen</span><span data-lang="en">Trace its origin</span></h4>
+        <p data-lang="es">Desmantelar las causas subyacentes, analizando racionalmente de dónde brotó el impulso inicial. <span class="metaphor">Frenar la prisa: pasar de correr a caminar, luego a detenerse, y finalmente a sentarse.</span></p>
+        <p data-lang="en">Dismantling the underlying causes by rationally tracing where the initial impulse arose. <span class="metaphor">Slowing the rush: from running to walking, then stopping, then sitting down.</span></p>
+      </div>
+      <div class="step">
+        <h4><span data-lang="es">Fuerza bruta</span><span data-lang="en">Brute force</span></h4>
+        <p data-lang="es">Someter la mente mediante la pura voluntad y determinación, como última opción. <span class="metaphor">Un hombre robusto que inmoviliza físicamente contra el suelo a un contrincante débil.</span></p>
+        <p data-lang="en">Subduing the mind through sheer will and determination, as a last resort. <span class="metaphor">A strong man physically pinning a weaker opponent to the ground.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="quote">
+    <span data-lang="es">"Sean una lámpara para ustedes mismos."</span>
+    <span data-lang="en">"Be a lamp unto yourselves."</span>
+    <cite><span data-lang="es">Atribuido a Buda, en sus últimas enseñanzas</span><span data-lang="en">Attributed to the Buddha, in his final teachings</span></cite>
+  </div>
+  <div class="footer-mark">
+    <span data-lang="es">GUÍA RÁPIDA DE BUDISMO Y EL DHARMA</span>
+    <span data-lang="en">A QUICK-REFERENCE GUIDE TO BUDDHISM AND THE DHARMA</span>
+  </div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.body.classList.toggle('lang-en', lang === 'en');
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang;
+  try{ localStorage.setItem('dharma-lang', lang); }catch(e){}
+}
+(function(){
+  try{
+    var saved = localStorage.getItem('dharma-lang');
+    if(saved === 'en') setLang('en');
+  }catch(e){}
+})();
+</script>
+
+</body>
+</html>
