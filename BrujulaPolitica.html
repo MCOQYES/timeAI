@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brújula Vital +40 — Espectro Político &amp; Biografía (0.0 – 10.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            ink: '#1C1B18',
+            warmborder: '#E6E1D8',
+            tealpole: '#115E59',
+            ochrecenter: '#B45309',
+            terracotta: '#9A3412',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1B18;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .font-data {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom subtle range slider with editorial spectrum gradient */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0F766E 0%, #D97706 50%, #B91C1C 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: #1C1B18;
+      border: 3px solid #FAF8F5;
+      box-shadow: 0 2px 6px rgba(28, 27, 24, 0.28);
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0F766E 0%, #D97706 50%, #B91C1C 100%);
+    }
+    input[type="range"]::-moz-range-thumb {
+      background-color: #1C1B18;
+      border: 3px solid #FAF8F5;
+      box-shadow: 0 2px 6px rgba(28, 27, 24, 0.28);
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#1C1B18] selection:text-[#FAF8F5]">
+
+  <!-- Barra superior persistente -->
+  <header class="sticky top-0 z-30 bg-[#FAF8F5]/92 backdrop-blur-md border-b border-[#E6E1D8]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-[#1C1B18] text-[#FAF8F5] flex items-center justify-center font-editorial font-semibold text-base tracking-tight group-hover:bg-teal-900 transition shadow-2xs">
+          +40
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-semibold tracking-tight text-[#1C1B18] leading-none">Brújula Vital +40</span>
+            <span class="hidden sm:inline-block font-data text-[10px] tracking-widest uppercase px-1.5 py-0.5 rounded bg-[#F0ECE3] text-stone-600 border border-[#E6E1D8]">MCO</span>
+          </div>
+          <span class="block text-[11px] text-stone-500 mt-1">Espectro &amp; Biografía (0.0 – 10.0)</span>
+        </div>
+      </button>
+
+      <div id="header-progress-wrap" class="hidden flex-1 max-w-xs sm:max-w-sm">
+        <div class="flex justify-between text-[11px] font-medium text-stone-500 mb-1">
+          <span id="header-progress-label">0 de 54 respondidas</span>
+          <span id="header-progress-pct" class="font-data">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-[#E6E1D8] rounded-full overflow-hidden">
+          <div id="header-progress-bar" class="h-full bg-teal-800 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-feedback-drawer" onclick="toggleFeedbackModal(true)" class="text-xs font-medium px-3 py-1.5 rounded-xl border border-[#D8D1C5] bg-white/80 text-stone-700 hover:bg-[#F3EFE6] transition">
+          Feedback (<span id="feedback-count-badge" class="font-data">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="bg-[#1C1B18] text-[#FAF8F5] text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg border border-stone-700 flex items-center gap-2">
+      <span id="toast-msg">Listo</span>
+    </div>
+  </div>
+
+  <!-- Contenedor principal -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- 1. PANTALLA DE BIENVENIDA -->
+    <section id="view-welcome" class="fade-in space-y-8">
+      <div class="bg-white border border-[#E6E1D8] rounded-3xl p-6 sm:p-10 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F0E8] text-stone-700 text-xs font-medium border border-[#E6E1D8]">
+            <span>Exploración sociológica &amp; biográfica</span>
+            <span class="text-stone-400">•</span>
+            <span class="font-data text-[11px]">54 ítems · 6 dimensiones</span>
+          </div>
+          <span class="font-data text-[11px] uppercase tracking-widest text-stone-400">Edición MCO · 2026</span>
+        </div>
+
+        <h1 class="font-editorial text-3xl sm:text-5xl font-medium tracking-tight text-[#1C1B18] leading-[1.12]">
+          ¿Por qué llegaste al lugar político en el que estás hoy?
+        </h1>
+
+        <p class="mt-4 text-stone-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Después de los 40 años, la postura política rara vez responde solo a teorías abstractas. Es el sedimento de tu trabajo, tu relación con el Estado, tus vínculos, las pérdidas, el esfuerzo y la fortuna vivida.
+        </p>
+
+        <p class="mt-3 text-stone-500 text-sm sm:text-base leading-relaxed max-w-2xl">
+          Esta herramienta proyecta tus respuestas en un continuo real entre <strong class="text-teal-900">0.0 (Izquierda)</strong> y <strong class="text-red-900">10.0 (Derecha)</strong>, calculando un entorno sugerido de <strong class="font-data text-[#1C1B18]">±0.5</strong> y detectando tensiones entre tus distintas dimensiones vitales.
+        </p>
+
+        <!-- Bloque opcional: Estimación intuitiva previa -->
+        <div class="mt-8 p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <label for="initial-guess-toggle" class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="initial-guess-toggle" type="checkbox" checked onchange="toggleInitialGuess()" class="w-4 h-4 rounded border-stone-300 text-teal-800 focus:ring-teal-800" />
+              <span class="text-sm font-semibold text-[#1C1B18]">¿En qué número (0.0 a 10.0) crees que estás hoy antes de empezar?</span>
+            </label>
+            <span class="text-xs text-stone-500">Opcional · Para comparar al final</span>
+          </div>
+
+          <div id="initial-guess-controls" class="mt-4 space-y-3">
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-xs font-semibold text-teal-800">0.0 Izquierda</span>
+              <div class="flex items-center gap-2 bg-white border border-[#E6E1D8] px-3.5 py-1.5 rounded-xl shadow-2xs">
+                <span class="text-xs text-stone-500">Tu intuición:</span>
+                <input id="initial-guess-number" type="number" min="0" max="10" step="0.1" value="5.3" oninput="syncGuessFromNumber(this.value)" class="font-data w-16 text-center font-semibold text-[#1C1B18] text-base focus:outline-none" />
+              </div>
+              <span class="text-xs font-semibold text-red-800">10.0 Derecha</span>
+            </div>
+            <input id="initial-guess-slider" type="range" min="0" max="10" step="0.1" value="5.3" oninput="syncGuessFromSlider(this.value)" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Acciones principales -->
+        <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button onclick="startQuiz()" class="px-6 py-3.5 rounded-2xl bg-[#1C1B18] text-[#FAF8F5] font-medium text-sm sm:text-base hover:bg-teal-950 active:scale-[0.99] transition shadow-xs flex items-center justify-center gap-2">
+            <span>Comenzar cuestionario</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <button onclick="runDemoFill()" class="px-5 py-3.5 rounded-2xl bg-white border border-[#D8D1C5] text-stone-700 font-medium text-sm hover:bg-[#F4F0E8] active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <span>Autocompletar demo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Resumen de las 6 dimensiones -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div class="bg-white border border-[#E6E1D8] rounded-2xl p-4 hover:border-stone-300 transition">
+          <span class="font-data text-xs font-semibold text-teal-800">01</span>
+          <h3 class="text-sm font-semibold text-[#1C1B18] mt-1">Trabajo, patrimonio y economía</h3>
+          <p class="text-xs text-stone-500 mt-1 leading-relaxed">Impuestos, propiedad, mercado, ahorro y protección laboral cotidiana.</p>
+        </div>
+        <div class="bg-white border border-[#E6E1D8] rounded-2xl p-4 hover:border-stone-300 transition">
+          <span class="font-data text-xs font-semibold text-teal-800">02</span>
+          <h3 class="text-sm font-semibold text-[#1C1B18] mt-1">Estado, ley y servicios públicos</h3>
+          <p class="text-xs text-stone-500 mt-1 leading-relaxed">Alcance institucional, sanidad, educación, seguridad y regulación.</p>
+        </div>
+        <div class="bg-white border border-[#E6E1D8] rounded-2xl p-4 hover:border-stone-300 transition">
+          <span class="font-data text-xs font-semibold text-amber-800">03</span>
+          <h3 class="text-sm font-semibold text-[#1C1B18] mt-1">Tradición, moral y cambio social</h3>
+          <p class="text-xs text-stone-500 mt-1 leading-relaxed">Costumbres, familia, diversidad, autoridad y transformación cultural.</p>
+        </div>
+        <div class="bg-white border border-[#E6E1D8] rounded-2xl p-4 hover:border-stone-300 transition">
+          <span class="font-data text-xs font-semibold text-amber-800">04</span>
+          <h3 class="text-sm font-semibold text-[#1C1B18] mt-1">Mérito, comunidad y responsabilidad</h3>
+          <p class="text-xs text-stone-500 mt-1 leading-relaxed">Esfuerzo individual, punto de partida, cuidados y deber colectivo.</p>
+        </div>
+        <div class="bg-white border border-[#E6E1D8] rounded-2xl p-4 hover:border-stone-300 transition">
+          <span class="font-data text-xs font-semibold text-red-800">05</span>
+          <h3 class="text-sm font-semibold text-[#1C1B18] mt-1">Trayectoria vital y madurez (+40)</h3>
+          <p class="text-xs text-stone-500 mt-1 leading-relaxed">Cómo el paso del tiempo, las deudas y la experiencia moldearon tu criterio.</p>
+        </div>
+        <div class="bg-white border border-[#E6E1D8] rounded-2xl p-4 hover:border-stone-300 transition">
+          <span class="font-data text-xs font-semibold text-red-800">06</span>
+          <h3 class="text-sm font-semibold text-[#1C1B18] mt-1">Historia personal, golpes y fortuna</h3>
+          <p class="text-xs text-stone-500 mt-1 leading-relaxed">Carencias, duelos, desprotección o estabilidad vivida en carne propia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PANTALLA DEL CUESTIONARIO -->
+    <section id="view-quiz" class="hidden fade-in space-y-6">
+      <!-- Navegación por categorías (Tabs) -->
+      <div class="bg-white border border-[#E6E1D8] rounded-2xl p-3 shadow-2xs">
+        <div class="flex items-center justify-between px-1 pb-2.5 mb-2.5 border-b border-[#F0ECE3]">
+          <span class="text-xs font-medium text-stone-500">Dimensiones (6 bloques × 9 ítems)</span>
+          <div class="flex items-center gap-2">
+            <button id="btn-toggle-all" onclick="toggleShowAllMode()" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-[#F4F0E8] text-stone-700 hover:bg-[#EAE4D7] transition">
+              Ver todas juntas
+            </button>
+          </div>
+        </div>
+        <div id="category-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Encabezado de la categoría activa -->
+      <div id="category-header-card" class="bg-white border border-[#E6E1D8] rounded-3xl p-6 sm:p-8 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="cat-badge" class="font-data text-xs font-semibold uppercase tracking-wider text-teal-800">Categoría 1 de 6</span>
+          <span id="cat-answered-pill" class="font-data text-xs font-medium px-3 py-1 rounded-full bg-[#F4F0E8] text-stone-700 border border-[#E6E1D8]">0 / 9 respondidas</span>
+        </div>
+        <h2 id="cat-title" class="font-editorial text-2xl sm:text-3xl font-medium text-[#1C1B18] mt-2"></h2>
+        <p id="cat-desc" class="text-sm text-stone-600 mt-1.5 leading-relaxed"></p>
+
+        <!-- Leyenda rápida de escala -->
+        <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-500">
+          <span><strong class="font-data text-[#1C1B18]">1</strong> Totalmente en desacuerdo</span>
+          <span><strong class="font-data text-[#1C1B18]">2</strong> En desacuerdo</span>
+          <span><strong class="font-data text-[#1C1B18]">3</strong> Neutral / Depende</span>
+          <span><strong class="font-data text-[#1C1B18]">4</strong> De acuerdo</span>
+          <span><strong class="font-data text-[#1C1B18]">5</strong> Totalmente de acuerdo</span>
+          <span><strong class="font-data text-[#1C1B18]">N/A</strong> No aplica (excluido)</span>
+        </div>
+      </div>
+
+      <!-- Lista de preguntas -->
+      <div id="questions-container" class="space-y-4">
+        <!-- Renderizado dinámicamente -->
+      </div>
+
+      <!-- Controles inferiores de navegación -->
+      <div class="bg-white border border-[#E6E1D8] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button id="btn-prev-cat" onclick="prevCategory()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-[#D8D1C5] text-stone-700 text-sm font-medium hover:bg-[#F4F0E8] disabled:opacity-40 disabled:pointer-events-none transition">
+            ← Anterior
+          </button>
+          <button id="btn-next-cat" onclick="nextCategory()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#1C1B18] text-[#FAF8F5] text-sm font-medium hover:bg-stone-800 transition">
+            Siguiente bloque →
+          </button>
+        </div>
+
+        <button onclick="calculateAndShowResults()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teal-800 text-white text-sm font-semibold hover:bg-teal-900 transition shadow-2xs">
+          Calcular mi coordenada (0.0 – 10.0)
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. PANTALLA DE RESULTADOS -->
+    <section id="view-results" class="hidden fade-in space-y-6">
+      <!-- Tarjeta Hero de Coordenada -->
+      <div class="bg-white border border-[#E6E1D8] rounded-3xl p-6 sm:p-10 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F0E8] text-stone-700 text-xs font-medium border border-[#E6E1D8]">
+            Resultado del modelo ponderado
+          </span>
+          <span id="res-valid-count" class="font-data text-xs text-stone-500">54 ítems válidos analizados</span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-5">
+            <p class="text-xs uppercase tracking-wider font-semibold text-stone-400">Tu coordenada estimada</p>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span id="res-score" class="font-editorial text-6xl sm:text-7xl font-semibold tracking-tight text-[#1C1B18]">5.00</span>
+              <span class="font-data text-sm font-medium text-stone-400">/ 10.0</span>
+            </div>
+            <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs sm:text-sm text-stone-700">
+              <span>Entorno sugerido (±0.5):</span>
+              <strong id="res-range" class="font-data text-[#1C1B18]">4.50 – 5.50</strong>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-3">
+            <h2 id="res-profile-title" class="font-editorial text-2xl sm:text-3xl font-medium text-[#1C1B18]">
+              Centro Pragmático &amp; Equilibrado
+            </h2>
+            <p id="res-profile-subtitle" class="text-sm text-stone-600 leading-relaxed">
+              Tus respuestas muestran una síntesis madura donde conviven la búsqueda de estabilidad y responsabilidad con sensibilidad social.
+            </p>
+            <div id="res-guess-comparison" class="hidden p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-xs sm:text-sm text-amber-950">
+              <!-- Comparación con estimación inicial -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Recta visual continua 0.0 a 10.0 -->
+        <div class="mt-10 pt-6 border-t border-[#F0ECE3]">
+          <div class="flex justify-between text-xs font-semibold mb-2">
+            <span class="text-teal-800">0.0 · Izquierda</span>
+            <span class="text-amber-800">5.0 · Centro</span>
+            <span class="text-red-800">10.0 · Derecha</span>
+          </div>
+
+          <div class="relative h-12 flex items-center select-none">
+            <!-- Barra base con degradado cálido editorial -->
+            <div class="w-full h-3 rounded-full bg-gradient-to-r from-teal-200 via-amber-100 to-red-200 relative overflow-visible border border-[#E6E1D8]">
+              <!-- Marcas de referencia cada 1 punto -->
+              <div class="absolute inset-0 flex justify-between px-[1px]">
+                <span class="w-px h-3 bg-stone-400/50"></span>
+                <span class="w-px h-2 bg-stone-400/30 mt-0.5"></span>
+                <span class="w-px h-2 bg-stone-400/30 mt-0.5"></span>
+                <span class="w-px h-2 bg-stone-400/30 mt-0.5"></span>
+                <span class="w-px h-2 bg-stone-400/30 mt-0.5"></span>
+                <span class="w-px h-3 bg-stone-600/70"></span>
+                <span class="w-px h-2 bg-stone-400/30 mt-0.5"></span>
+                <span class="w-px h-2 bg-stone-400/30 mt-0.5"></span>
+                <span class="w-px h-2 bg-stone-400/30 mt-0.5"></span>
+                <span class="w-px h-2 bg-stone-400/30 mt-0.5"></span>
+                <span class="w-px h-3 bg-stone-400/50"></span>
+              </div>
+
+              <!-- Banda sombreada ±0.5 -->
+              <div id="spectrum-band" class="absolute top-1/2 -translate-y-1/2 h-6 rounded-full bg-[#1C1B18]/12 border border-[#1C1B18]/30 transition-all duration-500" style="left: 45%; width: 10%;"></div>
+
+              <!-- Marcador de intuición previa (opcional) -->
+              <div id="spectrum-guess-marker" class="hidden absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 transition-all duration-500" style="left: 53%;">
+                <div class="w-3.5 h-3.5 rounded-full bg-white border-2 border-amber-700 shadow-xs" title="Tu estimación inicial"></div>
+                <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] font-semibold text-amber-800 whitespace-nowrap">Intuición</span>
+              </div>
+
+              <!-- Marcador principal del resultado -->
+              <div id="spectrum-main-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 transition-all duration-500" style="left: 50%;">
+                <div class="w-5 h-5 rounded-full bg-[#1C1B18] border-[3px] border-white shadow-md"></div>
+                <span id="spectrum-main-label" class="font-data absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-[#1C1B18] text-[#FAF8F5] text-[10px] font-semibold whitespace-nowrap">5.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="font-data flex justify-between text-[10px] text-stone-400 mt-1 px-0.5">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desglose por las 6 dimensiones -->
+      <div class="bg-white border border-[#E6E1D8] rounded-3xl p-6 sm:p-8 shadow-2xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="font-editorial text-2xl font-medium text-[#1C1B18]">Desglose por dimensiones vitales</h3>
+            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Cada eje tiene su propia coordenada entre 0.0 y 10.0 según tus respuestas válidas.</p>
+          </div>
+          <span id="res-hybrid-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F4F0E8] text-stone-800 self-start sm:self-center">
+            Dispersión moderada
+          </span>
+        </div>
+
+        <div id="category-bars-container" class="space-y-5">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Lectura narrativa: Por qué llegaste hasta aquí -->
+      <div class="bg-white border border-[#E6E1D8] rounded-3xl p-6 sm:p-8 shadow-2xs space-y-4">
+        <h3 class="font-editorial text-2xl font-medium text-[#1C1B18]">Lectura de tu mapa: ¿por qué llegaste aquí?</h3>
+        <div id="res-narrative" class="space-y-3 text-sm sm:text-base text-stone-700 leading-relaxed">
+          <!-- Narrativa generada dinámicamente -->
+        </div>
+
+        <!-- Botones de acción sobre el resultado -->
+        <div class="pt-4 border-t border-[#F0ECE3] flex flex-wrap items-center gap-3">
+          <button onclick="copySummaryToClipboard()" class="px-4 py-2.5 rounded-xl bg-[#1C1B18] text-[#FAF8F5] text-xs sm:text-sm font-medium hover:bg-teal-950 transition">
+            Copiar resumen para compartir
+          </button>
+          <button onclick="backToQuiz()" class="px-4 py-2.5 rounded-xl border border-[#D8D1C5] text-stone-700 text-xs sm:text-sm font-medium hover:bg-[#F4F0E8] transition">
+            Revisar o editar respuestas
+          </button>
+          <button onclick="resetAll()" class="px-4 py-2.5 rounded-xl border border-[#E6E1D8] text-stone-500 text-xs sm:text-sm font-medium hover:text-stone-800 hover:bg-[#F4F0E8] transition">
+            Reiniciar desde cero
+          </button>
+        </div>
+      </div>
+
+      <!-- Módulo de Feedback integrado al final de resultados -->
+      <div class="bg-[#F4F0E8]/70 border border-[#D8D1C5] rounded-3xl p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="font-data text-xs font-semibold uppercase tracking-wider text-stone-500">Laboratorio abierto · Tu opinión calibra el modelo</span>
+          <h3 class="font-editorial text-2xl font-medium text-[#1C1B18] mt-1">¿Qué tan bien te retrató el resultado?</h3>
+          <p class="text-sm text-stone-600 mt-1">
+            Este instrumento está en fase exploratoria. Cuéntanos si el número te hace sentido o qué factor de tu vida faltó.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-2">1. Precisión percibida del resultado (1 = Nada acertado · 5 = Muy acertado)</label>
+            <div id="fb-rating-buttons" class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectFeedbackRating(1)" data-rate="1" class="fb-rate-btn px-4 py-2 rounded-xl border border-[#D8D1C5] bg-white text-sm font-medium text-stone-700 hover:bg-[#FAF8F5] transition">1 · Lejos</button>
+              <button type="button" onclick="selectFeedbackRating(2)" data-rate="2" class="fb-rate-btn px-4 py-2 rounded-xl border border-[#D8D1C5] bg-white text-sm font-medium text-stone-700 hover:bg-[#FAF8F5] transition">2 · Poco</button>
+              <button type="button" onclick="selectFeedbackRating(3)" data-rate="3" class="fb-rate-btn px-4 py-2 rounded-xl border border-[#D8D1C5] bg-white text-sm font-medium text-stone-700 hover:bg-[#FAF8F5] transition">3 · Aproximado</button>
+              <button type="button" onclick="selectFeedbackRating(4)" data-rate="4" class="fb-rate-btn px-4 py-2 rounded-xl border border-[#D8D1C5] bg-white text-sm font-medium text-stone-700 hover:bg-[#FAF8F5] transition">4 · Bastante</button>
+              <button type="button" onclick="selectFeedbackRating(5)" data-rate="5" class="fb-rate-btn px-4 py-2 rounded-xl border border-[#D8D1C5] bg-white text-sm font-medium text-stone-700 hover:bg-[#FAF8F5] transition">5 · Clavado</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="fb-perceived-score" class="block text-xs font-semibold text-stone-700 mb-1.5">2. ¿Qué número sientes que eres realmente?</label>
+              <input id="fb-perceived-score" type="number" min="0" max="10" step="0.1" placeholder="Ej. 5.3" class="font-data w-full px-3.5 py-2.5 rounded-xl border border-[#D8D1C5] bg-white text-sm text-[#1C1B18] focus:outline-none focus:border-teal-800" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="fb-comment" class="block text-xs font-semibold text-stone-700 mb-1.5">3. ¿Qué pregunta agregarías, cambiarías o por qué crees que dio ese número?</label>
+              <textarea id="fb-comment" rows="2" placeholder="Ej. Me dio 4.8 pero me siento más cerca de 5.8 porque valoro mucho la iniciativa privada..." class="w-full px-3.5 py-2 rounded-xl border border-[#D8D1C5] bg-white text-sm text-[#1C1B18] focus:outline-none focus:border-teal-800"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="submitFeedback()" class="px-5 py-2.5 rounded-xl bg-[#1C1B18] text-[#FAF8F5] text-sm font-medium hover:bg-teal-950 transition">
+              Guardar feedback
+            </button>
+            <button type="button" onclick="copyLatestFeedback()" class="px-4 py-2.5 rounded-xl border border-[#D8D1C5] bg-white text-stone-700 text-xs sm:text-sm font-medium hover:bg-[#FAF8F5] transition">
+              Copiar feedback listo para enviar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal / Drawer de Feedback acumulado -->
+  <div id="feedback-modal" class="hidden fixed inset-0 z-50 bg-stone-950/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E6E1D8] rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#F0ECE3] flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-medium text-[#1C1B18]">Bitácora de Feedback</h3>
+          <p class="text-xs text-stone-500">Comentarios guardados localmente en este navegador</p>
+        </div>
+        <button onclick="toggleFeedbackModal(false)" class="w-8 h-8 rounded-full hover:bg-[#F4F0E8] flex items-center justify-center text-stone-500">✕</button>
+      </div>
+
+      <div id="feedback-list-container" class="p-6 overflow-y-auto space-y-3 flex-1 text-sm">
+        <!-- Lista renderizada dinámicamente -->
+      </div>
+
+      <div class="px-6 py-4 border-t border-[#F0ECE3] bg-[#FAF8F5] flex flex-wrap items-center justify-between gap-2">
+        <button onclick="exportAllFeedback()" class="px-4 py-2 rounded-xl bg-[#1C1B18] text-[#FAF8F5] text-xs font-medium hover:bg-teal-950 transition">
+          Copiar todos los feedbacks
+        </button>
+        <button onclick="clearStoredFeedback()" class="px-3 py-2 rounded-xl text-xs font-medium text-red-700 hover:bg-red-50 transition">
+          Borrar historial local
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página con firma editorial MCO -->
+  <footer class="border-t border-[#E6E1D8] py-7 px-4 text-center">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <span>Brújula Vital +40 · Instrumento exploratorio de sociología y antropología biográfica</span>
+      <span class="font-data text-[11px] tracking-wider uppercase text-stone-600">Conceptualizado por MCO · Estudio Exploratorio +40</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. BASE DE DATOS DE LAS 6 CATEGORÍAS Y 54 PREGUNTAS CALIBRADAS
+    //    polarity: '+' suma hacia 10.0 (Derecha), '-' suma hacia 0.0 (Izquierda)
+    //    weight: 1.5 (alta carga), 1.0 (estándar), 0.5 (matiz/contexto)
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        id: 'cat1',
+        shortTitle: 'Economía y trabajo',
+        title: 'Categoría 1: Trabajo, patrimonio y economía cotidiana',
+        description: 'Explora cómo tu experiencia con impuestos, propiedad, ahorro, riesgo y empleo moldea tu mirada económica.',
+        questions: [
+          { id: 1, polarity: '+', weight: 1.5, text: 'Siento que la carga fiscal e impositiva actual es excesiva y frena el esfuerzo productivo.' },
+          { id: 2, polarity: '-', weight: 1.5, text: 'Las grandes fortunas y rentas más altas deberían pagar impuestos significativamente mayores para financiar bienes comunes.' },
+          { id: 3, polarity: '+', weight: 1.0, text: 'Contar con patrimonio propio (vivienda, ahorros, negocios) hace que priorice proteger lo construido antes que redistribuir.' },
+          { id: 4, polarity: '-', weight: 1.0, text: 'La protección del empleo y los derechos laborales deben pesar más que la facilidad para despedir o flexibilizar.' },
+          { id: 5, polarity: '+', weight: 1.5, text: 'El mercado libre y la iniciativa privada resuelven los problemas económicos mejor que la intervención del Estado.' },
+          { id: 6, polarity: '-', weight: 1.5, text: 'Sectores clave como salud, educación, agua o energía deben estar garantizados o gestionados con fuerte criterio público.' },
+          { id: 7, polarity: '+', weight: 1.0, text: 'Ante dificultades económicas, confío más en mi propio ajuste, ahorro o trabajo que en apoyos estatales.' },
+          { id: 8, polarity: '-', weight: 1.0, text: 'La desigualdad económica es un rasgo estructural del sistema actual que requiere corrección estatal activa.' },
+          { id: 9, polarity: '+', weight: 0.5, text: 'Las regulaciones y trámites suelen castigar más a quienes emprenden o trabajan por cuenta propia que a los grandes actores.' }
+        ]
+      },
+      {
+        id: 'cat2',
+        shortTitle: 'Estado y servicios',
+        title: 'Categoría 2: Estado, ley y servicios públicos',
+        description: 'Mide tu confianza en las instituciones, la seguridad jurídica, el orden público y las redes de protección.',
+        questions: [
+          { id: 10, polarity: '+', weight: 1.5, text: 'El papel del Estado debe acotarse a seguridad, justicia y reglas claras, sin invadir la esfera económica y personal.' },
+          { id: 11, polarity: '-', weight: 1.5, text: 'Un Estado fuerte con servicios públicos universales y redes de protección es esencial para una sociedad decente.' },
+          { id: 12, polarity: '+', weight: 1.0, text: 'Cuando crece el aparato estatal, suele volverse más lento, costoso y burocrático de lo que promete.' },
+          { id: 13, polarity: '-', weight: 1.0, text: 'Sin leyes y controles firmes del Estado, las dinámicas de lucro dañan el medio ambiente y los derechos colectivos.' },
+          { id: 14, polarity: '+', weight: 1.5, text: 'Frente al delito o el desorden público, la firmeza policial, la ley y el orden deben ir primero.' },
+          { id: 15, polarity: '-', weight: 1.0, text: 'Los programas sociales y subsidios son indispensables para sostener a quienes atraviesan exclusión o vulnerabilidad.' },
+          { id: 16, polarity: '+', weight: 1.0, text: 'La gestión privada suele ser más ágil y eficiente que la pública cuando se trata de administrar recursos.' },
+          { id: 17, polarity: '-', weight: 1.0, text: 'Los derechos sociales básicos no deben depender de la capacidad de pago individual ni del mercado.' },
+          { id: 18, polarity: '+', weight: 0.5, text: 'Prefiero instituciones estables que conserven reglas conocidas antes que grandes reformas estructurales.' }
+        ]
+      },
+      {
+        id: 'cat3',
+        shortTitle: 'Tradición y cambio',
+        title: 'Categoría 3: Tradición, moral y cambio social',
+        description: 'Indaga en el peso que otorgas a las costumbres heredadas, la familia, la identidad y las transformaciones culturales.',
+        questions: [
+          { id: 19, polarity: '+', weight: 1.5, text: 'Respetar las tradiciones y costumbres heredadas protege la cohesión social frente a cambios bruscos.' },
+          { id: 20, polarity: '-', weight: 1.5, text: 'Ampliar derechos civiles y cuestionar normas tradicionales ha hecho una sociedad más justa y libre.' },
+          { id: 21, polarity: '+', weight: 1.0, text: 'La familia tradicional y los valores morales clásicos son la base más sólida para criar y convivir.' },
+          { id: 22, polarity: '-', weight: 1.0, text: 'Es necesario revisar y transformar jerarquías históricas (de género, origen, orientación o estatus) aunque genere debate.' },
+          { id: 23, polarity: '+', weight: 1.0, text: 'Hoy se abusa del lenguaje de la victimización y se debilita la responsabilidad individual.' },
+          { id: 24, polarity: '-', weight: 1.0, text: 'La diversidad cultural, migratoria y de formas de vida aporta riqueza y vitalidad a la sociedad.' },
+          { id: 25, polarity: '+', weight: 1.0, text: 'El sentido de nación, identidad compartida y pertenencia histórica es vital para no perder el rumbo colectivo.' },
+          { id: 26, polarity: '-', weight: 1.0, text: 'Las leyes y normas sociales deben actualizarse rápido para reflejar las nuevas formas de familia y convivencia.' },
+          { id: 27, polarity: '+', weight: 0.5, text: 'En la crianza y la escuela hace falta más disciplina, límites claros y respeto a la autoridad.' }
+        ]
+      },
+      {
+        id: 'cat4',
+        shortTitle: 'Mérito y comunidad',
+        title: 'Categoría 4: Mérito, comunidad y responsabilidad',
+        description: 'Contrasta la visión del esfuerzo individual frente al peso del entorno, la solidaridad y el cuidado mutuo.',
+        questions: [
+          { id: 28, polarity: '+', weight: 1.5, text: 'El esfuerzo personal, la constancia y las decisiones propias determinan principalmente el éxito de cada quien.' },
+          { id: 29, polarity: '-', weight: 1.5, text: 'El punto de partida, el entorno familiar y las circunstancias condicionan fuertemente lo que cada persona puede lograr.' },
+          { id: 30, polarity: '+', weight: 1.0, text: 'La ayuda a los demás es más auténtica y eficaz cuando nace de la voluntad personal, la familia o la comunidad, no del Estado.' },
+          { id: 31, polarity: '-', weight: 1.0, text: 'Quienes tenemos mayor estabilidad o ventajas tenemos el deber moral de apoyar a quienes tienen menos.' },
+          { id: 32, polarity: '+', weight: 1.0, text: 'La competencia estimula el progreso; forzar igualdad de resultados desincentiva el mérito.' },
+          { id: 33, polarity: '-', weight: 1.0, text: 'Nadie construye su bienestar en solitario: siempre dependemos de infraestructuras, cuidados y esfuerzos compartidos.' },
+          { id: 34, polarity: '+', weight: 1.0, text: 'Cada persona adulta debe responder por sus propias decisiones y riesgos sin esperar que otros cubran el costo.' },
+          { id: 35, polarity: '-', weight: 1.0, text: 'El cuidado de personas mayores, enfermas o dependientes debe ser una responsabilidad compartida por toda la sociedad.' },
+          { id: 36, polarity: '+', weight: 0.5, text: 'Premiar el rendimiento y la autosuficiencia es clave para que una comunidad prospere.' }
+        ]
+      },
+      {
+        id: 'cat5',
+        shortTitle: 'Madurez (+40)',
+        title: 'Categoría 5: Trayectoria vital y madurez (+40)',
+        description: 'Observa cómo la acumulación de años, responsabilidades y experiencias reales ha desplazado o reafirmado tu postura.',
+        questions: [
+          { id: 37, polarity: '+', weight: 1.0, text: 'Después de los 40 desconfío más de las promesas ideológicas grandes y miro más los resultados concretos.' },
+          { id: 38, polarity: '-', weight: 1.0, text: 'Con los años veo con mayor claridad que los problemas sociales requieren cambios profundos, no parches.' },
+          { id: 39, polarity: '+', weight: 1.5, text: 'Las responsabilidades acumuladas (trabajo, deudas, familia, patrimonio) me han hecho más conservador o cauto.' },
+          { id: 40, polarity: '-', weight: 1.0, text: 'Haber visto de cerca las fallas del sistema o el desgaste laboral me hizo más sensible a la justicia social.' },
+          { id: 41, polarity: '+', weight: 1.0, text: 'Hoy valoro más el orden, la tranquilidad y la previsibilidad que los grandes impulsos de cambio.' },
+          { id: 42, polarity: '-', weight: 1.0, text: 'Hoy me pesa más la injusticia y la desigualdad persistente que las tensiones o protestas que buscan cambiarlas.' },
+          { id: 43, polarity: '+', weight: 1.0, text: 'Mi experiencia vital me convence de que la autonomía y la responsabilidad propia son el ancla más segura.' },
+          { id: 44, polarity: '-', weight: 1.0, text: 'Mi experiencia vital me convence de que la solidaridad colectiva y los apoyos comunes son decisivos.' },
+          { id: 45, polarity: '+', weight: 0.5, text: 'En comparación con mi juventud, hoy me siento más cercano a posturas de orden, prudencia o derecha.' }
+        ]
+      },
+      {
+        id: 'cat6',
+        shortTitle: 'Historia y biografía',
+        title: 'Categoría 6: Historia personal, golpes y fortuna',
+        description: 'Recoge marcas biográficas concretas (duelos, carencias, protección, crianza o suerte). Usa N/A si no aplica a tu historia.',
+        questions: [
+          { id: 46, polarity: '+', weight: 0.5, text: 'Siento que en mi vida he sido relativamente afortunado o he contado con oportunidades favorables.' },
+          { id: 47, polarity: '-', weight: 1.0, text: 'He vivido etapas de carencia económica real, precariedad o falta de recursos en mi familia o en mí.' },
+          { id: 48, polarity: '-', weight: 0.5, text: 'Haber atravesado pérdidas importantes (como la muerte de un ser querido, duelo o rupturas duras) cambió mi sensibilidad hacia el dolor ajeno.' },
+          { id: 49, polarity: '-', weight: 1.0, text: 'Haber sufrido maltrato, abuso, discriminación o desprotección marcó mi postura frente al abuso de poder.' },
+          { id: 50, polarity: '+', weight: 1.0, text: 'Haber superado etapas difíciles (desempleo, crisis, quiebras o soledad) reforzó mi idea de que uno debe valerse por sí mismo.' },
+          { id: 51, polarity: '+', weight: 0.5, text: 'Tener hijos o personas a cargo ha hecho que priorice la seguridad, el legado y la estabilidad de mi núcleo cercano.' },
+          { id: 52, polarity: '-', weight: 0.5, text: 'Cuidar de otros o depender de redes de apoyo me ha hecho ver lo frágiles e interdependientes que somos.' },
+          { id: 53, polarity: '+', weight: 0.5, text: 'Si he tenido éxito o estabilidad material, siento que responde principalmente a mi propio empuje y decisiones.' },
+          { id: 54, polarity: '-', weight: 0.5, text: 'Mi historia familiar y personal me lleva a mirar con empatía a quienes hoy están en desventaja sin culpa propia.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    let state = {
+      answers: {}, // { [questionId]: 1 | 2 | 3 | 4 | 5 | 'NA' }
+      currentCatIndex: 0,
+      showAllMode: false,
+      initialGuessEnabled: true,
+      initialGuess: 5.3,
+      lastResult: null,
+      selectedFeedbackRating: null
+    };
+
+    const STORAGE_FEEDBACK_KEY = 'brujula_vital_40_feedbacks_v1';
+
+    // =========================================================================
+    // 3. INICIALIZACIÓN Y UTILIDADES UI
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      updateFeedbackBadge();
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    function switchView(viewId) {
+      ['view-welcome', 'view-quiz', 'view-results'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+
+      const progressWrap = document.getElementById('header-progress-wrap');
+      if (viewId === 'view-quiz') {
+        progressWrap.classList.remove('hidden');
+      } else {
+        progressWrap.classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      switchView('view-welcome');
+    }
+
+    // =========================================================================
+    // 4. CONTROLES DE PANTALLA DE BIENVENIDA
+    // =========================================================================
+    function toggleInitialGuess() {
+      const checked = document.getElementById('initial-guess-toggle').checked;
+      state.initialGuessEnabled = checked;
+      const controls = document.getElementById('initial-guess-controls');
+      if (checked) {
+        controls.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        controls.classList.add('opacity-40', 'pointer-events-none');
+      }
+    }
+
+    function syncGuessFromSlider(val) {
+      const num = parseFloat(val);
+      state.initialGuess = num;
+      document.getElementById('initial-guess-number').value = num.toFixed(1);
+    }
+
+    function syncGuessFromNumber(val) {
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      num = Math.max(0, Math.min(10, num));
+      state.initialGuess = num;
+      document.getElementById('initial-guess-slider').value = num;
+    }
+
+    function startQuiz() {
+      state.currentCatIndex = 0;
+      switchView('view-quiz');
+      renderQuiz();
+    }
+
+    function runDemoFill() {
+      // Genera un perfil realista y matizado de +40 años (cercano al centro con tensiones reales)
+      const demoPreset = {
+        // Cat 1
+        1: 3, 2: 5, 3: 3, 4: 4, 5: 3, 6: 4, 7: 4, 8: 4, 9: 4,
+        // Cat 2
+        10: 3, 11: 4, 12: 4, 13: 4, 14: 3, 15: 3, 16: 4, 17: 4, 18: 4,
+        // Cat 3
+        19: 3, 20: 4, 21: 2, 22: 4, 23: 4, 24: 4, 25: 3, 26: 4, 27: 4,
+        // Cat 4
+        28: 4, 29: 4, 30: 3, 31: 4, 32: 4, 33: 4, 34: 4, 35: 4, 36: 3,
+        // Cat 5
+        37: 4, 38: 3, 39: 4, 40: 3, 41: 4, 42: 3, 43: 4, 44: 3, 45: 3,
+        // Cat 6
+        46: 4, 47: 3, 48: 4, 49: 'NA', 50: 4, 51: 4, 52: 4, 53: 3, 54: 4
+      };
+      state.answers = { ...demoPreset };
+      showToast('Demo completada con perfil matizado (+40).');
+      calculateAndShowResults();
+    }
+
+    // =========================================================================
+    // 5. RENDERIZADO DEL CUESTIONARIO
+    // =========================================================================
+    function updateGlobalProgress() {
+      const total = 54;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('header-progress-label').textContent = `${answeredCount} de ${total} respondidas`;
+      document.getElementById('header-progress-pct').textContent = `${pct}%`;
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+    }
+
+    function toggleShowAllMode() {
+      state.showAllMode = !state.showAllMode;
+      const btn = document.getElementById('btn-toggle-all');
+      btn.textContent = state.showAllMode ? 'Ver por bloques' : 'Ver todas juntas';
+      renderQuiz();
+    }
+
+    function selectCategory(idx) {
+      state.currentCatIndex = idx;
+      state.showAllMode = false;
+      document.getElementById('btn-toggle-all').textContent = 'Ver todas juntas';
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevCategory() {
+      if (state.currentCatIndex > 0) {
+        state.currentCatIndex--;
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextCategory() {
+      if (state.currentCatIndex < CATEGORIES.length - 1) {
+        state.currentCatIndex++;
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        calculateAndShowResults();
+      }
+    }
+
+    function setAnswer(questionId, value) {
+      state.answers[questionId] = value;
+      updateGlobalProgress();
+      renderCategoryTabs();
+
+      // Actualizar estilo visual de los botones de esa pregunta sin re-renderizar toda la página
+      const row = document.getElementById(`q-card-${questionId}`);
+      if (row) {
+        const buttons = row.querySelectorAll('.opt-btn');
+        buttons.forEach(btn => {
+          const btnVal = btn.getAttribute('data-val');
+          const isSelected = String(value) === btnVal;
+          if (isSelected) {
+            btn.className = 'opt-btn font-data px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#1C1B18] text-[#FAF8F5] border border-[#1C1B18] shadow-2xs transition';
+          } else {
+            btn.className = 'opt-btn font-data px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#FAF8F5] text-stone-700 border border-[#E6E1D8] hover:border-stone-400 hover:bg-[#F0ECE3] transition';
+          }
+        });
+        row.classList.add('border-stone-400');
+      }
+
+      // Actualizar contador del encabezado de categoría
+      const activeCat = CATEGORIES[state.currentCatIndex];
+      const catDone = activeCat.questions.filter(q => state.answers[q.id] !== undefined).length;
+      document.getElementById('cat-answered-pill').textContent = `${catDone} / ${activeCat.questions.length} respondidas`;
+    }
+
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById('category-tabs');
+      tabsEl.innerHTML = CATEGORIES.map((cat, idx) => {
+        const answeredInCat = cat.questions.filter(q => state.answers[q.id] !== undefined).length;
+        const isComplete = answeredInCat === cat.questions.length;
+        const isActive = !state.showAllMode && idx === state.currentCatIndex;
+
+        let baseClasses = 'text-left p-2.5 rounded-xl border transition flex flex-col justify-between ';
+        if (isActive) {
+          baseClasses += 'bg-[#1C1B18] text-[#FAF8F5] border-[#1C1B18] shadow-2xs';
+        } else if (isComplete) {
+          baseClasses += 'bg-teal-50/70 text-[#1C1B18] border-teal-200 hover:border-teal-300';
+        } else {
+          baseClasses += 'bg-[#FAF8F5] text-stone-700 border-[#E6E1D8] hover:border-stone-300';
+        }
+
+        return `
+          <button type="button" onclick="selectCategory(${idx})" class="${baseClasses}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-data text-[10px] font-semibold uppercase tracking-wider ${isActive ? 'text-stone-400' : 'text-stone-400'}">0${idx + 1}</span>
+              <span class="font-data text-[10px] font-semibold ${isActive ? 'text-stone-300' : isComplete ? 'text-teal-800' : 'text-stone-500'}">${answeredInCat}/9</span>
+            </div>
+            <span class="text-xs font-medium mt-1 line-clamp-1">${cat.shortTitle}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuestionCard(q) {
+      const currentVal = state.answers[q.id];
+      const options = [
+        { val: '1', label: '1', hint: 'Total desacuerdo' },
+        { val: '2', label: '2', hint: 'En desacuerdo' },
+        { val: '3', label: '3', hint: 'Neutral' },
+        { val: '4', label: '4', hint: 'De acuerdo' },
+        { val: '5', label: '5', hint: 'Total acuerdo' },
+        { val: 'NA', label: 'N/A', hint: 'No aplica' }
+      ];
+
+      const buttonsHtml = options.map(opt => {
+        const isSelected = currentVal !== undefined && String(currentVal) === opt.val;
+        const btnClass = isSelected
+          ? 'opt-btn font-data px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#1C1B18] text-[#FAF8F5] border border-[#1C1B18] shadow-2xs transition'
+          : 'opt-btn font-data px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#FAF8F5] text-stone-700 border border-[#E6E1D8] hover:border-stone-400 hover:bg-[#F0ECE3] transition';
+
+        const parsedArg = opt.val === 'NA' ? `'NA'` : Number(opt.val);
+        return `
+          <button type="button" data-val="${opt.val}" onclick="setAnswer(${q.id}, ${parsedArg})" class="${btnClass}" title="${opt.hint}">
+            ${opt.label}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div id="q-card-${q.id}" class="bg-white border ${currentVal !== undefined ? 'border-stone-400' : 'border-[#E6E1D8]'} rounded-2xl p-5 sm:p-6 transition shadow-2xs">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="font-data text-xs font-semibold text-stone-400">#${String(q.id).padStart(2, '0')}</span>
+                ${q.weight === 1.5 ? '<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80">Factor clave</span>' : ''}
+              </div>
+              <p class="text-sm sm:text-base font-medium text-[#1C1B18] leading-snug">${q.text}</p>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 pt-1 md:pt-0">
+              ${buttonsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      updateGlobalProgress();
+      renderCategoryTabs();
+
+      const headerCard = document.getElementById('category-header-card');
+      const container = document.getElementById('questions-container');
+      const btnPrev = document.getElementById('btn-prev-cat');
+      const btnNext = document.getElementById('btn-next-cat');
+
+      if (state.showAllMode) {
+        headerCard.classList.add('hidden');
+        btnPrev.classList.add('hidden');
+        btnNext.classList.add('hidden');
+
+        container.innerHTML = CATEGORIES.map((cat, idx) => `
+          <div class="space-y-3 pt-4">
+            <div class="px-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Bloque 0${idx + 1}</span>
+              <h3 class="font-editorial text-xl font-medium text-zinc-900">${cat.title}</h3>
+            </div>
+            ${cat.questions.map(q => renderQuestionCard(q)).join('')}
+          </div>
+        `).join('');
+      } else {
+        headerCard.classList.remove('hidden');
+        btnPrev.classList.remove('hidden');
+        btnNext.classList.remove('hidden');
+
+        const activeCat = CATEGORIES[state.currentCatIndex];
+        const catDone = activeCat.questions.filter(q => state.answers[q.id] !== undefined).length;
+
+        document.getElementById('cat-badge').textContent = `Categoría ${state.currentCatIndex + 1} de ${CATEGORIES.length}`;
+        document.getElementById('cat-title').textContent = activeCat.title;
+        document.getElementById('cat-desc').textContent = activeCat.description;
+        document.getElementById('cat-answered-pill').textContent = `${catDone} / ${activeCat.questions.length} respondidas`;
+
+        container.innerHTML = activeCat.questions.map(q => renderQuestionCard(q)).join('');
+
+        btnPrev.disabled = state.currentCatIndex === 0;
+        btnNext.textContent = state.currentCatIndex === CATEGORIES.length - 1 ? 'Finalizar bloques →' : 'Siguiente bloque →';
+      }
+    }
+
+    // =========================================================================
+    // 6. MOTOR DE CÁLCULO PONDERADO Y ANÁLISIS SOCIOLÓGICO
+    // =========================================================================
+    function computeResults() {
+      let totalWeightedScore = 0;
+      let totalWeight = 0;
+      let validItemsCount = 0;
+      let naCount = 0;
+
+      const categoryStats = CATEGORIES.map(cat => {
+        let catWeightedScore = 0;
+        let catWeight = 0;
+        let catValid = 0;
+
+        cat.questions.forEach(q => {
+          const raw = state.answers[q.id];
+          if (raw === undefined || raw === 'NA') {
+            if (raw === 'NA') naCount++;
+            return;
+          }
+          const numVal = Number(raw);
+          // Polaridad '+' mantiene 1..5; polaridad '-' invierte (6 - x)
+          const directedVal = q.polarity === '+' ? numVal : (6 - numVal);
+
+          totalWeightedScore += directedVal * q.weight;
+          totalWeight += q.weight;
+          validItemsCount++;
+
+          catWeightedScore += directedVal * q.weight;
+          catWeight += q.weight;
+          catValid++;
+        });
+
+        const catAvg = catWeight > 0 ? (catWeightedScore / catWeight) : 3.0;
+        const catCoord = Math.max(0, Math.min(10, (catAvg - 1) * 2.5));
+
+        return {
+          id: cat.id,
+          shortTitle: cat.shortTitle,
+          title: cat.title,
+          validCount: catValid,
+          hasData: catWeight > 0,
+          score: Number(catCoord.toFixed(2))
+        };
+      });
+
+      const globalAvg = totalWeight > 0 ? (totalWeightedScore / totalWeight) : 3.0;
+      const globalCoord = Math.max(0, Math.min(10, (globalAvg - 1) * 2.5));
+      const roundedScore = Number(globalCoord.toFixed(2));
+      const lowBound = Number(Math.max(0, roundedScore - 0.5).toFixed(2));
+      const highBound = Number(Math.min(10, roundedScore + 0.5).toFixed(2));
+
+      // Dispersión entre categorías válidas para detectar perfiles híbridos
+      const validCatScores = categoryStats.filter(c => c.hasData).map(c => c.score);
+      let stdDev = 0;
+      if (validCatScores.length > 1) {
+        const mean = validCatScores.reduce((a, b) => a + b, 0) / validCatScores.length;
+        const variance = validCatScores.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / validCatScores.length;
+        stdDev = Math.sqrt(variance);
+      }
+
+      return {
+        score: roundedScore,
+        lowBound,
+        highBound,
+        validItemsCount,
+        naCount,
+        categoryStats,
+        stdDev: Number(stdDev.toFixed(2)),
+        timestamp: new Date().toISOString()
+      };
+    }
+
+    function getArchetypeLabel(score, stdDev) {
+      const isHybrid = stdDev >= 1.35;
+      if (score < 2.2) {
+        return {
+          title: isHybrid ? 'Izquierda Transformadora con Matices Vitales' : 'Izquierda Estructural & Redistributiva',
+          subtitle: 'Priorizas la igualdad material, los bienes públicos universales y una corrección profunda de las asimetrías sociales.'
+        };
+      }
+      if (score < 4.2) {
+        return {
+          title: isHybrid ? 'Centro-Izquierda Pragmática & Híbrida' : 'Centro-Izquierda Social & Garantista',
+          subtitle: 'Combinas una fuerte defensa de los derechos sociales y los servicios públicos con una lectura realista de la gestión cotidiana.'
+        };
+      }
+      if (score <= 5.8) {
+        return {
+          title: isHybrid ? 'Centro Híbrido de Síntesis Vital' : 'Centro Equilibrado & Pragmático (+40)',
+          subtitle: 'Tu trayectoria adulta articula simultáneamente prudencia institucional, valor por el esfuerzo propio y sensibilidad ante la desigualdad.'
+        };
+      }
+      if (score <= 7.8) {
+        return {
+          title: isHybrid ? 'Centro-Derecha Institucional con Sensibilidad Social' : 'Centro-Derecha Liberal & de Orden',
+          subtitle: 'Valoras la iniciativa privada, la previsibilidad jurídica, el mérito individual y el cuidado de lo construido a lo largo de los años.'
+        };
+      }
+      return {
+        returnTitle: true,
+        title: isHybrid ? 'Derecha Conservadora-Liberal con Tensiones Biográficas' : 'Derecha Liberal-Conservadora & de Responsabilidad Individual',
+        subtitle: 'Sostienes una visión firme sobre el Estado acotado, la propiedad, la autoridad institucional y la autonomía personal.'
+      };
+    }
+
+    function calculateAndShowResults() {
+      const res = computeResults();
+      if (res.validItemsCount < 10) {
+        showToast('Responde al menos 10 preguntas para calcular un mapa significativo.');
+        return;
+      }
+      state.lastResult = res;
+
+      // Renderizar valores numéricos principales
+      document.getElementById('res-score').textContent = res.score.toFixed(2);
+      document.getElementById('res-range').textContent = `${res.lowBound.toFixed(2)} – ${res.highBound.toFixed(2)}`;
+      document.getElementById('res-valid-count').textContent = `${res.validItemsCount} ítems válidos analizados${res.naCount > 0 ? ` (${res.naCount} N/A excluidos)` : ''}`;
+
+      const archetype = getArchetypeLabel(res.score, res.stdDev);
+      document.getElementById('res-profile-title').textContent = archetype.title;
+      document.getElementById('res-profile-subtitle').textContent = archetype.subtitle;
+
+      // Posicionar recta continua
+      const pct = res.score * 10;
+      const bandLeft = res.lowBound * 10;
+      const bandWidth = (res.highBound - res.lowBound) * 10;
+
+      document.getElementById('spectrum-main-marker').style.left = `${pct}%`;
+      document.getElementById('spectrum-main-label').textContent = res.score.toFixed(2);
+      document.getElementById('spectrum-band').style.left = `${bandLeft}%`;
+      document.getElementById('spectrum-band').style.width = `${bandWidth}%`;
+
+      // Comparación con intuición previa
+      const guessBox = document.getElementById('res-guess-comparison');
+      const guessMarker = document.getElementById('spectrum-guess-marker');
+      if (state.initialGuessEnabled && !isNaN(state.initialGuess)) {
+        const guess = state.initialGuess;
+        const diff = Number((res.score - guess).toFixed(2));
+        const absDiff = Math.abs(diff);
+        guessBox.classList.remove('hidden');
+        guessMarker.classList.remove('hidden');
+        guessMarker.style.left = `${guess * 10}%`;
+
+        let relationText = '';
+        if (absDiff <= 0.5) {
+          relationText = `¡Muy cerca de tu intuición! Estimaste <strong>${guess.toFixed(1)}</strong> y el modelo te ubica en <strong>${res.score.toFixed(2)}</strong> (dentro de tu banda esperada de ±0.5).`;
+        } else if (diff > 0) {
+          relationText = `Estimaste <strong>${guess.toFixed(1)}</strong>, pero tus respuestas prácticas y biográficas te desplazan <strong>+${absDiff.toFixed(2)} puntos hacia la derecha</strong> (<strong>${res.score.toFixed(2)}</strong>).`;
+        } else {
+          relationText = `Estimaste <strong>${guess.toFixed(1)}</strong>, pero tus respuestas prácticas y biográficas te desplazan <strong>-${absDiff.toFixed(2)} puntos hacia la izquierda</strong> (<strong>${res.score.toFixed(2)}</strong>).`;
+        }
+        guessBox.innerHTML = relationText;
+      } else {
+        guessBox.classList.add('hidden');
+        guessMarker.classList.add('hidden');
+      }
+
+      // Badge de hibridación / dispersión
+      const hybridBadge = document.getElementById('res-hybrid-badge');
+      if (res.stdDev >= 1.5) {
+        hybridBadge.textContent = `Perfil altamente híbrido (dispersión ${res.stdDev})`;
+        hybridBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900';
+      } else if (res.stdDev >= 0.9) {
+        hybridBadge.textContent = `Matices entre ejes (dispersión ${res.stdDev})`;
+        hybridBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F4F0E8] text-stone-800 border border-[#E6E1D8]';
+      } else {
+        hybridBadge.textContent = `Perfil consistente (dispersión ${res.stdDev})`;
+        hybridBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-teal-50 text-teal-900 border border-teal-200';
+      }
+
+      // Barras horizontales por categoría
+      const barsContainer = document.getElementById('category-bars-container');
+      barsContainer.innerHTML = res.categoryStats.map(cat => {
+        if (!cat.hasData) {
+          return `
+            <div class="opacity-50">
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span>${cat.shortTitle}</span>
+                <span>Sin datos (todo N/A)</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#F0ECE3] rounded-full"></div>
+            </div>
+          `;
+        }
+        const barPct = cat.score * 10;
+        let barColor = 'bg-[#1C1B18]';
+        if (cat.score < 4.0) barColor = 'bg-teal-700';
+        else if (cat.score > 6.0) barColor = 'bg-red-800';
+        else barColor = 'bg-amber-700';
+
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+              <span class="font-medium text-stone-800">${cat.shortTitle}</span>
+              <span class="font-data font-semibold text-[#1C1B18]">${cat.score.toFixed(2)} <span class="text-xs font-normal text-stone-400">/ 10</span></span>
+            </div>
+            <div class="w-full h-2.5 bg-[#F0ECE3] rounded-full overflow-hidden relative">
+              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${barPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Narrativa explicativa ("¿Por qué llegaste aquí?")
+      const validCatsSorted = [...res.categoryStats].filter(c => c.hasData).sort((a, b) => a.score - b.score);
+      const lowestCat = validCatsSorted[0];
+      const highestCat = validCatsSorted[validCatsSorted.length - 1];
+
+      const narrativeEl = document.getElementById('res-narrative');
+      let paragraphs = [];
+
+      if (lowestCat && highestCat && lowestCat.id !== highestCat.id) {
+        paragraphs.push(
+          `<p>Tu eje más inclinado hacia la <strong>izquierda (0.0)</strong> es <strong>${lowestCat.shortTitle} (${lowestCat.score.toFixed(2)})</strong>, mientras que tu ancla más inclinada hacia la <strong>derecha (10.0)</strong> aparece en <strong>${highestCat.shortTitle} (${highestCat.score.toFixed(2)})</strong>.</p>`
+        );
+      }
+
+      if (res.stdDev >= 1.2) {
+        paragraphs.push(
+          `<p>Esta brecha de <strong>${(highestCat.score - lowestCat.score).toFixed(2)} puntos</strong> entre dimensiones explica por qué las etiquetas políticas simples suelen quedarte estrechas: en la adultez (+40) es habitual combinar criterios distintos según se trate del bolsillo, las reglas institucionales o la empatía biográfica.</p>`
+        );
+      } else {
+        paragraphs.push(
+          `<p>Tus seis dimensiones vitales muestran una alineación bastante coherente alrededor de <strong>${res.score.toFixed(2)}</strong>, lo que sugiere que tu experiencia económica, institucional y biográfica convergen hacia una misma lectura del mundo.</p>`
+        );
+      }
+
+      const bioCat = res.categoryStats.find(c => c.id === 'cat6');
+      if (bioCat && bioCat.hasData) {
+        paragraphs.push(
+          `<p>En la dimensión de <strong>Historia personal, golpes y fortuna</strong> obtuviste <strong>${bioCat.score.toFixed(2)}</strong>, reflejando cómo las vivencias concretas de carencia, duelo, autonomía o estabilidad siguen operando como filtro silencioso de tus ideas actuales.</p>`
+        );
+      }
+
+      narrativeEl.innerHTML = paragraphs.join('');
+
+      // Prellenar sugerencia en feedback si tenía intuición inicial
+      if (state.initialGuessEnabled) {
+        document.getElementById('fb-perceived-score').value = state.initialGuess.toFixed(1);
+      }
+
+      switchView('view-results');
+    }
+
+    function backToQuiz() {
+      switchView('view-quiz');
+      renderQuiz();
+    }
+
+    function resetAll() {
+      state.answers = {};
+      state.currentCatIndex = 0;
+      state.lastResult = null;
+      switchView('view-welcome');
+      showToast('Cuestionario reiniciado.');
+    }
+
+    // =========================================================================
+    // 7. PORTAPAPELES Y MÓDULO DE FEEDBACK
+    // =========================================================================
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copiado al portapapeles.');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copySummaryToClipboard() {
+      if (!state.lastResult) return;
+      const r = state.lastResult;
+      const lines = [
+        `🧭 Brújula Vital +40 (MCO) — Mi resultado`,
+        `Coordenada global: ${r.score.toFixed(2)} / 10.0 (entorno ±0.5: ${r.lowBound.toFixed(2)} – ${r.highBound.toFixed(2)})`,
+        state.initialGuessEnabled ? `Intuición previa: ${state.initialGuess.toFixed(1)}` : null,
+        `--- Desglose ---`,
+        ...r.categoryStats.map(c => `• ${c.shortTitle}: ${c.hasData ? c.score.toFixed(2) : 'N/A'}`)
+      ].filter(Boolean);
+
+      copyTextFallback(lines.join('\n'));
+    }
+
+    function selectFeedbackRating(rate) {
+      state.selectedFeedbackRating = rate;
+      document.querySelectorAll('.fb-rate-btn').forEach(btn => {
+        const btnRate = Number(btn.getAttribute('data-rate'));
+        if (btnRate === rate) {
+          btn.className = 'fb-rate-btn px-4 py-2 rounded-xl border border-[#1C1B18] bg-[#1C1B18] text-sm font-semibold text-[#FAF8F5] transition';
+        } else {
+          btn.className = 'fb-rate-btn px-4 py-2 rounded-xl border border-[#D8D1C5] bg-white text-sm font-medium text-stone-700 hover:bg-[#FAF8F5] transition';
+        }
+      });
+    }
+
+    function getStoredFeedbacks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_FEEDBACK_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateFeedbackBadge() {
+      const list = getStoredFeedbacks();
+      document.getElementById('feedback-count-badge').textContent = list.length;
+    }
+
+    function submitFeedback() {
+      const rating = state.selectedFeedbackRating;
+      const perceived = document.getElementById('fb-perceived-score').value.trim();
+      const comment = document.getElementById('fb-comment').value.trim();
+
+      if (!rating && !perceived && !comment) {
+        showToast('Elige una valoración o escribe un breve comentario.');
+        return;
+      }
+
+      const entry = {
+        id: Date.now(),
+        date: new Date().toLocaleString('es-ES'),
+        calculatedScore: state.lastResult ? state.lastResult.score : null,
+        range: state.lastResult ? `${state.lastResult.lowBound} - ${state.lastResult.highBound}` : null,
+        rating: rating || 'Sin calificar',
+        perceivedScore: perceived || 'No indicado',
+        comment: comment || 'Sin comentario adicional'
+      };
+
+      const list = getStoredFeedbacks();
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_FEEDBACK_KEY, JSON.stringify(list));
+      updateFeedbackBadge();
+      showToast('¡Gracias! Tu feedback quedó guardado.');
+    }
+
+    function copyLatestFeedback() {
+      const rating = state.selectedFeedbackRating || 'Sin calificar';
+      const perceived = document.getElementById('fb-perceived-score').value.trim() || 'No indicado';
+      const comment = document.getElementById('fb-comment').value.trim() || 'Sin comentario';
+      const calc = state.lastResult ? state.lastResult.score.toFixed(2) : 'N/A';
+
+      const payload = [
+        `📝 Feedback Brújula Vital +40`,
+        `• Resultado calculado: ${calc}`,
+        `• Número autopercibido: ${perceived}`,
+        `• Precisión (1-5): ${rating}`,
+        `• Comentario: ${comment}`
+      ].join('\n');
+
+      copyTextFallback(payload);
+    }
+
+    function toggleFeedbackModal(open) {
+      const modal = document.getElementById('feedback-modal');
+      if (open) {
+        renderFeedbackList();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function renderFeedbackList() {
+      const list = getStoredFeedbacks();
+      const container = document.getElementById('feedback-list-container');
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-zinc-500 text-center py-8">Aún no hay comentarios guardados en este dispositivo.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-zinc-200 space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-zinc-500">
+            <span>${item.date}</span>
+            <span class="font-semibold text-zinc-800">Precisión: ${item.rating}/5</span>
+          </div>
+          <div class="text-xs text-zinc-700">
+            Calculado: <strong>${item.calculatedScore !== null ? item.calculatedScore : 'N/A'}</strong> · Autopercibido: <strong>${item.perceivedScore}</strong>
+          </div>
+          <p class="text-sm text-zinc-800 pt-1">${item.comment}</p>
+        </div>
+      `).join('');
+    }
+
+    function exportAllFeedback() {
+      const list = getStoredFeedbacks();
+      if (list.length === 0) {
+        showToast('No hay feedbacks para copiar.');
+        return;
+      }
+      copyTextFallback(JSON.stringify(list, null, 2));
+    }
+
+    function clearStoredFeedback() {
+      localStorage.removeItem(STORAGE_FEEDBACK_KEY);
+      updateFeedbackBadge();
+      renderFeedbackList();
+      showToast('Historial de feedback borrado.');
+    }
+  </script>
+</body>
+</html>
