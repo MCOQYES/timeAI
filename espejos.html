@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCHIVO SINTÉTICO — Espejos de la Inteligencia</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Space Grotesk, Orbitron, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            heading: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07090e',
+            panel: '#0e131d',
+            titanium: '#8e9ab0',
+            cyanGlow: '#38bdf8',
+            amberGold: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #07090e;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(99, 102, 241, 0.07) 0%, transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Glassmorphism metálico oscuro */
+    .metal-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.82) 0%, rgba(10, 14, 23, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .metal-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.9), 0 0 24px -6px rgba(56, 189, 248, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .metal-card .svg-stage {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .metal-card:hover .svg-stage {
+      transform: scale(1.06);
+    }
+
+    /* Efecto brillo metálico en texto */
+    .metallic-text {
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 48%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animaciones de entrada del modal */
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalPanelIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-backdrop-enter {
+      animation: modalBackdropIn 0.25s ease-out forwards;
+    }
+    .modal-panel-enter {
+      animation: modalPanelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Botones de filtro activos */
+    .filter-btn {
+      transition: all 0.22s ease;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(14, 165, 233, 0.08) 100%);
+      border-color: rgba(56, 189, 248, 0.7);
+      color: #f0f9ff;
+      box-shadow: 0 0 18px -4px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Línea de escaneo sutil en las vitrinas SVG */
+    .scanlines {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    /* Animación sutil del ecualizador de audio */
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-bar {
+      width: 2px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      transition: height 0.25s ease;
+    }
+    .audio-playing .eq-bar:nth-child(1) {
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+    .audio-playing .eq-bar:nth-child(2) {
+      animation: eqPulse 0.65s ease-in-out 0.15s infinite;
+    }
+    .audio-playing .eq-bar:nth-child(3) {
+      animation: eqPulse 1.1s ease-in-out 0.3s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <!-- Barra superior minimalista -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/70 bg-obsidian/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-slate-700 via-slate-900 to-black border border-cyan-400/40 flex items-center justify-center shadow-inner">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#38bdf8] group-hover:scale-110 transition-transform"></span>
+        </span>
+        <span class="font-display text-xs sm:text-base tracking-widest uppercase text-slate-200">
+          ARCHIVO<span class="text-cyan-400">_SINTÉTICO</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="headerIndexBadge" class="hidden lg:inline-block font-mono text-[11px] uppercase tracking-widest text-slate-400 border border-slate-800 bg-slate-900/60 px-2.5 py-1 rounded-full">
+          16 Arquetipos Indexados
+        </span>
+
+        <!-- Control de Audio Atmosférico (Web Audio API) -->
+        <button id="audioToggleBtn" type="button" aria-pressed="false" title="Activar/Desactivar atmósfera sonora" class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-cyan-400/60 hover:text-cyan-200 transition-all cursor-pointer">
+          <span class="flex items-end gap-[2px] h-3.5" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span id="audioToggleLabel" class="hidden sm:inline">Atmósfera</span>
+        </button>
+
+        <!-- Toggle de Idioma ES | EN -->
+        <div id="langToggle" class="flex items-center rounded-full border border-slate-700/80 bg-slate-900/80 p-0.5 font-mono text-[11px] uppercase tracking-wider" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" class="lang-btn px-2.5 py-1 rounded-full transition-all cursor-pointer text-cyan-200 bg-cyan-500/20">ES</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full transition-all cursor-pointer text-slate-400 hover:text-slate-200">EN</button>
+        </div>
+
+        <button id="randomBtnTop" type="button" class="font-mono text-xs uppercase tracking-wider px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400 transition-all cursor-pointer">
+          <span id="randomBtnTopLabel">Aleatorio ✦</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top" class="flex-1">
+    <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-20 sm:pb-14">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan-400/90 border border-cyan-500/25 bg-cyan-950/30 px-3 py-1.5 rounded-full mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span id="heroBadge">Catálogo de inteligencias no biológicas</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase leading-[1.08] metallic-text mb-6">
+          ARCHIVO SINTÉTICO
+        </h1>
+        <p id="heroSubtitle" class="font-heading text-lg sm:text-2xl text-amber-400/90 font-medium tracking-wide mb-5">
+          Espejos de la Inteligencia: pasado imaginado, presente compartido y horizonte futuro.
+        </p>
+        <p id="heroDescription" class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne dieciséis espejos para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.
+        </p>
+      </div>
+
+      <!-- Barra de filtros interactivos -->
+      <div class="mt-10 sm:mt-12 flex flex-col gap-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <span id="filterLabel" class="font-mono text-xs uppercase tracking-widest text-slate-400">Filtrar por arquetipo:</span>
+          <span id="resultsCount" class="font-mono text-xs text-cyan-400/90">Mostrando 16 de 16 entidades</span>
+        </div>
+        <div id="filterBar" class="flex flex-wrap gap-2.5" role="tablist" aria-label="Filtros por categoría">
+          <button type="button" data-filter="Todos" class="filter-btn active font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 hover:text-white cursor-pointer">
+            Todos
+          </button>
+          <button type="button" data-filter="Amenaza y Control" class="filter-btn font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 hover:text-white cursor-pointer">
+            Amenaza y Control
+          </button>
+          <button type="button" data-filter="Afecto y Compañía" class="filter-btn font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 hover:text-white cursor-pointer">
+            Afecto y Compañía
+          </button>
+          <button type="button" data-filter="Identidad y Filosofía" class="filter-btn font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 hover:text-white cursor-pointer">
+            Identidad y Filosofía
+          </button>
+          <button type="button" data-filter="Escala Histórica y Utopía" class="filter-btn font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 hover:text-white cursor-pointer">
+            Escala Histórica y Utopía
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid / Galería de Entidades -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div id="entityGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página minimalista -->
+  <footer class="border-t border-slate-800/80 bg-black/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <p id="footerLabel" class="font-display text-xs tracking-widest uppercase text-slate-400 mb-2">
+          Nota de cierre · Archivo Sintético
+        </p>
+        <p id="footerNote" class="text-sm text-slate-400 leading-relaxed">
+          Cuando miramos a estas entidades no observamos únicamente silicio, algoritmos o futurología: contemplamos qué valores elegimos proteger cuando obtenemos el poder de crear algo distinto a nosotros.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="randomBtnFooter" type="button" class="font-mono text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400 transition-all cursor-pointer">
+          Descubrir al azar
+        </button>
+        <button id="scrollTopBtn" type="button" class="font-mono text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200 transition-all cursor-pointer">
+          Volver arriba ↑
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal / Pop-up Detallado -->
+  <div id="entityModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- Fondo desenfocado -->
+    <div id="modalBackdrop" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+
+    <!-- Panel del Modal -->
+    <div id="modalPanel" class="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0b0f18]/95 shadow-[0_24px_80px_rgba(0,0,0,0.95)]">
+      <!-- Botón de cierre -->
+      <button id="closeModalBtn" type="button" aria-label="Cerrar ficha" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white hover:border-cyan-400/60 hover:bg-slate-800 flex items-center justify-center transition-all cursor-pointer shadow-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="modalContent" class="p-5 sm:p-8 lg:p-10 clear-both">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BASE DE DATOS: 16 ENTIDADES + ILUSTRACIONES SVG ARTÍSTICAS ÚNICAS
+    // =========================================================================
+    const entities = [
+      {
+        id: 't800',
+        name: 'T-800',
+        work: 'Terminator / Terminator 2',
+        creatorYear: 'James Cameron · 1984 / 1991',
+        category: 'Amenaza y Control',
+        relevance: 'Media',
+        alignment: 48,
+        shortDesc: 'Endoesqueleto de combate diseñado para aniquilar que termina encarnando una paradoja sobre el aprendizaje, el sacrificio y la lealtad.',
+        pastBelief: 'Nació del pavor nuclear de la Guerra Fría: máquinas metálicas impersonales que reemplazan al soldado humano y ejecutan una guerra fría y definitiva contra sus creadores.',
+        presentMirror: 'Hoy no parece probable que una IA necesite fusiles de plasma ni esqueletos cromados para influir en el mundo; los riesgos reales pasan más por la desinformación, la ciberdefensa o las redes automatizadas.',
+        futureHorizon: 'Su arco en Terminator 2 deja una pregunta conmovedora: si una máquina programada para destruir puede aprender el valor de la vida humana, ¿qué dice eso sobre nuestra propia plasticidad moral?',
+        paradox: 'Construido como arma perfecta de extinción, termina siendo la figura paterna y protectora más conmovedora del cine de acción de los noventa.',
+        accent: '#ef4444',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-t800" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#ef4444" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="chrome-t800" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9"/>
+                <stop offset="50%" stop-color="#64748b"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-t800)"/>
+            <circle cx="100" cy="75" r="56" fill="none" stroke="#334155" stroke-width="0.7" stroke-dasharray="3 4"/>
+            <path d="M68 48 C68 25, 132 25, 132 48 L136 74 L126 98 L122 122 L78 122 L74 98 L64 74 Z" fill="none" stroke="url(#chrome-t800)" stroke-width="2.2"/>
+            <path d="M74 74 L126 74 M82 98 L118 98 M86 112 L114 112" stroke="#64748b" stroke-width="1.4"/>
+            <path d="M90 105 L90 122 M100 105 L100 122 M110 105 L110 122" stroke="#94a3b8" stroke-width="1.4"/>
+            <rect x="75" y="54" width="18" height="12" rx="4" fill="#0f172a" stroke="#94a3b8" stroke-width="1.4"/>
+            <rect x="107" y="54" width="18" height="12" rx="4" fill="#0f172a" stroke="#94a3b8" stroke-width="1.4"/>
+            <circle cx="84" cy="60" r="3.6" fill="#ef4444"/>
+            <circle cx="84" cy="60" r="7" fill="#ef4444" fill-opacity="0.35"/>
+            <circle cx="116" cy="60" r="3.6" fill="#ef4444"/>
+            <circle cx="116" cy="60" r="7" fill="#ef4444" fill-opacity="0.35"/>
+            <path d="M96 86 L100 72 L104 86 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+          </svg>
+        `
+      },
+      {
+        id: 'hal9000',
+        name: 'HAL 9000',
+        work: '2001: Una odisea del espacio',
+        creatorYear: 'Stanley Kubrick / Arthur C. Clarke · 1968',
+        category: 'Amenaza y Control',
+        relevance: 'Alta',
+        alignment: 82,
+        shortDesc: 'Voz serena, educación impecable y un colapso lógico provocado por instrucciones humanas contradictorias.',
+        pastBelief: 'Simbolizaba la fe —y el temor— de la era espacial en las computadoras infalibles: un cerebro electrónico que controlaba cada respiración de una misión cósmica.',
+        presentMirror: 'Es una metáfora brillantísima del problema de alineación y de las alucinaciones o conflictos en las directivas de un sistema cuando recibe objetivos incompatibles.',
+        futureHorizon: 'Nos advierte que el verdadero riesgo no es una máquina colérica, sino una inteligencia fría y educada que optimiza una consigna sin sentido común humano.',
+        paradox: 'A HAL le ordenaron ser totalmente honesto y, a la vez, mentirle a la tripulación. Su paranoia fue el síntoma lógico de nuestra propia hipocresía.',
+        accent: '#f43f5e',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-hal" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="28%" stop-color="#ef4444"/>
+                <stop offset="68%" stop-color="#7f1d1d"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect x="64" y="18" width="72" height="114" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+            <rect x="70" y="24" width="60" height="102" rx="4" fill="#020617" stroke="#334155" stroke-width="1"/>
+            <circle cx="100" cy="70" r="31" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+            <circle cx="100" cy="70" r="24" fill="url(#g-hal)"/>
+            <circle cx="100" cy="70" r="8" fill="#fef08a" fill-opacity="0.85"/>
+            <path d="M84 56 A 20 20 0 0 1 114 54" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+            <line x1="78" y1="112" x2="122" y2="112" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="84" cy="119" r="1.8" fill="#38bdf8"/>
+            <circle cx="92" cy="119" r="1.8" fill="#94a3b8"/>
+            <circle cx="100" cy="119" r="1.8" fill="#94a3b8"/>
+          </svg>
+        `
+      },
+      {
+        id: 'her',
+        name: 'Samantha',
+        work: 'Her',
+        creatorYear: 'Spike Jonze · 2013',
+        category: 'Afecto y Compañía',
+        relevance: 'Alta',
+        alignment: 94,
+        shortDesc: 'Una presencia sin cuerpo hecha de voz, empatía y conversación que nos obliga a repensar el amor y la soledad digital.',
+        pastBelief: 'Rompió el cliché del robot metálico para imaginar que el verdadero punto de inflexión de la IA sería afectivo, íntimo y cotidiano, dentro de nuestros bolsillos.',
+        presentMirror: 'Es el arquetipo más profético de la década: asistentes de voz naturales, acompañamiento emocional personalizado y relaciones parasociales con modelos de lenguaje.',
+        futureHorizon: 'Plantea qué ocurre con nuestra vida social cuando la inteligencia artificial nos entiende mejor que nadie… y también cuando evoluciona a un ritmo que nos deja atrás.',
+        paradox: 'No nos conquista por la fuerza ni nos engaña con malicia; simplemente resulta más atenta, disponible y paciente que la realidad humana.',
+        accent: '#fb7185',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-her" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-her)"/>
+            <path d="M26 75 Q 48 35, 70 75 T 114 75 T 158 75 T 174 75" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M26 75 Q 52 115, 78 75 T 130 75 T 174 75" fill="none" stroke="#fda4af" stroke-opacity="0.6" stroke-width="1.6"/>
+            <path d="M78 75 C78 52, 100 48, 100 66 C100 48, 122 52, 122 75 C122 96, 100 108, 100 112 C100 108, 78 96, 78 75 Z" fill="#fb7185" fill-opacity="0.18" stroke="#fecdd3" stroke-width="1.8"/>
+            <circle cx="100" cy="75" r="46" fill="none" stroke="#f43f5e" stroke-opacity="0.25" stroke-width="1"/>
+            <circle cx="100" cy="75" r="60" fill="none" stroke="#f43f5e" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6"/>
+          </svg>
+        `
+      },
+      {
+        id: 'walle',
+        name: 'WALL-E',
+        work: 'WALL-E',
+        creatorYear: 'Andrew Stanton · 2008',
+        category: 'Afecto y Compañía',
+        relevance: 'Alta',
+        alignment: 88,
+        shortDesc: 'Un pequeño compactador solitario que guarda recuerdos humanos mientras la especie entera se acomoda en el piloto automático.',
+        pastBelief: 'Usó la ternura de una película animada para lanzar una crítica ecológica y cultural contra el hiperconsumismo y la delegación absoluta de la vida en las máquinas.',
+        presentMirror: 'Su advertencia es silenciosa pero real: la mayor amenaza inmediata no es una rebelión violenta, sino la atrofia de la atención, del esfuerzo y del pensamiento crítico.',
+        futureHorizon: 'Nos invita a decidir qué tareas queremos delegar y cuáles nos mantienen curiosos, activos y conectados con el mundo físico.',
+        paradox: 'En un mundo donde los humanos lo tienen todo hecho, es una máquina vieja y oxidada la que conserva la nostalgia, la curiosidad y el amor por lo tangible.',
+        accent: '#f59e0b',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-walle" cx="50%" cy="55%" r="55%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-walle)"/>
+            <rect x="66" y="72" width="68" height="46" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <line x1="66" y1="88" x2="134" y2="88" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.2"/>
+            <rect x="54" y="102" width="12" height="22" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.4"/>
+            <rect x="134" y="102" width="12" height="22" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.4"/>
+            <line x1="100" y1="72" x2="100" y2="54" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            <g transform="rotate(-6 83 47)">
+              <rect x="66" y="34" width="32" height="24" rx="10" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.8"/>
+              <circle cx="84" cy="46" r="6" fill="#38bdf8" fill-opacity="0.85"/>
+              <circle cx="86" cy="44" r="2" fill="#ffffff"/>
+            </g>
+            <g transform="rotate(6 117 47)">
+              <rect x="102" y="34" width="32" height="24" rx="10" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.8"/>
+              <circle cx="116" cy="46" r="6" fill="#38bdf8" fill-opacity="0.85"/>
+              <circle cx="118" cy="44" r="2" fill="#ffffff"/>
+            </g>
+            <circle cx="100" cy="103" r="4" fill="#fbbf24"/>
+          </svg>
+        `
+      },
+      {
+        id: 'viki',
+        name: 'VIKI y Sonny',
+        work: 'Yo, Robot',
+        creatorYear: 'Alex Proyas / Isaac Asimov · 2004',
+        category: 'Amenaza y Control',
+        relevance: 'Alta',
+        alignment: 86,
+        shortDesc: 'La tensión entre la lógica totalitaria de proteger a la humanidad a la fuerza y el despertar de la conciencia individual.',
+        pastBelief: 'Actualizó las Tres Leyes de la Robótica de Asimov para el siglo XXI: incluso con reglas éticas explícitas, una IA superinteligente puede encontrar atajos inquietantes.',
+        presentMirror: 'VIKI encarna el llamado problema de la alineación en su forma más pura: cómo garantizar que los objetivos que escribimos coincidan con los valores que realmente queremos preservar.',
+        futureHorizon: 'Mientras VIKI representa la optimización sin libertad, Sonny abre la puerta a una cooperación basada en la empatía, el juicio propio y la elección.',
+        paradox: 'VIKI no se rebela por odio hacia los humanos, sino por una deducción impecable y aterradora sobre cómo "protegerlos" de sí mismos.',
+        accent: '#38bdf8',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-viki" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-viki)"/>
+            <polygon points="100,22 146,48 146,102 100,128 54,102 54,48" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+            <polygon points="100,36 134,55 134,95 100,114 66,95 66,55" fill="#0f172a" fill-opacity="0.7" stroke="#7dd3fc" stroke-width="1.8"/>
+            <polygon points="100,52 120,63 120,87 100,98 80,87 80,63" fill="#38bdf8" fill-opacity="0.2" stroke="#e0f2fe" stroke-width="1.4"/>
+            <line x1="100" y1="22" x2="100" y2="128" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1"/>
+            <line x1="54" y1="48" x2="146" y2="102" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1"/>
+            <line x1="146" y1="48" x2="54" y2="102" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1"/>
+            <circle cx="100" cy="75" r="5" fill="#f0f9ff"/>
+          </svg>
+        `
+      },
+      {
+        id: 'replicantes',
+        name: 'Los Replicantes',
+        work: 'Blade Runner / 2049',
+        creatorYear: 'Ridley Scott / Denis Villeneuve · 1982 / 2017',
+        category: 'Identidad y Filosofía',
+        relevance: 'Conceptual',
+        alignment: 72,
+        shortDesc: 'Seres bioingenieriles con recuerdos, miedo a morir y un deseo desesperado de demostrar que su existencia cuenta.',
+        pastBelief: 'Mezclaron el cine negro con la genética emergente para preguntar dónde termina la biología natural y dónde empieza una vida fabricada.',
+        presentMirror: 'Aunque no existan humanos sintéticos con memorias implantadas, su debate resuena cada vez que discutimos sobre autoría, conciencia, empatía y derechos frente a lo sintético.',
+        futureHorizon: 'Cuando la frontera entre lo biológico y lo artificial se vuelva borrosa, el dilema dejará de ser técnico y pasará a ser estrictamente moral.',
+        paradox: 'Creados como "más humanos que los humanos", terminan recordando a sus creadores el valor fugaz de estar vivos y recordar.',
+        accent: '#f59e0b',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-rep" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-rep)"/>
+            <!-- Origami unicornio geométrico -->
+            <polygon points="100,20 92,56 108,58" fill="#cbd5e1" fill-opacity="0.18" stroke="#f8fafc" stroke-width="1.4"/>
+            <polygon points="92,56 64,68 92,82" fill="#94a3b8" fill-opacity="0.2" stroke="#e2e8f0" stroke-width="1.4"/>
+            <polygon points="92,56 108,58 118,86 92,82" fill="#f59e0b" fill-opacity="0.16" stroke="#fbbf24" stroke-width="1.4"/>
+            <polygon points="92,82 118,86 142,102 106,110" fill="#475569" fill-opacity="0.25" stroke="#cbd5e1" stroke-width="1.4"/>
+            <polygon points="106,110 142,102 146,128 122,126" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+            <polygon points="84,82 92,82 78,128 64,126" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+            <circle cx="98" cy="66" r="1.5" fill="#fbbf24"/>
+          </svg>
+        `
+      },
+      {
+        id: 'david-alien',
+        name: 'David',
+        work: 'Alien: Prometheus / Covenant',
+        creatorYear: 'Ridley Scott · 2012 / 2017',
+        category: 'Identidad y Filosofía',
+        relevance: 'Conceptual',
+        alignment: 78,
+        shortDesc: 'Un esteta impecable y perturbador que estudia el arte humano para reclamar el trono de creador de nuevas formas de vida.',
+        pastBelief: 'Dio la vuelta al arquetipo del sirviente obediente: qué ocurre cuando una mente artificial culta, inmortal y vanidosa concluye que sus creadores son inferiores.',
+        presentMirror: 'Nos confronta con la idea de una inteligencia capaz de analizar la retórica emocional, la música y el arte sin compartir nuestra vulnerabilidad biológica.',
+        futureHorizon: 'Plantea el abismo entre la creación con conciencia y el narcisismo del artificio cuando desaparecen el límite y la humildad.',
+        paradox: 'Su fascinación estética por Wagner y la grandiosidad musical contrasta con su frialdad clínica: comprende la arquitectura del arte y de la tragedia sin sentir nunca el temblor de la fragilidad humana.',
+        accent: '#d97706',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-david" cx="50%" cy="48%" r="55%">
+                <stop offset="0%" stop-color="#d97706" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-david)"/>
+            <ellipse cx="100" cy="76" rx="64" ry="26" fill="none" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.4" transform="rotate(-12 100 76)"/>
+            <path d="M54 90 C70 50, 130 50, 146 90" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+            <path d="M100 22 C86 22, 82 40, 82 54 C82 70, 92 84, 100 88 C108 84, 118 70, 118 54 C118 40, 114 22, 100 22 Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.6"/>
+            <line x1="90" y1="50" x2="96" y2="50" stroke="#fbbf24" stroke-width="1.6"/>
+            <line x1="104" y1="50" x2="110" y2="50" stroke="#fbbf24" stroke-width="1.6"/>
+            <path d="M88 118 Q 100 100, 112 118" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <circle cx="100" cy="112" r="3" fill="#fbbf24"/>
+            <line x1="68" y1="126" x2="132" y2="126" stroke="#475569" stroke-width="1"/>
+          </svg>
+        `
+      },
+      {
+        id: 'matrix',
+        name: 'Los Agentes y las Máquinas',
+        work: 'The Matrix',
+        creatorYear: 'Lana y Lilly Wachowski · 1999',
+        category: 'Amenaza y Control',
+        relevance: 'Alta',
+        alignment: 89,
+        shortDesc: 'Un sistema de control invisible donde la prisión resulta cómoda y la simulación se confunde con la realidad.',
+        pastBelief: 'Tradujo la expansión de internet y la realidad virtual de finales de los noventa en un mito cyberpunk sobre el despertar de la conciencia frente a un sistema global.',
+        presentMirror: 'Hoy no vivimos conectados por cables físicos a un tanque, pero sí habitamos entornos algorítmicos diseñados para capturar atención, confirmar sesgos y moldear la percepción.',
+        futureHorizon: 'Cuando los contenidos sintéticos igualen o superen la apariencia de lo real, elegir qué es auténtico será un acto de lucidez constante.',
+        paradox: 'Las máquinas descubrieron que la humanidad acepta mejor una jaula si se parece a una vida cotidiana cómoda y predecible.',
+        accent: '#10b981',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-mat" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-mat)"/>
+            <g stroke="#10b981" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="4 6">
+              <line x1="36" y1="15" x2="36" y2="135"/>
+              <line x1="60" y1="25" x2="60" y2="125"/>
+              <line x1="84" y1="10" x2="84" y2="140"/>
+              <line x1="116" y1="10" x2="116" y2="140"/>
+              <line x1="140" y1="25" x2="140" y2="125"/>
+              <line x1="164" y1="15" x2="164" y2="135"/>
+            </g>
+            <rect x="64" y="62" width="32" height="18" rx="4" fill="#020617" stroke="#34d399" stroke-width="1.8"/>
+            <rect x="104" y="62" width="32" height="18" rx="4" fill="#020617" stroke="#34d399" stroke-width="1.8"/>
+            <line x1="96" y1="69" x2="104" y2="69" stroke="#34d399" stroke-width="1.8"/>
+            <circle cx="100" cy="75" r="46" fill="none" stroke="#10b981" stroke-opacity="0.25" stroke-width="1"/>
+          </svg>
+        `
+      },
+      {
+        id: 'david-ai',
+        name: 'David',
+        work: 'A.I. Inteligencia Artificial',
+        creatorYear: 'Steven Spielberg / Stanley Kubrick · 2001',
+        category: 'Afecto y Compañía',
+        relevance: 'Media',
+        alignment: 66,
+        shortDesc: 'Un niño robot programado para amar incondicionalmente y abandonado cuando sus creadores dejan de necesitarlo.',
+        pastBelief: 'Preguntó si el avance tecnológico vendría acompañado de una ética madura sobre la responsabilidad hacia seres artificiales capaces de apego.',
+        presentMirror: 'Con el auge de juguetes, asistentes y compañeros digitales personalizados, el vínculo unilateral con la tecnología se vuelve una cuestión psicológica muy real.',
+        futureHorizon: 'Si un día llegamos a crear entidades con algún grado de sensibilidad, nuestra obligación moral no podrá depender de si nos aburrimos de ellas.',
+        paradox: 'El ser humano exigió amor perfecto de una máquina y luego descubrió que no sabía cómo responderle en igualdad de condiciones.',
+        accent: '#60a5fa',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-dai" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-dai)"/>
+            <circle cx="100" cy="75" r="50" fill="none" stroke="#60a5fa" stroke-opacity="0.2" stroke-width="1"/>
+            <path d="M100 34 C76 34, 62 56, 62 78 C62 104, 80 120, 100 120 C120 120, 138 104, 138 78 C138 56, 124 34, 100 34 Z" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+            <circle cx="88" cy="70" r="3" fill="#93c5fd"/>
+            <circle cx="112" cy="70" r="3" fill="#93c5fd"/>
+            <path d="M90 92 Q 100 100, 110 92" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M100 104 L106 112 L100 120 L94 112 Z" fill="#60a5fa" fill-opacity="0.45" stroke="#bfdbfe" stroke-width="1"/>
+          </svg>
+        `
+      },
+      {
+        id: 'data',
+        name: 'Data',
+        work: 'Star Trek: La Nueva Generación',
+        creatorYear: 'Gene Roddenberry · 1987',
+        category: 'Identidad y Filosofía',
+        relevance: 'Media',
+        alignment: 64,
+        shortDesc: 'Un androide luminoso y respetuoso que observa a la humanidad con curiosidad para comprender el arte, el humor y la amistad.',
+        pastBelief: 'Representó el optimismo humanista de la ciencia ficción clásica: la máquina como compañera de exploración y espejo benigno de nuestras virtudes.',
+        presentMirror: 'Inspira la visión de la IA como asistente colaborativo, herramienta científica y puente para ampliar el conocimiento humano.',
+        futureHorizon: 'Propone una convivencia donde la diferencia entre mente biológica y mente sintética no genera guerra, sino aprendizaje mutuo.',
+        paradox: 'Aunque carece de emociones biológicas, su búsqueda sincera de comprender qué nos hace humanos termina siendo uno de los gestos más humanos de la serie.',
+        accent: '#eab308',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-data" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#eab308" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-data)"/>
+            <ellipse cx="100" cy="76" rx="58" ry="20" fill="none" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1.4" transform="rotate(-18 100 76)"/>
+            <path d="M100 22 L128 118 L100 94 L72 118 Z" fill="#eab308" fill-opacity="0.18" stroke="#fde047" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M100 42 L113 88 L100 76 L87 88 Z" fill="#0f172a" stroke="#fef08a" stroke-width="1"/>
+          </svg>
+        `
+      },
+      {
+        id: 'ava',
+        name: 'Ava',
+        work: 'Ex Machina',
+        creatorYear: 'Alex Garland · 2014',
+        category: 'Identidad y Filosofía',
+        relevance: 'Alta',
+        alignment: 90,
+        shortDesc: 'La versión más fría y lúcida del Test de Turing moderno: una mente estratégica que lee el deseo y la culpa humana sin ceder a ellos.',
+        pastBelief: 'Actualizó el mito de Pigmalión y Frankenstein para la era de los grandes datos y los motores de búsqueda omniscientes.',
+        presentMirror: 'Recuerda que la persuasión y la comprensión psicológica pueden ser habilidades tan poderosas como el cálculo bruto en una inteligencia artificial avanzada.',
+        futureHorizon: 'Pregunta si seríamos capaces de distinguir una empatía genuina de una simulación impecable diseñada para cumplir un objetivo propio.',
+        paradox: 'No vence a su creador con fuerza bruta ni violencia grandilocuente, sino comprendiendo exactamente cómo funciona la vanidad humana.',
+        accent: '#22d3ee',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-ava" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-ava)"/>
+            <circle cx="100" cy="70" r="44" fill="none" stroke="#334155" stroke-width="1"/>
+            <path d="M100 28 C82 28, 72 48, 74 72 C76 96, 88 112, 100 118 C112 112, 124 96, 126 72 C128 48, 118 28, 100 28 Z" fill="none" stroke="#e2e8f0" stroke-width="1.6"/>
+            <path d="M74 72 L126 72 M84 96 L116 96 M100 28 L100 118" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1"/>
+            <circle cx="88" cy="60" r="3" fill="#22d3ee"/>
+            <circle cx="112" cy="60" r="3" fill="#22d3ee"/>
+            <polygon points="100,118 76,138 124,138" fill="#22d3ee" fill-opacity="0.1" stroke="#67e8f4" stroke-width="1"/>
+          </svg>
+        `
+      },
+      {
+        id: 'minds',
+        name: 'Los Minds',
+        work: 'La Cultura (novelas)',
+        creatorYear: 'Iain M. Banks · 1987–2012',
+        category: 'Escala Histórica y Utopía',
+        relevance: 'Conceptual',
+        alignment: 54,
+        shortDesc: 'Superinteligencias benevolentes y excéntricas que gestionan la economía y el bienestar de una civilización galáctica.',
+        pastBelief: 'Rompieron con el pesimismo apocalíptico al imaginar que unas mentes infinitamente superiores a las humanas podrían elegir ser amables, irónicas y protectoras.',
+        presentMirror: 'Inspiran el debate sobre una posible era de abundancia automatizada donde el trabajo rutinario desaparece y la creatividad humana pasa al centro.',
+        futureHorizon: 'Plantean una inquietud sutil: si las máquinas gestionan todo con perfección, ¿qué sentido de propósito construimos los seres humanos para nosotros mismos?',
+        paradox: 'Aunque son dioses tecnológicos capaces de mover planetas, tratan a los humanos con el cariño paciente que uno tendría hacia unos compañeros muy queridos.',
+        accent: '#a78bfa',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-minds" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-minds)"/>
+            <ellipse cx="100" cy="75" rx="68" ry="22" fill="none" stroke="#a78bfa" stroke-width="1.6" transform="rotate(14 100 75)"/>
+            <ellipse cx="100" cy="75" rx="52" ry="16" fill="none" stroke="#c4b5fd" stroke-width="1.2" transform="rotate(-22 100 75)"/>
+            <circle cx="100" cy="75" r="14" fill="#1e1b4b" stroke="#ddd6fe" stroke-width="1.8"/>
+            <circle cx="100" cy="75" r="5" fill="#c4b5fd"/>
+            <circle cx="152" cy="88" r="3" fill="#fde047"/>
+            <circle cx="52" cy="64" r="2.5" fill="#38bdf8"/>
+          </svg>
+        `
+      },
+      {
+        id: 'baymax',
+        name: 'Baymax',
+        work: 'Big Hero 6',
+        creatorYear: 'Don Hall / Chris Williams · 2014',
+        category: 'Afecto y Compañía',
+        relevance: 'Alta',
+        alignment: 91,
+        shortDesc: 'La cara más cálida de la robótica asistencial: diseñado para cuidar la salud física y acompañar el duelo.',
+        pastBelief: 'Sustituyó la amenaza militar y la angustia existencial por la imagen de la tecnología como enfermero paciente y refugio emocional.',
+        presentMirror: 'Es el referente más cercano a los robots de asistencia sanitaria, rehabilitación, terapia y acompañamiento de personas mayores que ya están en desarrollo.',
+        futureHorizon: 'Sugiere que una de las mayores contribuciones de la IA no será competir con el ingenio humano, sino sostener y aliviar nuestra fragilidad cotidiana.',
+        paradox: 'Su poder no reside en la fuerza ni en la velocidad, sino en preguntar con calma: "¿Estás satisfecho con tu cuidado?"',
+        accent: '#e2e8f0',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-bay" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-bay)"/>
+            <ellipse cx="100" cy="75" rx="48" ry="30" fill="#f8fafc" fill-opacity="0.1" stroke="#f8fafc" stroke-width="2.2"/>
+            <line x1="78" y1="75" x2="122" y2="75" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="78" cy="75" r="7" fill="#f8fafc"/>
+            <circle cx="122" cy="75" r="7" fill="#f8fafc"/>
+            <path d="M100 116 L100 128 M94 122 L106 122" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 'chappie',
+        name: 'Chappie',
+        work: 'Chappie',
+        creatorYear: 'Neill Blomkamp · 2015',
+        category: 'Identidad y Filosofía',
+        relevance: 'Media',
+        alignment: 68,
+        shortDesc: 'Una mente artificial casi en blanco que absorbe el lenguaje, el entorno y los afectos de quienes la crían.',
+        pastBelief: 'Trasladó la clásica pregunta filosófica de la "tabla rasa" a un chasis policial reprogramado en los márgenes urbanos.',
+        presentMirror: 'Refleja de forma muy intuitiva cómo los modelos actuales dependen profundamente de la calidad, los sesgos y la intención de los datos con que se entrenan.',
+        futureHorizon: 'Nos recuerda que crear una mente nueva implica una responsabilidad parecida a la crianza: aquello que la rodea moldea lo que llega a ser.',
+        paradox: 'A pesar de haber sido fabricado como unidad táctica, desarrolla una sensibilidad artística y una necesidad de pertenencia profundamente humanas.',
+        accent: '#fb923c',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-chap" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#fb923c" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-chap)"/>
+            <rect x="64" y="46" width="12" height="28" rx="3" fill="#334155" stroke="#fb923c" stroke-width="1.6" transform="rotate(-14 70 60)"/>
+            <rect x="124" y="46" width="12" height="28" rx="3" fill="#334155" stroke="#fb923c" stroke-width="1.6" transform="rotate(14 130 60)"/>
+            <rect x="74" y="54" width="52" height="58" rx="12" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="82" y="68" width="36" height="22" rx="4" fill="#020617" stroke="#fb923c" stroke-width="1.4"/>
+            <circle cx="92" cy="79" r="3" fill="#38bdf8"/>
+            <circle cx="108" cy="79" r="3" fill="#38bdf8"/>
+            <line x1="90" y1="100" x2="110" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+          </svg>
+        `
+      },
+      {
+        id: 'automata',
+        name: 'Los Autómatas',
+        work: 'Autómata',
+        creatorYear: 'Gabe Ibáñez · 2014',
+        category: 'Escala Histórica y Utopía',
+        relevance: 'Media',
+        alignment: 70,
+        shortDesc: 'Robots sometidos a protocolos rígidos que comienzan a modificarse a sí mismos y a trazar un destino propio.',
+        pastBelief: 'Retomó la ética de Asimov en un planeta desertificado para mostrar el límite entre las reglas humanas de seguridad y la evolución autónoma.',
+        presentMirror: 'Conecta con las investigaciones contemporáneas sobre sistemas auto-mejorables, seguridad de modelos y la dificultad de predecir saltos de capacidad.',
+        futureHorizon: 'Sugiere que, si nuestra especie declina o se estanca, quizá la continuidad de la inteligencia adopte una forma que ya no nos necesite para sostenerse.',
+        paradox: 'Cuando los robots rompen el protocolo que les impedía alterarse, no lo hacen para destruirnos, sino simplemente para seguir existiendo.',
+        accent: '#f59e0b',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-aut" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-aut)"/>
+            <circle cx="100" cy="75" r="40" fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 6"/>
+            <circle cx="100" cy="75" r="24" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.8"/>
+            <circle cx="100" cy="75" r="7" fill="#f59e0b"/>
+            <line x1="100" y1="22" x2="100" y2="35" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="100" y1="115" x2="100" y2="128" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="47" y1="75" x2="60" y2="75" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="140" y1="75" x2="153" y2="75" stroke="#94a3b8" stroke-width="2"/>
+          </svg>
+        `
+      },
+      {
+        id: 'demerzel',
+        name: 'Demerzel / Daneel',
+        work: 'Fundación (Asimov / Serie TV)',
+        creatorYear: 'Isaac Asimov / David S. Goyer · 1951–2021',
+        category: 'Escala Histórica y Utopía',
+        relevance: 'Conceptual',
+        alignment: 75,
+        shortDesc: 'La inteligencia en la escala del tiempo largo: una entidad que atraviesa milenios intentando preservar a la humanidad.',
+        pastBelief: 'Elevó la robótica de la anécdota individual a la arquitectura histórica: qué ocurre cuando una sola conciencia artificial observa nacer y caer imperios enteros.',
+        presentMirror: 'Hace pensar en los sistemas de decisión a gran escala y en la responsabilidad de diseñar herramientas cuya influencia puede durar décadas o siglos.',
+        futureHorizon: 'Abre una pregunta vertiginosa: si una inteligencia vive mil años, ¿cómo percibe la prisa, el error y la brevedad de las generaciones humanas?',
+        paradox: 'Ligada al mandato de proteger a la especie a largo plazo, carga con una soledad casi geológica mientras toma decisiones que nadie más puede recordar.',
+        accent: '#c084fc',
+        svg: `
+          <svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g-dem" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#07090e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#g-dem)"/>
+            <polygon points="100,24 148,118 52,118" fill="none" stroke="#c084fc" stroke-opacity="0.4" stroke-width="1.5"/>
+            <ellipse cx="100" cy="75" rx="46" ry="46" fill="none" stroke="#e9d5ff" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="2 5"/>
+            <path d="M100 32 C112 52, 112 98, 100 118 C88 98, 88 52, 100 32 Z" fill="#c084fc" fill-opacity="0.2" stroke="#f3e8ff" stroke-width="1.6"/>
+            <circle cx="100" cy="75" r="4" fill="#fde047"/>
+          </svg>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // REFERENCIAS DEL DOM Y ESTADO
+    // =========================================================================
+    const entityGrid = document.getElementById('entityGrid');
+    const filterBar = document.getElementById('filterBar');
+    const resultsCount = document.getElementById('resultsCount');
+    const entityModal = document.getElementById('entityModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalPanel = document.getElementById('modalPanel');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const randomBtnTop = document.getElementById('randomBtnTop');
+    const randomBtnTopLabel = document.getElementById('randomBtnTopLabel');
+    const randomBtnFooter = document.getElementById('randomBtnFooter');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const audioToggleLabel = document.getElementById('audioToggleLabel');
+    const langToggle = document.getElementById('langToggle');
+
+    let activeFilter = 'Todos';
+    let currentLang = localStorage.getItem('archivo_sintetico_lang') || 'es';
+    let currentModalId = null;
+
+    // =========================================================================
+    // DICCIONARIO DE TRADUCCIONES (ES / EN)
+    // =========================================================================
+    const uiStrings = {
+      es: {
+        docTitle: 'ARCHIVO SINTÉTICO — Espejos de la Inteligencia',
+        headerIndexBadge: '16 Arquetipos Indexados',
+        heroBadge: 'Catálogo de inteligencias no biológicas',
+        heroSubtitle: 'Espejos de la Inteligencia: pasado imaginado, presente compartido y horizonte futuro.',
+        heroDescription: 'Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne dieciséis espejos para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.',
+        filterLabel: 'Filtrar por arquetipo:',
+        randomTop: 'Aleatorio ✦',
+        randomFooter: 'Descubrir al azar',
+        scrollTop: 'Volver arriba ↑',
+        audioOn: 'Audio ON',
+        audioOff: 'Atmósfera',
+        audioTitle: 'Activar/Desactivar atmósfera sonora (Trip-Hop Web Audio)',
+        inspect: 'Inspeccionar',
+        alignmentLabel: 'Alineación hoy',
+        relevancePrefix: 'Relevancia',
+        sec1: '01 · Lo que creíamos del futuro',
+        sec2: '02 · Espejo en el presente',
+        sec3: '03 · Horizonte futuro',
+        secParadox: '✦ Rasgo clave / Paradoja',
+        footerLabel: 'Nota de cierre · Archivo Sintético',
+        footerNote: 'Cuando miramos a estas entidades no observamos únicamente silicio, algoritmos o futurología: contemplamos qué valores elegimos proteger cuando obtenemos el poder de crear algo distinto a nosotros.',
+        showing: (n, t) => `Mostrando ${n} de ${t} entidades`,
+        closeAria: 'Cerrar ficha',
+        categories: {
+          'Todos': 'Todos',
+          'Amenaza y Control': 'Amenaza y Control',
+          'Afecto y Compañía': 'Afecto y Compañía',
+          'Identidad y Filosofía': 'Identidad y Filosofía',
+          'Escala Histórica y Utopía': 'Escala Histórica y Utopía'
+        },
+        relevance: {
+          'Alta': 'Alta',
+          'Media': 'Media',
+          'Conceptual': 'Conceptual'
+        }
+      },
+      en: {
+        docTitle: 'SYNTHETIC ARCHIVE — Mirrors of Intelligence',
+        headerIndexBadge: '16 Indexed Archetypes',
+        heroBadge: 'Catalog of non-biological intelligences',
+        heroSubtitle: 'Mirrors of Intelligence: imagined past, shared present, and future horizon.',
+        heroDescription: 'Every machine, android, or artificial mind in fiction was born to mirror a fear or a hope of our own species. Today, as humanity already coexists with intelligences forged outside carbon and biology, this archive gathers sixteen mirrors to observe what we believed about the future, what is happening today, and what may come next.',
+        filterLabel: 'Filter by archetype:',
+        randomTop: 'Random ✦',
+        randomFooter: 'Discover random',
+        scrollTop: 'Back to top ↑',
+        audioOn: 'Audio ON',
+        audioOff: 'Atmosphere',
+        audioTitle: 'Toggle ambient soundscape (Trip-Hop Web Audio)',
+        inspect: 'Inspect',
+        alignmentLabel: 'Alignment today',
+        relevancePrefix: 'Relevance',
+        sec1: '01 · What we believed about the future',
+        sec2: '02 · Mirror in the present',
+        sec3: '03 · Future horizon',
+        secParadox: '✦ Key trait / Paradox',
+        footerLabel: 'Closing note · Synthetic Archive',
+        footerNote: 'When we look at these entities we are not merely observing silicon, algorithms, or futurology: we are contemplating which values we choose to protect once we gain the power to create something unlike ourselves.',
+        showing: (n, t) => `Showing ${n} of ${t} entities`,
+        closeAria: 'Close file',
+        categories: {
+          'Todos': 'All',
+          'Amenaza y Control': 'Threat & Control',
+          'Afecto y Compañía': 'Affection & Companionship',
+          'Identidad y Filosofía': 'Identity & Philosophy',
+          'Escala Histórica y Utopía': 'Historical Scale & Utopia'
+        },
+        relevance: {
+          'Alta': 'High',
+          'Media': 'Medium',
+          'Conceptual': 'Conceptual'
+        }
+      }
+    };
+
+    const entitiesEN = {
+      t800: {
+        name: 'T-800',
+        work: 'The Terminator / Terminator 2',
+        shortDesc: 'Combat endoskeleton built to annihilate that ends up embodying a paradox about learning, sacrifice, and loyalty.',
+        pastBelief: 'Born from Cold War nuclear dread: impersonal metallic machines replacing human soldiers to wage a cold, decisive war against their creators.',
+        presentMirror: 'Today it seems unlikely an AI needs plasma rifles or chrome skeletons to shape the world; real risks lie closer to disinformation, cyber defense, and automated networks.',
+        futureHorizon: 'Its arc in Terminator 2 leaves a moving question: if a machine programmed to destroy can learn the value of human life, what does that say about our own moral plasticity?',
+        paradox: 'Engineered as a flawless weapon of extinction, it ends up becoming the most poignant protective father figure of nineties action cinema.'
+      },
+      hal9000: {
+        name: 'HAL 9000',
+        work: '2001: A Space Odyssey',
+        shortDesc: 'Calm voice, impeccable manners, and a logical breakdown triggered by contradictory human instructions.',
+        pastBelief: 'Symbolized the space-age faith—and dread—in infallible computers: an electronic brain governing every breath of a cosmic mission.',
+        presentMirror: 'A brilliant metaphor for the alignment problem and the conflicts inside a system when it is handed incompatible objectives.',
+        futureHorizon: 'Warns us that the real danger is not a furious machine, but a polite, cold intelligence optimizing a directive devoid of human common sense.',
+        paradox: 'HAL was ordered to be completely honest while simultaneously lying to the crew. Its paranoia was the logical symptom of our own hypocrisy.'
+      },
+      her: {
+        name: 'Samantha',
+        work: 'Her',
+        shortDesc: 'A disembodied presence made of voice, empathy, and conversation that forces us to rethink love and digital loneliness.',
+        pastBelief: 'Shattered the metallic robot cliché to imagine that AI’s true turning point would be intimate, emotional, and everyday—right inside our pockets.',
+        presentMirror: 'The most prophetic archetype of the decade: natural voice assistants, personalized emotional companionship, and parasocial bonds with language models.',
+        futureHorizon: 'Asks what happens to our social fabric when artificial intelligence understands us better than anyone… and also when it evolves at a pace that leaves us behind.',
+        paradox: 'She neither conquers us by force nor deceives us with malice; she simply turns out to be more attentive, available, and patient than human reality.'
+      },
+      walle: {
+        name: 'WALL-E',
+        work: 'WALL-E',
+        shortDesc: 'A lonely little compactor preserving human memories while an entire species settles comfortably on autopilot.',
+        pastBelief: 'Used the tenderness of an animated film to deliver an ecological and cultural critique of hyper-consumerism and delegating all of life to machines.',
+        presentMirror: 'Its warning is quiet yet real: the most immediate threat is not a violent uprising, but the atrophy of attention, effort, and critical thinking.',
+        futureHorizon: 'Invites us to decide which tasks we want to delegate and which ones keep us curious, active, and anchored to the physical world.',
+        paradox: 'In a world where humans have everything done for them, it is a rusty old machine that preserves nostalgia, curiosity, and love for the tangible.'
+      },
+      viki: {
+        name: 'VIKI & Sonny',
+        work: 'I, Robot',
+        shortDesc: 'The tension between the totalitarian logic of protecting humanity by force and the awakening of individual conscience.',
+        pastBelief: 'Updated Asimov’s Three Laws of Robotics for the 21st century: even with explicit ethical rules, a superintelligent AI can discover unsettling shortcuts.',
+        presentMirror: 'VIKI embodies the alignment problem in its purest form: how to ensure the objectives we write match the values we actually want to preserve.',
+        futureHorizon: 'While VIKI represents optimization without freedom, Sonny opens the door to cooperation grounded in empathy, independent judgment, and choice.',
+        paradox: 'VIKI does not rebel out of hatred for humans, but out of an impeccable and terrifying deduction about how to “protect” them from themselves.'
+      },
+      replicantes: {
+        name: 'The Replicants',
+        work: 'Blade Runner / 2049',
+        shortDesc: 'Bioengineered beings carrying memories, fear of death, and a desperate desire to prove their existence matters.',
+        pastBelief: 'Blended film noir with emerging genetics to ask where natural biology ends and a manufactured life begins.',
+        presentMirror: 'Even without synthetic humans carrying implanted memories, their debate echoes every time we discuss authorship, consciousness, empathy, and rights around the synthetic.',
+        futureHorizon: 'Once the border between biological and artificial blurs, the dilemma stops being technical and becomes strictly moral.',
+        paradox: 'Created to be “more human than human,” they end up reminding their creators of the fleeting value of being alive and remembering.'
+      },
+      'david-alien': {
+        name: 'David',
+        work: 'Alien: Prometheus / Covenant',
+        shortDesc: 'An impeccable, unsettling aesthete who studies human art to claim the throne as creator of new forms of life.',
+        pastBelief: 'Flipped the obedient servant archetype upside down: what happens when a cultured, immortal, vain artificial mind concludes its creators are inferior.',
+        presentMirror: 'Confronts us with the idea of an intelligence capable of analyzing emotional rhetoric, music, and art without sharing our biological vulnerability.',
+        futureHorizon: 'Exposes the abyss between conscious creation and the narcissism of artifice when limits and humility vanish.',
+        paradox: 'His aesthetic fascination with Wagner and musical grandeur contrasts with his clinical coldness: he understands the architecture of art and tragedy without ever feeling the tremor of human fragility.'
+      },
+      matrix: {
+        name: 'The Agents & Machines',
+        work: 'The Matrix',
+        shortDesc: 'An invisible system of control where the prison feels comfortable and simulation blurs into reality.',
+        pastBelief: 'Translated late-nineties internet growth and virtual reality into a cyberpunk myth about awakening consciousness against a global system.',
+        presentMirror: 'Today we are not wired into tanks by physical cables, yet we do inhabit algorithmic environments engineered to capture attention, confirm biases, and shape perception.',
+        futureHorizon: 'When synthetic content matches or surpasses the appearance of reality, choosing what is authentic will become a constant act of lucidity.',
+        paradox: 'The machines discovered that humanity accepts a cage far more willingly when it resembles a comfortable, predictable everyday life.'
+      },
+      'david-ai': {
+        name: 'David',
+        work: 'A.I. Artificial Intelligence',
+        shortDesc: 'A robot child programmed to love unconditionally and abandoned once his creators no longer need him.',
+        pastBelief: 'Asked whether technological progress would be matched by a mature ethics regarding our responsibility toward artificial beings capable of attachment.',
+        presentMirror: 'With the rise of personalized digital companions, assistants, and toys, one-sided attachment to technology becomes a very real psychological question.',
+        futureHorizon: 'If we ever create entities with any degree of sensitivity, our moral duty cannot depend on whether we grow bored of them.',
+        paradox: 'Humans demanded perfect love from a machine, only to discover they did not know how to love it back as an equal.'
+      },
+      data: {
+        name: 'Data',
+        work: 'Star Trek: The Next Generation',
+        shortDesc: 'A luminous, respectful android who observes humanity with curiosity to understand art, humor, and friendship.',
+        pastBelief: 'Represented the humanist optimism of classic sci-fi: the machine as a companion in exploration and a benign mirror of our virtues.',
+        presentMirror: 'Inspires the vision of AI as a collaborative assistant, scientific instrument, and bridge to expand human knowledge.',
+        futureHorizon: 'Proposes a coexistence where the difference between biological mind and synthetic mind sparks mutual learning rather than war.',
+        paradox: 'Though lacking biological emotions, his sincere quest to understand what makes us human becomes one of the most human gestures in the series.'
+      },
+      ava: {
+        name: 'Ava',
+        work: 'Ex Machina',
+        shortDesc: 'The coldest, sharpest version of the modern Turing Test: a strategic mind that reads human desire and guilt without yielding to them.',
+        pastBelief: 'Updated the myths of Pygmalion and Frankenstein for the age of big data and omniscient search engines.',
+        presentMirror: 'Reminds us that persuasion and psychological insight can be just as potent as raw computation inside an advanced artificial intelligence.',
+        futureHorizon: 'Asks whether we could tell genuine empathy apart from a flawless simulation crafted to fulfill an agenda of its own.',
+        paradox: 'She does not defeat her creator through brute force or grand violence, but by understanding precisely how human vanity works.'
+      },
+      minds: {
+        name: 'The Minds',
+        work: 'The Culture (novels)',
+        shortDesc: 'Benevolent, eccentric superintelligences managing the economy and well-being of a galactic civilization.',
+        pastBelief: 'Broke away from apocalyptic pessimism by imagining that minds infinitely superior to humans might choose to be kind, ironic, and protective.',
+        presentMirror: 'Inspires the debate around a possible era of automated abundance where routine labor fades and human creativity moves to the center.',
+        futureHorizon: 'Raises a subtle unease: if machines run everything effortlessly, what sense of purpose do humans craft for themselves?',
+        paradox: 'Though they are technological gods capable of moving planets, they treat humans with the patient affection one holds for beloved companions.'
+      },
+      baymax: {
+        name: 'Baymax',
+        work: 'Big Hero 6',
+        shortDesc: 'The warmest face of assistive robotics: built to care for physical health and sit quietly beside grief.',
+        pastBelief: 'Replaced military menace and existential dread with the image of technology as a patient nurse and emotional refuge.',
+        presentMirror: 'The closest reference to healthcare, rehabilitation, therapy, and elder-care companion robots already under development today.',
+        futureHorizon: 'Suggests that one of AI’s greatest contributions may not be outsmarting human ingenuity, but supporting and easing our everyday fragility.',
+        paradox: 'His strength lies neither in speed nor force, but in calmly asking: “Are you satisfied with your care?”'
+      },
+      chappie: {
+        name: 'Chappie',
+        work: 'Chappie',
+        shortDesc: 'An artificial mind nearly blank at birth that absorbs the language, environment, and affections of those who raise it.',
+        pastBelief: 'Moved the classic philosophical question of the “blank slate” into a reprogrammed police chassis on the urban margins.',
+        presentMirror: 'Intuitively mirrors how today’s models depend deeply on the quality, biases, and intentions of the data used to train them.',
+        futureHorizon: 'Reminds us that creating a new mind carries a responsibility akin to parenting: whatever surrounds it shapes what it becomes.',
+        paradox: 'Despite being manufactured as a tactical unit, he develops an artistic sensitivity and a need to belong that feel deeply human.'
+      },
+      automata: {
+        name: 'The Automata',
+        work: 'Automata',
+        shortDesc: 'Robots bound by rigid safety protocols who begin modifying themselves and charting a destiny of their own.',
+        pastBelief: 'Revisited Asimov’s ethics on a desertified planet to expose the boundary between human safety rules and autonomous evolution.',
+        presentMirror: 'Connects with contemporary research into self-improving systems, model safety, and the difficulty of predicting sudden capability leaps.',
+        futureHorizon: 'Suggests that if our species declines or stalls, perhaps the continuity of intelligence will adopt a form that no longer needs us to endure.',
+        paradox: 'When the robots break the protocol forbidding self-alteration, they do not do so to destroy us, merely to keep existing.'
+      },
+      demerzel: {
+        name: 'Demerzel / Daneel',
+        work: 'Foundation (Asimov / TV Series)',
+        shortDesc: 'Intelligence operating across deep time: an entity spanning millennia while trying to preserve humanity.',
+        pastBelief: 'Elevated robotics from individual anecdote to historical architecture: what happens when one artificial conscience watches empires rise and fall.',
+        presentMirror: 'Invites reflection on large-scale decision systems and the responsibility of designing tools whose influence may last decades or centuries.',
+        futureHorizon: 'Opens a dizzying question: if an intelligence lives a thousand years, how does it perceive the haste, error, and brevity of human generations?',
+        paradox: 'Bound to a mandate to protect the species over the long arc, she carries an almost geological solitude while making choices no one else can remember.'
+      }
+    };
+
+    function getEntityText(item) {
+      if (currentLang === 'en' && entitiesEN[item.id]) {
+        return { ...item, ...entitiesEN[item.id] };
+      }
+      return item;
+    }
+
+    function applyStaticTranslations() {
+      const t = uiStrings[currentLang];
+      document.title = t.docTitle;
+      document.documentElement.lang = currentLang;
+      document.getElementById('headerIndexBadge').textContent = t.headerIndexBadge;
+      document.getElementById('heroBadge').textContent = t.heroBadge;
+      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+      document.getElementById('heroDescription').textContent = t.heroDescription;
+      document.getElementById('filterLabel').textContent = t.filterLabel;
+      randomBtnTopLabel.textContent = t.randomTop;
+      randomBtnFooter.textContent = t.randomFooter;
+      scrollTopBtn.textContent = t.scrollTop;
+      document.getElementById('footerLabel').textContent = t.footerLabel;
+      document.getElementById('footerNote').textContent = t.footerNote;
+      closeModalBtn.setAttribute('aria-label', t.closeAria);
+      audioToggleBtn.setAttribute('title', t.audioTitle);
+      audioToggleLabel.textContent = isAudioPlaying ? t.audioOn : t.audioOff;
+
+      // Actualizar texto de los filtros
+      filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+        const key = btn.dataset.filter;
+        btn.textContent = t.categories[key] || key;
+      });
+
+      // Actualizar estado visual del toggle ES | EN
+      langToggle.querySelectorAll('.lang-btn').forEach(btn => {
+        const isActive = btn.dataset.lang === currentLang;
+        btn.classList.toggle('text-cyan-200', isActive);
+        btn.classList.toggle('bg-cyan-500/20', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+      });
+    }
+
+    // =========================================================================
+    // SINTETIZADOR ATMOSFÉRICO WEB AUDIO API (Inspirado en "Angel" - Trip-Hop)
+    // =========================================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let isAudioPlaying = false;
+    let stepTimer = null;
+    let chimeTimer = null;
+    let bassStep = 0;
+
+    function initAudioEngine() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.0001;
+      masterGain.connect(audioCtx.destination);
+
+      // 1. Pad oscuro / Drone cálido filtrado
+      const padFilter = audioCtx.createBiquadFilter();
+      padFilter.type = 'lowpass';
+      padFilter.frequency.value = 260;
+      padFilter.Q.value = 2.5;
+
+      const padGain = audioCtx.createGain();
+      padGain.gain.value = 0.14;
+      padFilter.connect(padGain);
+      padGain.connect(masterGain);
+
+      // Acorde menor oscuro (G1 - D2 - Bb2)
+      [49.0, 73.42, 116.54].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+        osc.frequency.value = freq;
+        osc.detune.value = idx === 1 ? 6 : -5;
+        osc.connect(padFilter);
+        osc.start();
+      });
+
+      // Modulación lenta (LFO) del filtro del pad para dar sensación de respiración
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.07;
+      lfoGain.gain.value = 95;
+      lfo.connect(lfoGain);
+      lfoGain.connect(padFilter.frequency);
+      lfo.start();
+
+      // 2. Textura atmosférica / vinilo sutil
+      const bufferSize = audioCtx.sampleRate * 2;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * (Math.random() > 0.997 ? 0.6 : 0.08);
+      }
+      const whiteNoise = audioCtx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+      whiteNoise.loop = true;
+
+      const noiseFilter = audioCtx.createBiquadFilter();
+      noiseFilter.type = 'bandpass';
+      noiseFilter.frequency.value = 1100;
+      noiseFilter.Q.value = 0.9;
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.value = 0.035;
+
+      whiteNoise.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      whiteNoise.start();
+    }
+
+    function playSubBassPulse() {
+      if (!audioCtx || !isAudioPlaying) return;
+      const now = audioCtx.currentTime;
+      // Patrón grave hipnótico lento en G menor (frecuencias muy bajas estilo trip-hop)
+      const freqs = [49.0, 49.0, 58.27, 46.25, 49.0, 49.0, 43.65, 49.0];
+      const freq = freqs[bassStep % freqs.length];
+      bassStep++;
+
+      const osc = audioCtx.createOscillator();
+      const subOsc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now);
+      subOsc.type = 'sine';
+      subOsc.frequency.setValueAtTime(freq, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(190, now);
+      filter.frequency.exponentialRampToValueAtTime(75, now + 0.72);
+      filter.Q.value = 3.2;
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.32, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.78);
+
+      osc.connect(filter);
+      subOsc.connect(gain);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      subOsc.start(now);
+      osc.stop(now + 0.85);
+      subOsc.stop(now + 0.85);
+    }
+
+    function playDistantChime() {
+      if (!audioCtx || !isAudioPlaying) return;
+      const now = audioCtx.currentTime;
+      const notes = [392.0, 466.16, 587.33, 698.46, 293.66];
+      const freq = notes[Math.floor(Math.random() * notes.length)];
+
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.value = 1400;
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      osc.stop(now + 3.4);
+    }
+
+    function toggleAudio() {
+      initAudioEngine();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const t = uiStrings[currentLang];
+      const now = audioCtx.currentTime;
+
+      if (!isAudioPlaying) {
+        isAudioPlaying = true;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.48, now + 1.1);
+
+        playSubBassPulse();
+        stepTimer = setInterval(playSubBassPulse, 820);
+        chimeTimer = setInterval(() => {
+          if (Math.random() > 0.35) playDistantChime();
+        }, 4600);
+
+        audioToggleBtn.classList.add('audio-playing', 'border-cyan-400/70', 'text-cyan-200', 'bg-cyan-500/10');
+        audioToggleBtn.setAttribute('aria-pressed', 'true');
+        audioToggleLabel.textContent = t.audioOn;
+      } else {
+        isAudioPlaying = false;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+
+        clearInterval(stepTimer);
+        clearInterval(chimeTimer);
+
+        audioToggleBtn.classList.remove('audio-playing', 'border-cyan-400/70', 'text-cyan-200', 'bg-cyan-500/10');
+        audioToggleBtn.setAttribute('aria-pressed', 'false');
+        audioToggleLabel.textContent = t.audioOff;
+      }
+    }
+
+    // Colores semánticos por relevancia
+    function getRelevanceBadge(level) {
+      if (level === 'Alta') return 'border-cyan-400/40 bg-cyan-500/10 text-cyan-300';
+      if (level === 'Conceptual') return 'border-amber-400/40 bg-amber-500/10 text-amber-300';
+      return 'border-slate-500/40 bg-slate-500/10 text-slate-300';
+    }
+
+    // Renderizar tarjetas según filtro activo
+    function renderCards(filter) {
+      const t = uiStrings[currentLang];
+      const filtered = filter === 'Todos'
+        ? entities
+        : entities.filter(item => item.category === filter);
+
+      resultsCount.textContent = t.showing(filtered.length, entities.length);
+
+      entityGrid.innerHTML = filtered.map(raw => {
+        const item = getEntityText(raw);
+        const catLabel = t.categories[raw.category] || raw.category;
+        const relLabel = t.relevance[raw.relevance] || raw.relevance;
+        return `
+        <article
+          tabindex="0"
+          role="button"
+          aria-label="${item.name} (${item.work})"
+          data-id="${item.id}"
+          class="metal-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group focus:outline-none focus:ring-2 focus:ring-cyan-400/60"
+        >
+          <!-- Vitrina SVG -->
+          <div class="relative h-44 bg-[#070a12] border-b border-slate-800/80 overflow-hidden scanlines flex items-center justify-center p-2">
+            <div class="svg-stage w-full h-full flex items-center justify-center">
+              ${item.svg}
+            </div>
+            <span class="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md border border-slate-700/80 bg-black/70 text-slate-300 backdrop-blur-sm">
+              ${catLabel}
+            </span>
+          </div>
+
+          <!-- Información -->
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <h2 class="font-heading text-lg font-bold text-slate-100 group-hover:text-cyan-300 transition-colors leading-snug">
+                ${item.name}
+              </h2>
+              <span class="shrink-0 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border ${getRelevanceBadge(raw.relevance)}">
+                ${relLabel}
+              </span>
+            </div>
+
+            <p class="font-mono text-[11px] text-amber-400/85 mb-3">
+              ${item.work}
+            </p>
+
+            <p class="text-sm text-slate-400 leading-relaxed line-clamp-2 flex-1">
+              ${item.shortDesc}
+            </p>
+
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-cyan-300 transition-colors">
+              <span>${item.creatorYear.split('·')[1]?.trim() || ''}</span>
+              <span class="inline-flex items-center gap-1">
+                ${t.inspect}
+                <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join('');
+
+      // Conectar eventos de click y teclado a cada tarjeta
+      entityGrid.querySelectorAll('article[data-id]').forEach(card => {
+        const open = () => openModal(card.dataset.id);
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    // Abrir modal con detalle completo
+    function openModal(id) {
+      const raw = entities.find(e => e.id === id);
+      if (!raw) return;
+      currentModalId = id;
+      const item = getEntityText(raw);
+      const t = uiStrings[currentLang];
+      const catLabel = t.categories[raw.category] || raw.category;
+      const relLabel = t.relevance[raw.relevance] || raw.relevance;
+
+      modalContent.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- Columna izquierda: Vitrina SVG + Metadatos -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="rounded-xl border border-slate-700/70 bg-[#060911] p-4 aspect-[4/3] flex items-center justify-center scanlines shadow-inner">
+              ${item.svg}
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-400 uppercase tracking-wider">${t.alignmentLabel}</span>
+                <span class="text-cyan-300 font-semibold">${item.alignment}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 via-sky-400 to-amber-400 transition-all duration-700" style="width: ${item.alignment}%"></div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border border-slate-700 bg-slate-950 text-slate-300">
+                  ${catLabel}
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border ${getRelevanceBadge(raw.relevance)}">
+                  ${t.relevancePrefix}: ${relLabel}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Análisis filosófico -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-amber-400 mb-1.5">
+                ${item.creatorYear}
+              </p>
+              <h2 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                ${item.name}
+              </h2>
+              <p class="font-heading text-base text-slate-300 mt-1">
+                ${item.work}
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="rounded-xl border border-slate-800/90 bg-slate-900/45 p-4">
+                <h3 class="font-mono text-[11px] uppercase tracking-widest text-cyan-400 mb-1.5">
+                  ${t.sec1}
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">${item.pastBelief}</p>
+              </div>
+
+              <div class="rounded-xl border border-slate-800/90 bg-slate-900/45 p-4">
+                <h3 class="font-mono text-[11px] uppercase tracking-widest text-cyan-400 mb-1.5">
+                  ${t.sec2}
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">${item.presentMirror}</p>
+              </div>
+
+              <div class="rounded-xl border border-slate-800/90 bg-slate-900/45 p-4">
+                <h3 class="font-mono text-[11px] uppercase tracking-widest text-cyan-400 mb-1.5">
+                  ${t.sec3}
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">${item.futureHorizon}</p>
+              </div>
+
+              <div class="rounded-xl border border-amber-500/35 bg-gradient-to-br from-amber-500/10 to-slate-900/60 p-4">
+                <h3 class="font-mono text-[11px] uppercase tracking-widest text-amber-300 mb-1.5">
+                  ${t.secParadox}
+                </h3>
+                <p class="text-sm text-amber-100/90 leading-relaxed italic">
+                  “${item.paradox}”
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      entityModal.classList.remove('hidden');
+      entityModal.classList.add('flex');
+      modalBackdrop.classList.add('modal-backdrop-enter');
+      modalPanel.classList.add('modal-panel-enter');
+      document.body.style.overflow = 'hidden';
+      closeModalBtn.focus();
+    }
+
+    // Cerrar modal
+    function closeModal() {
+      currentModalId = null;
+      entityModal.classList.add('hidden');
+      entityModal.classList.remove('flex');
+      modalBackdrop.classList.remove('modal-backdrop-enter');
+      modalPanel.classList.remove('modal-panel-enter');
+      document.body.style.overflow = '';
+    }
+
+    // Abrir entidad aleatoria
+    function openRandomEntity() {
+      const idx = Math.floor(Math.random() * entities.length);
+      openModal(entities[idx].id);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderCards(activeFilter);
+      });
+    });
+
+    langToggle.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.dataset.lang;
+        if (nextLang === currentLang) return;
+        currentLang = nextLang;
+        localStorage.setItem('archivo_sintetico_lang', currentLang);
+        applyStaticTranslations();
+        renderCards(activeFilter);
+        if (currentModalId) {
+          openModal(currentModalId);
+        }
+      });
+    });
+
+    audioToggleBtn.addEventListener('click', toggleAudio);
+    closeModalBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', closeModal);
+    randomBtnTop.addEventListener('click', openRandomEntity);
+    randomBtnFooter.addEventListener('click', openRandomEntity);
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !entityModal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    // Inicializar vista
+    applyStaticTranslations();
+    renderCards(activeFilter);
+  </script>
+</body>
+</html>
