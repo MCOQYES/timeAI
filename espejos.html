@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mcoqyes.github.io/timeAI/espejos.html" />
   <meta property="og:title" content="ARCHIVO SINTÉTICO — Espejos de la Inteligencia" />
-  <meta property="og:description" content="Catálogo interactivo de 16 arquetipos de la IA y la vida sintética: lo que imaginamos en el cine, lo que ya nos roza hoy y lo que podría venir." />
+  <meta property="og:description" content="Catálogo interactivo de 20 espejos de la IA y la vida sintética: 16 arquetipos de la ficción y 4 modelos del presente (Gemini, GPT, Claude y DeepSeek)." />
   <meta property="og:image" content="https://mcoqyes.github.io/timeAI/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -20,7 +20,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ARCHIVO SINTÉTICO — Espejos de la Inteligencia" />
-  <meta name="twitter:description" content="Catálogo interactivo de 16 arquetipos de la IA y la vida sintética: lo que imaginamos en el cine, lo que ya nos roza hoy y lo que podría venir." />
+  <meta name="twitter:description" content="Catálogo interactivo de 20 espejos de la IA y la vida sintética: 16 arquetipos de la ficción y 4 modelos del presente (Gemini, GPT, Claude y DeepSeek)." />
   <meta name="twitter:image" content="https://mcoqyes.github.io/timeAI/og-preview.png" />
 
   <!-- Tailwind CSS -->
@@ -186,7 +186,7 @@
 
       <div class="flex items-center gap-2 sm:gap-3">
         <span id="headerIndexBadge" class="hidden lg:inline-block font-mono text-[11px] uppercase tracking-widest text-slate-400 border border-slate-800 bg-slate-900/60 px-2.5 py-1 rounded-full">
-          16 Arquetipos Indexados
+          20 Espejos Indexados
         </span>
 
         <button id="audioToggleBtn" type="button" aria-pressed="false" title="Activar/Desactivar atmósfera sonora" class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-cyan-400/60 hover:text-cyan-200 transition-all cursor-pointer">
@@ -225,7 +225,7 @@
           Espejos de la Inteligencia: pasado imaginado, presente compartido y horizonte futuro.
         </p>
         <p id="heroDescription" class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne dieciséis espejos para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.
+          Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne dieciséis arquetipos de ficción y cuatro modelos del presente para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.
         </p>
       </div>
 
@@ -233,7 +233,7 @@
       <div class="mt-10 sm:mt-12 flex flex-col gap-4">
         <div class="flex items-center justify-between flex-wrap gap-3">
           <span id="filterLabel" class="font-mono text-xs uppercase tracking-widest text-slate-400">Filtrar por arquetipo:</span>
-          <span id="resultsCount" class="font-mono text-xs text-cyan-400/90">Mostrando 16 de 16 entidades</span>
+          <span id="resultsCount" class="font-mono text-xs text-cyan-400/90">Mostrando 20 de 20 entidades</span>
         </div>
         <div id="filterBar" class="flex flex-wrap gap-2.5" role="tablist" aria-label="Filtros por categoría">
           <button type="button" data-filter="Todos" class="filter-btn active font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 hover:text-white cursor-pointer">
@@ -250,6 +250,9 @@
           </button>
           <button type="button" data-filter="Escala Histórica y Utopía" class="filter-btn font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 hover:text-white cursor-pointer">
             Escala Histórica y Utopía
+          </button>
+          <button type="button" data-filter="IA hoy" class="filter-btn font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:border-cyan-400/60 hover:text-white cursor-pointer">
+            IA hoy
           </button>
         </div>
 
@@ -570,6 +573,74 @@
         paradox: 'Ligada al mandato de proteger a la especie a largo plazo, carga con una soledad casi geológica mientras toma decisiones que nadie más puede recordar.',
         accent: '#c084fc',
         svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-dem" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.24"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-dem)"/><polygon points="100,24 148,118 52,118" fill="none" stroke="#c084fc" stroke-opacity="0.4" stroke-width="1.5"/><ellipse cx="100" cy="75" rx="46" ry="46" fill="none" stroke="#e9d5ff" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="2 5"/><path d="M100 32 C112 52, 112 98, 100 118 C88 98, 88 52, 100 32 Z" fill="#c084fc" fill-opacity="0.2" stroke="#f3e8ff" stroke-width="1.6"/><circle cx="100" cy="75" r="4" fill="#fde047"/></svg>`
+      },
+
+      // =====================================================================
+      // PRESENT DAY AI MODELS ("IA hoy" / "AI today") — JUSTO ANTES DEL CIERRE
+      // =====================================================================
+      {
+        id: 'gemini',
+        name: 'Gemini',
+        work: 'Google · Familia multimodal',
+        creatorYear: 'Presente compartido · 2023–2026',
+        category: 'IA hoy',
+        relevance: 'Alta',
+        alignment: 96,
+        shortDesc: 'Arquitectura multimodal nativa que entrelaza texto, imagen, audio, video y código dentro de un mismo espacio de atención.',
+        pastBelief: 'Durante décadas imaginamos que cada sentido digital (ver, escuchar, leer, programar) requeriría una máquina especializada e inconexa.',
+        presentMirror: 'Hoy encarna la convergencia de la percepción sintética y la escala masiva de contexto, integrado en el ecosistema cotidiano de búsqueda, trabajo y creación.',
+        futureHorizon: 'Abre la puerta a asistentes con memoria contextual profunda que actúan como interfaz transversal entre el conocimiento humano y la acción digital.',
+        paradox: 'Aunque nació de una infraestructura planetaria de datos, su prueba decisiva ocurre en la intimidad de una conversación breve y precisa.',
+        accent: '#38bdf8',
+        svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-gem" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-gem)"/><circle cx="100" cy="75" r="52" fill="none" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 5"/><path d="M100 22 C104 54, 118 68, 150 75 C118 82, 104 96, 100 128 C96 96, 82 82, 50 75 C82 68, 96 54, 100 22 Z" fill="#38bdf8" fill-opacity="0.2" stroke="#bae6fd" stroke-width="2"/><circle cx="100" cy="75" r="6" fill="#f0f9ff"/></svg>`
+      },
+      {
+        id: 'gpt',
+        name: 'GPT',
+        work: 'OpenAI · Modelos generativos y de razonamiento',
+        creatorYear: 'Presente compartido · 2018–2026',
+        category: 'IA hoy',
+        relevance: 'Alta',
+        alignment: 95,
+        shortDesc: 'El catalizador cultural que trasladó la inteligencia artificial conversacional desde los laboratorios al lenguaje cotidiano de millones.',
+        pastBelief: 'Se creía que la prueba definitiva de una mente artificial llegaría con un cuerpo robótico, no con una caja de texto capaz de redactar, traducir y razonar.',
+        presentMirror: 'Funciona como el espejo más visible del salto hacia la IA de propósito general: versatilidad extrema, uso masivo y debates globales sobre empleo, autoría y seguridad.',
+        futureHorizon: 'Plantea cómo evoluciona la cultura cuando generar borradores, código o hipótesis deja de ser escaso y el criterio humano pasa a ser el recurso clave.',
+        paradox: 'Popularizó la idea de que las máquinas "conversan" con naturalidad humana justo en el momento en que sus procesos internos se vuelven más opacos.',
+        accent: '#10b981',
+        svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-gpt" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-gpt)"/><polygon points="100,26 142,50 142,100 100,124 58,100 58,50" fill="none" stroke="#34d399" stroke-width="1.8" stroke-opacity="0.8"/><polygon points="100,42 128,58 128,92 100,108 72,92 72,58" fill="#10b981" fill-opacity="0.16" stroke="#a7f3d0" stroke-width="1.4" transform="rotate(30 100 75)"/><circle cx="100" cy="75" r="8" fill="#0f172a" stroke="#6ee7b7" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'claude',
+        name: 'Claude',
+        work: 'Anthropic · Alineación y síntesis editorial',
+        creatorYear: 'Presente compartido · 2023–2026',
+        category: 'IA hoy',
+        relevance: 'Alta',
+        alignment: 93,
+        shortDesc: 'Un modelo concebido alrededor de la claridad del lenguaje, la ingeniería de software cuidadosa y los principios explícitos de seguridad.',
+        pastBelief: 'La ciencia ficción solía enfrentar la inteligencia con la prudencia moral, como si aumentar la capacidad implicara necesariamente perder el control.',
+        presentMirror: 'Representa el esfuerzo contemporáneo por incrustar criterios éticos y de contención en el propio diseño del asistente, buscando rigor, matiz y colaboración honesta.',
+        futureHorizon: 'Explora si una IA diseñada para ser cauta y explicable puede sostener ese equilibrio a medida que los sistemas ganan autonomía.',
+        paradox: 'Cuanto más sobrio, respetuoso y preciso intenta ser un modelo, más visible se vuelve la pregunta sobre qué valores humanos elegimos codificar en él.',
+        accent: '#f59e0b',
+        svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-claude" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-claude)"/><g stroke="#fbbf24" stroke-width="2" stroke-linecap="round"><line x1="100" y1="30" x2="100" y2="120" stroke-opacity="0.55"/><line x1="55" y1="75" x2="145" y2="75" stroke-opacity="0.55"/><line x1="68" y1="43" x2="132" y2="107" stroke-opacity="0.85"/><line x1="132" y1="43" x2="68" y2="107" stroke-opacity="0.85"/></g><circle cx="100" cy="75" r="14" fill="#0b0f18" stroke="#fde68a" stroke-width="2"/><circle cx="100" cy="75" r="4.5" fill="#f59e0b"/></svg>`
+      },
+      {
+        id: 'deepseek',
+        name: 'DeepSeek',
+        work: 'DeepSeek · Eficiencia y pesos abiertos',
+        creatorYear: 'Presente compartido · 2024–2026',
+        category: 'IA hoy',
+        relevance: 'Alta',
+        alignment: 91,
+        shortDesc: 'La irrupción del razonamiento de frontera bajo el paradigma de eficiencia algorítmica y apertura de pesos a la comunidad.',
+        pastBelief: 'Se asumía que la inteligencia artificial de vanguardia sería un monopolio exclusivo de unos pocos centros con presupuestos energéticos colosales.',
+        presentMirror: 'Demuestra que la optimización ingeniosa y la publicación abierta pueden redistribuir rápidamente quién construye, audita y adapta la IA.',
+        futureHorizon: 'Acelera un futuro multipolar donde la autonomía tecnológica y la soberanía sobre los modelos pesan tanto como su potencia bruta.',
+        paradox: 'Democratizar las herramientas más capaces multiplica al mismo tiempo la innovación científica y la dificultad de gobernar sus riesgos.',
+        accent: '#818cf8',
+        svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-deep" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#818cf8" stop-opacity="0.3"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-deep)"/><ellipse cx="100" cy="75" rx="56" ry="26" fill="none" stroke="#818cf8" stroke-width="1.6" stroke-opacity="0.6"/><path d="M52 75 Q 76 48, 100 75 T 148 75" fill="none" stroke="#c7d2fe" stroke-width="2"/><path d="M62 86 Q 82 108, 102 86 T 142 86" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="100" cy="75" r="5" fill="#e0e7ff"/></svg>`
       }
     ];
 
@@ -596,10 +667,10 @@
     const uiStrings = {
       es: {
         docTitle: 'ARCHIVO SINTÉTICO — Espejos de la Inteligencia',
-        headerIndexBadge: '16 Arquetipos Indexados',
+        headerIndexBadge: '20 Espejos Indexados',
         heroBadge: 'Catálogo de inteligencias no biológicas',
         heroSubtitle: 'Espejos de la Inteligencia: pasado imaginado, presente compartido y horizonte futuro.',
-        heroDescription: 'Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne dieciséis espejos para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.',
+        heroDescription: 'Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne dieciséis arquetipos de ficción y cuatro modelos del presente para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.',
         filterLabel: 'Filtrar por arquetipo:',
         legendTitle: 'Convenciones:',
         legendMediaBadge: 'Media',
@@ -635,7 +706,8 @@
           'Amenaza y Control': 'Amenaza y Control',
           'Afecto y Compañía': 'Afecto y Compañía',
           'Identidad y Filosofía': 'Identidad y Filosofía',
-          'Escala Histórica y Utopía': 'Escala Histórica y Utopía'
+          'Escala Histórica y Utopía': 'Escala Histórica y Utopía',
+          'IA hoy': 'IA hoy'
         },
         relevance: {
           'Alta': 'Alta',
@@ -645,10 +717,10 @@
       },
       en: {
         docTitle: 'SYNTHETIC ARCHIVE — Mirrors of Intelligence',
-        headerIndexBadge: '16 Indexed Archetypes',
+        headerIndexBadge: '20 Indexed Mirrors',
         heroBadge: 'Catalog of non-biological intelligences',
         heroSubtitle: 'Mirrors of Intelligence: imagined past, shared present, and future horizon.',
-        heroDescription: 'Every machine, android, or artificial mind in fiction was born to mirror a fear or a hope of our own species. Today, as humanity already coexists with intelligences forged outside carbon and biology, this archive gathers sixteen mirrors to observe what we believed about the future, what is happening today, and what may come next.',
+        heroDescription: 'Every machine, android, or artificial mind in fiction was born to mirror a fear or a hope of our own species. Today, as humanity already coexists with intelligences forged outside carbon and biology, this archive gathers sixteen fictional archetypes and four present-day models to observe what we believed about the future, what is happening today, and what may come next.',
         filterLabel: 'Filter by archetype:',
         legendTitle: 'Conventions:',
         legendMediaBadge: 'Medium',
@@ -684,7 +756,8 @@
           'Amenaza y Control': 'Threat & Control',
           'Afecto y Compañía': 'Affection & Companionship',
           'Identidad y Filosofía': 'Identity & Philosophy',
-          'Escala Histórica y Utopía': 'Historical Scale & Utopia'
+          'Escala Histórica y Utopía': 'Historical Scale & Utopia',
+          'IA hoy': 'AI today'
         },
         relevance: {
           'Alta': 'High',
@@ -710,7 +783,11 @@
       baymax: { name: 'Baymax', work: 'Big Hero 6', shortDesc: 'The warmest face of assistive robotics: built to care for physical health and sit quietly beside grief.', pastBelief: 'Replaced military menace and existential dread with the image of technology as a patient nurse and emotional refuge.', presentMirror: 'The closest reference to healthcare, rehabilitation, therapy, and elder-care companion robots already under development today.', futureHorizon: 'Suggests that one of AI’s greatest contributions may not be outsmarting human ingenuity, but supporting and easing our everyday fragility.', paradox: 'His strength lies neither in speed nor force, but in calmly asking: “Are you satisfied with your care?”' },
       chappie: { name: 'Chappie', work: 'Chappie', shortDesc: 'An artificial mind nearly blank at birth that absorbs the language, environment, and affections of those who raise it.', pastBelief: 'Moved the classic philosophical question of the “blank slate” into a reprogrammed police chassis on the urban margins.', presentMirror: 'Intuitively mirrors how today’s models depend deeply on the quality, biases, and intentions of the data used to train them.', futureHorizon: 'Reminds us that creating a new mind carries a responsibility akin to parenting: whatever surrounds it shapes what it becomes.', paradox: 'Despite being manufactured as a tactical unit, he develops an artistic sensitivity and a need to belong that feel deeply human.' },
       automata: { name: 'The Automata', work: 'Automata', shortDesc: 'Robots bound by rigid safety protocols who begin modifying themselves and charting a destiny of their own.', pastBelief: 'Revisited Asimov’s ethics on a desertified planet to expose the boundary between human safety rules and autonomous evolution.', presentMirror: 'Connects with contemporary research into self-improving systems, model safety, and the difficulty of predicting sudden capability leaps.', futureHorizon: 'Suggests that if our species declines or stalls, perhaps the continuity of intelligence will adopt a form that no longer needs us to endure.', paradox: 'When the robots break the protocol forbidding self-alteration, they do not do so to destroy us, merely to keep existing.' },
-      demerzel: { name: 'Demerzel / Daneel', work: 'Foundation (Asimov / TV Series)', shortDesc: 'Intelligence operating across deep time: an entity spanning millennia while trying to preserve humanity.', pastBelief: 'Elevated robotics from individual anecdote to historical architecture: what happens when one artificial conscience watches empires rise and fall.', presentMirror: 'Invites reflection on large-scale decision systems and the responsibility of designing tools whose influence may last decades or centuries.', futureHorizon: 'Opens a dizzying question: if an intelligence lives a thousand years, how does it perceive the haste, error, and brevity of human generations?', paradox: 'Bound to a mandate to protect the species over the long arc, she carries an almost geological solitude while making choices no one else can remember.' }
+      demerzel: { name: 'Demerzel / Daneel', work: 'Foundation (Asimov / TV Series)', shortDesc: 'Intelligence operating across deep time: an entity spanning millennia while trying to preserve humanity.', pastBelief: 'Elevated robotics from individual anecdote to historical architecture: what happens when one artificial conscience watches empires rise and fall.', presentMirror: 'Invites reflection on large-scale decision systems and the responsibility of designing tools whose influence may last decades or centuries.', futureHorizon: 'Opens a dizzying question: if an intelligence lives a thousand years, how does it perceive the haste, error, and brevity of human generations?', paradox: 'Bound to a mandate to protect the species over the long arc, she carries an almost geological solitude while making choices no one else can remember.' },
+      gemini: { name: 'Gemini', work: 'Google · Multimodal family', shortDesc: 'Native multimodal architecture weaving text, image, audio, video, and code into a single space of attention.', pastBelief: 'For decades we assumed each digital sense—seeing, hearing, reading, coding—would demand its own isolated specialist machine.', presentMirror: 'Today it embodies the convergence of synthetic perception and massive context, woven directly into everyday search, work, and creation.', futureHorizon: 'Opens the door to assistants with deep contextual memory acting as a bridge between human knowledge and digital action.', paradox: 'Though forged inside a planetary data infrastructure, its decisive test unfolds inside the intimacy of a brief, precise conversation.' },
+      gpt: { name: 'GPT', work: 'OpenAI · Generative & reasoning models', shortDesc: 'The cultural catalyst that moved conversational AI from research labs into the daily language of millions.', pastBelief: 'Many believed the definitive proof of an artificial mind would arrive inside a robotic body, not a text box able to write, translate, and reason.', presentMirror: 'Serves as the most visible mirror of general-purpose AI: broad versatility, mass adoption, and global debates over labor, authorship, and safety.', futureHorizon: 'Asks how culture evolves when generating drafts, code, or hypotheses becomes abundant and human judgment turns into the scarce resource.', paradox: 'It popularized the sense that machines “speak” with human ease at the very moment their internal workings grew more opaque.' },
+      claude: { name: 'Claude', work: 'Anthropic · Alignment & editorial synthesis', shortDesc: 'A model shaped around clarity of language, careful software engineering, and explicit safety principles.', pastBelief: 'Sci-fi routinely pitted intelligence against moral restraint, as if growing capability inevitably meant losing control.', presentMirror: 'Represents the contemporary push to embed ethical boundaries into the assistant’s design itself, aiming for rigor, nuance, and honest collaboration.', futureHorizon: 'Explores whether an AI built to be cautious and explainable can hold that balance as systems gain autonomy.', paradox: 'The calmer, more respectful, and more precise a model tries to be, the clearer the question becomes: which human values did we choose to encode in it?' },
+      deepseek: { name: 'DeepSeek', work: 'DeepSeek · Efficiency & open weights', shortDesc: 'The rise of frontier reasoning under algorithmic efficiency and community-accessible open weights.', pastBelief: 'It was widely assumed frontier artificial intelligence would remain the exclusive monopoly of a handful of centers with colossal energy budgets.', presentMirror: 'Shows how clever optimization and open releases can quickly redistribute who builds, audits, and adapts AI.', futureHorizon: 'Accelerates a multipolar future where technological autonomy and sovereignty over models matter as much as raw scale.', paradox: 'Democratizing the most capable tools multiplies scientific innovation and, at the same time, the challenge of governing their risks.' }
     };
 
     function getEntityText(item) {
@@ -948,6 +1025,9 @@
         const catLabel = t.categories[raw.category] || raw.category;
         const relLabel = t.relevance[raw.relevance] || raw.relevance;
         const relTip = t.relevanceDesc[raw.relevance] || '';
+        const catBadgeClass = raw.category === 'IA hoy'
+          ? 'border-amber-400/50 bg-amber-950/75 text-amber-200'
+          : 'border-slate-700/80 bg-black/70 text-slate-300';
         return `
         <article
           tabindex="0"
@@ -960,7 +1040,7 @@
             <div class="svg-stage w-full h-full flex items-center justify-center">
               ${item.svg}
             </div>
-            <span class="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md border border-slate-700/80 bg-black/70 text-slate-300 backdrop-blur-sm">
+            <span class="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md border ${catBadgeClass} backdrop-blur-sm">
               ${catLabel}
             </span>
           </div>
