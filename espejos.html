@@ -179,7 +179,7 @@
         <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-slate-700 via-slate-900 to-black border border-cyan-400/40 flex items-center justify-center shadow-inner">
           <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#38bdf8] group-hover:scale-110 transition-transform"></span>
         </span>
-        <span class="font-display text-xs sm:text-base tracking-widest uppercase text-slate-200">
+        <span id="brandLogoText" class="font-display text-xs sm:text-base tracking-widest uppercase text-slate-200">
           ARCHIVO<span class="text-cyan-400">_SINTÉTICO</span>
         </span>
       </a>
@@ -218,7 +218,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
           <span id="heroBadge">Catálogo de inteligencias no biológicas</span>
         </div>
-        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase leading-[1.08] metallic-text mb-6">
+        <h1 id="heroTitle" class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase leading-[1.08] metallic-text mb-6">
           ARCHIVO SINTÉTICO
         </h1>
         <p id="heroSubtitle" class="font-heading text-lg sm:text-2xl text-amber-400/90 font-medium tracking-wide mb-5">
@@ -803,8 +803,10 @@
     const uiStrings = {
       es: {
         docTitle: 'ARCHIVO SINTÉTICO — Espejos de la Inteligencia',
-        headerIndexBadge: '21 Espejos Indexados',
+        brandLogoHtml: 'ARCHIVO<span class="text-cyan-400">_SINTÉTICO</span>',
+        headerIndexBadge: '24 Espejos Indexados',
         heroBadge: 'Catálogo de inteligencias no biológicas',
+        heroTitle: 'ARCHIVO SINTÉTICO',
         heroSubtitle: 'Espejos de la Inteligencia: pasado imaginado, presente compartido y horizonte futuro.',
         heroDescription: 'Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne veinte arquetipos de ficción y cuatro modelos del presente para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.',
         filterLabel: 'Filtrar por arquetipo:',
@@ -856,8 +858,10 @@
       },
       en: {
         docTitle: 'SYNTHETIC ARCHIVE — Mirrors of Intelligence',
+        brandLogoHtml: 'SYNTHETIC<span class="text-cyan-400">_ARCHIVE</span>',
         headerIndexBadge: '24 Indexed Mirrors',
         heroBadge: 'Catalog of non-biological intelligences',
+        heroTitle: 'SYNTHETIC ARCHIVE',
         heroSubtitle: 'Mirrors of Intelligence: imagined past, shared present, and future horizon.',
         heroDescription: 'Every machine, android, or artificial mind in fiction was born to mirror a fear or a hope of our own species. Today, as humanity already coexists with intelligences forged outside carbon and biology, this archive gathers twenty fictional archetypes and four present-day models to observe what we believed about the future, what is happening today, and what may come next.',
         filterLabel: 'Filter by archetype:',
@@ -947,8 +951,11 @@
       const t = uiStrings[currentLang];
       document.title = t.docTitle;
       document.documentElement.lang = currentLang;
+      const brandEl = document.getElementById('brandLogoText');
+      if (brandEl) brandEl.innerHTML = t.brandLogoHtml;
       document.getElementById('headerIndexBadge').textContent = t.headerIndexBadge;
       document.getElementById('heroBadge').textContent = t.heroBadge;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
       document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
       document.getElementById('heroDescription').textContent = t.heroDescription;
       document.getElementById('filterLabel').textContent = t.filterLabel;
