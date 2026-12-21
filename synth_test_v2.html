@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prueba de Síntesis 7s — Archivo Sintético (MP3 + Synth)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #07090e; color: #e2e8f0; }
+    .active-card { border-color: rgba(56, 189, 248, 0.75); box-shadow: 0 0 24px -6px rgba(56, 189, 248, 0.35); }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 font-sans">
+  <div class="w-full max-w-2xl rounded-2xl border border-slate-800 bg-[#0d121d] p-6 sm:p-8 shadow-2xl space-y-6">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-400">Prototipo Híbrido · MP3 + Web Audio</p>
+        <h1 class="text-2xl font-bold tracking-tight text-white mt-1">Firmas Atmosféricas (7 s)</h1>
+        <p class="font-mono text-[11px] text-slate-400 mt-1">Busca primero <span class="text-cyan-300">audio/&lt;id&gt;.mp3</span> y cae al sintetizador si no existe.</p>
+      </div>
+      <button id="stopBtn" class="font-mono text-xs uppercase tracking-wider px-3 py-2 rounded-lg border border-slate-700 text-slate-300 hover:border-rose-400/60 hover:text-rose-200 transition-colors cursor-pointer">
+        Detener ■
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <button data-id="t800" class="entity-btn rounded-xl border border-slate-700/80 bg-slate-900/70 p-4 text-left hover:border-red-400/60 transition-all cursor-pointer">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-red-400">01 · Pulso industrial</span>
+        <span class="block text-lg font-bold text-white mt-1">T-800</span>
+        <span class="block font-mono text-[11px] text-slate-400 mt-1">audio/t800.mp3</span>
+      </button>
+
+      <button data-id="hal9000" class="entity-btn rounded-xl border border-slate-700/80 bg-slate-900/70 p-4 text-left hover:border-rose-400/60 transition-all cursor-pointer">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-rose-400">02 · Drone glacial</span>
+        <span class="block text-lg font-bold text-white mt-1">HAL 9000</span>
+        <span class="block font-mono text-[11px] text-slate-400 mt-1">audio/hal9000.mp3</span>
+      </button>
+
+      <button data-id="tars" class="entity-btn rounded-xl border border-slate-700/80 bg-slate-900/70 p-4 text-left hover:border-sky-400/60 transition-all cursor-pointer">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-sky-400">03 · Relojería / órgano</span>
+        <span class="block text-lg font-bold text-white mt-1">TARS</span>
+        <span class="block font-mono text-[11px] text-slate-400 mt-1">audio/tars.mp3</span>
+      </button>
+    </div>
+
+    <!-- Barra de progreso del loop -->
+    <div class="space-y-2 pt-2">
+      <div class="flex justify-between font-mono text-[11px] text-slate-400">
+        <span id="statusLabel">En espera — elige una entidad</span>
+        <span id="timeLabel">0.0 / 7.0 s</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+        <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-cyan-500 to-amber-400"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LOOP_DURATION = 7.0; // segundos
+    const AUDIO_BASE = 'audio/';
+    const AI_TODAY_IDS = new Set(['gemini', 'gpt', 'claude', 'deepseek']);
+
+    let ctx = null;
+    let master = null;
+    let mp3Player = null;
+    let activeId = null;
+    let loopTimer = null;
+    let rafId = null;
+    let cycleStart = 0;
+
+    function ensureAudio() {
+      if (ctx) return;
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      master.gain.value = 0.7;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 2600;
+      master.connect(filter);
+      filter.connect(ctx.destination);
+    }
+
+    function ensureMp3Player() {
+      if (mp3Player) return mp3Player;
+      mp3Player = new Audio();
+      mp3Player.loop = true;
+      mp3Player.preload = 'metadata';
+      mp3Player.volume = 0.85;
+      return mp3Player;
+    }
+
+    function setActiveButton(id) {
+      document.querySelectorAll('.entity-btn').forEach(b => {
+        b.classList.toggle('active-card', b.dataset.id === id);
+      });
+    }
+
+    function playTone({ freq, type = 'sine', start, dur, peak = 0.14, cutoff = 1200, attack = 0.02 }) {
+      const osc = ctx.createOscillator();
+      const flt = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(cutoff, start);
+      flt.frequency.exponentialRampToValueAtTime(Math.max(cutoff * 0.35, 140), start + dur);
+
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(peak, start + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+      osc.connect(flt);
+      flt.connect(g);
+      g.connect(master);
+
+      osc.start(start);
+      osc.stop(start + dur + 0.05);
+    }
+
+    function scheduleCycle(id) {
+      if (!ctx || activeId !== id) return;
+      const t0 = ctx.currentTime + 0.05;
+      cycleStart = t0;
+
+      if (id === 't800') {
+        const bursts = [0.0, 3.5];
+        const step = 0.21;
+        bursts.forEach((burstStart) => {
+          for (let i = 0; i < 5; i++) {
+            const hitTime = t0 + burstStart + i * step;
+
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(135, hitTime);
+            osc.frequency.exponentialRampToValueAtTime(42, hitTime + 0.14);
+
+            g.gain.setValueAtTime(0.0001, hitTime);
+            g.gain.exponentialRampToValueAtTime(0.32, hitTime + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0001, hitTime + 0.19);
+
+            osc.connect(g);
+            g.connect(master);
+            osc.start(hitTime);
+            osc.stop(hitTime + 0.21);
+
+            const punch = ctx.createOscillator();
+            const pFilter = ctx.createBiquadFilter();
+            const pg = ctx.createGain();
+            punch.type = 'triangle';
+            punch.frequency.setValueAtTime(220, hitTime);
+            punch.frequency.exponentialRampToValueAtTime(75, hitTime + 0.08);
+
+            pFilter.type = 'lowpass';
+            pFilter.frequency.setValueAtTime(900, hitTime);
+
+            pg.gain.setValueAtTime(0.0001, hitTime);
+            pg.gain.exponentialRampToValueAtTime(0.14, hitTime + 0.004);
+            pg.gain.exponentialRampToValueAtTime(0.0001, hitTime + 0.11);
+
+            punch.connect(pFilter);
+            pFilter.connect(pg);
+            pg.connect(master);
+            punch.start(hitTime);
+            punch.stop(hitTime + 0.13);
+          }
+        });
+      }
+
+      if (id === 'hal9000') {
+        playTone({ freq: 146.83, type: 'sine', start: t0, dur: 6.9, peak: 0.12, cutoff: 900, attack: 0.9 });
+        playTone({ freq: 220.0, type: 'triangle', start: t0 + 0.2, dur: 6.7, peak: 0.05, cutoff: 650, attack: 1.4 });
+        playTone({ freq: 587.33, type: 'sine', start: t0 + 2.4, dur: 2.2, peak: 0.03, cutoff: 1400, attack: 0.4 });
+        playTone({ freq: 554.37, type: 'sine', start: t0 + 4.8, dur: 2.1, peak: 0.028, cutoff: 1200, attack: 0.4 });
+      }
+
+      if (id === 'tars') {
+        const arp = [155.56, 233.08, 311.13, 233.08, 155.56, 233.08, 349.23, 233.08, 155.56, 233.08, 311.13, 233.08, 207.65, 233.08];
+        arp.forEach((f, idx) => {
+          playTone({ freq: f, type: 'triangle', start: t0 + idx * 0.5, dur: 0.46, peak: 0.09, cutoff: 1100, attack: 0.02 });
+        });
+        playTone({ freq: 77.78, type: 'sawtooth', start: t0, dur: 6.9, peak: 0.06, cutoff: 320, attack: 0.5 });
+      }
+    }
+
+    function updateSynthProgress() {
+      if (!activeId || !ctx) return;
+      const elapsed = Math.min(Math.max(ctx.currentTime - cycleStart, 0), LOOP_DURATION);
+      document.getElementById('progressBar').style.width = `${(elapsed / LOOP_DURATION) * 100}%`;
+      document.getElementById('timeLabel').textContent = `${elapsed.toFixed(1)} / 7.0 s`;
+      rafId = requestAnimationFrame(updateSynthProgress);
+    }
+
+    function updateMp3Progress() {
+      if (!activeId || !mp3Player) return;
+      const dur = Number.isFinite(mp3Player.duration) && mp3Player.duration > 0
+        ? mp3Player.duration
+        : LOOP_DURATION;
+      const elapsed = mp3Player.currentTime % dur;
+      document.getElementById('progressBar').style.width = `${(elapsed / dur) * 100}%`;
+      document.getElementById('timeLabel').textContent = `${elapsed.toFixed(1)} / ${dur.toFixed(1)} s`;
+      rafId = requestAnimationFrame(updateMp3Progress);
+    }
+
+    function startSynthLoop(id) {
+      ensureAudio();
+      if (ctx.state === 'suspended') ctx.resume();
+
+      activeId = id;
+      setActiveButton(id);
+      document.getElementById('statusLabel').textContent = `Synth (fallback): ${id.toUpperCase()}`;
+
+      scheduleCycle(id);
+      loopTimer = setInterval(() => scheduleCycle(id), LOOP_DURATION * 1000);
+      rafId = requestAnimationFrame(updateSynthProgress);
+    }
+
+    function playEntityLoop(id) {
+      const wasSame = activeId === id;
+      stopAll();
+      if (wasSame) return;
+
+      activeId = id;
+      setActiveButton(id);
+
+      const src = `${AUDIO_BASE}${id}.mp3`;
+      if (!AI_TODAY_IDS.has(id)) {
+        const player = ensureMp3Player();
+        player.src = src;
+        player.currentTime = 0;
+
+        player.play()
+          .then(() => {
+            document.getElementById('statusLabel').textContent = `MP3: ${src}`;
+            rafId = requestAnimationFrame(updateMp3Progress);
+          })
+          .catch(() => {
+            startSynthLoop(id);
+          });
+      } else {
+        startSynthLoop(id);
+      }
+    }
+
+    function stopAll() {
+      activeId = null;
+      clearInterval(loopTimer);
+      cancelAnimationFrame(rafId);
+
+      if (mp3Player) {
+        mp3Player.pause();
+        mp3Player.removeAttribute('src');
+        mp3Player.load();
+      }
+
+      setActiveButton(null);
+      document.getElementById('statusLabel').textContent = 'En espera — elige una entidad';
+      document.getElementById('timeLabel').textContent = '0.0 / 7.0 s';
+      document.getElementById('progressBar').style.width = '0%';
+    }
+
+    document.querySelectorAll('.entity-btn').forEach(btn => {
+      btn.addEventListener('click', () => playEntityLoop(btn.dataset.id));
+    });
+    document.getElementById('stopBtn').addEventListener('click', stopAll);
+  </script>
+</body>
+</html>
