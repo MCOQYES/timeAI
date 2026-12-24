@@ -1225,63 +1225,64 @@
         mode: 'bell'
       };
 
-      const totalSteps = 16;
-      for (let i = 0; i < totalSteps; i++) {
-        const delay = i * cfg.stepMs;
-        const timerId = setTimeout(() => {
-          if (!audioCtx || activeModalAudioId !== item.id) return;
-          const t = audioCtx.currentTime;
-          const freq = cfg.notes[i % cfg.notes.length] * (i >= 8 && cfg.mode === 'sweep' ? 1.25 : 1);
+    let stepIndex = 0;
 
-          const osc = audioCtx.createOscillator();
-          const sub = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          const env = audioCtx.createGain();
-
-          osc.type = cfg.wave;
-          osc.frequency.setValueAtTime(freq * 0.94, t);
-          osc.frequency.exponentialRampToValueAtTime(freq, t + cfg.glide);
-
-          sub.type = 'sine';
-          sub.frequency.setValueAtTime(cfg.mode === 'acid' ? freq * 0.5 : freq * 2, t);
-          sub.detune.value = cfg.mode === 'bell' ? 7 : -6;
-
-          filter.type = cfg.mode === 'sweep' ? 'bandpass' : 'lowpass';
-          const cutoffStart = cfg.mode === 'acid' ? freq * 4.5 : freq * 3.2;
-          const cutoffEnd = cfg.mode === 'burst' ? 700 : Math.max(freq * 1.1, 260);
-          filter.frequency.setValueAtTime(cutoffStart, t);
-          filter.frequency.exponentialRampToValueAtTime(cutoffEnd, t + cfg.stepMs / 1000 * 1.4);
-          filter.Q.value = cfg.q;
-
-          const stepGain = cfg.mode === 'burst' && i % 4 === 3 ? peak * 0.25 : peak * 0.65;
-          env.gain.setValueAtTime(0.0001, t);
-          env.gain.exponentialRampToValueAtTime(stepGain, t + 0.015);
-          env.gain.exponentialRampToValueAtTime(0.0001, t + (cfg.stepMs / 1000) * 1.35);
-
-          osc.connect(filter);
-          sub.connect(filter);
-          filter.connect(env);
-          env.connect(audioCtx.destination);
-
-          osc.start(t);
-          sub.start(t);
-          osc.stop(t + cfg.stepMs / 1000 * 1.45);
-          sub.stop(t + cfg.stepMs / 1000 * 1.45);
-        }, delay);
-        synthSeqTimers.push(timerId);
+    const triggerStep = () => {
+      if (!audioCtx || activeModalAudioId !== item.id) {
+        clearSynthSequence();
+        return;
       }
+      const t = audioCtx.currentTime;
+      const i = stepIndex % 16;
+      const freq = cfg.notes[i % cfg.notes.length] * (i >= 8 && cfg.mode === 'sweep' ? 1.25 : 1);
 
-      setModalAudioUi(true, uiStrings[currentLang].playingFreqBtn);
-      clearTimeout(modalAudioTimer);
-      const totalMs = totalSteps * cfg.stepMs + 220;
-      modalAudioTimer = setTimeout(() => {
-        if (activeModalAudioId === item.id) {
-          activeModalAudioId = null;
-          setModalAudioUi(false);
-          if (isAudioPlaying) setDroneVolume(0.48, 0.6);
-        }
-      }, totalMs);
-    }
+      const osc = audioCtx.createOscillator();
+      const sub = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+
+      osc.type = cfg.wave;
+      osc.frequency.setValueAtTime(freq * 0.94, t);
+      osc.frequency.exponentialRampToValueAtTime(freq, t + cfg.glide);
+
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(cfg.mode === 'acid' ? freq * 0.5 : freq * 2, t);
+      sub.detune.value = cfg.mode === 'bell' ? 7 : -6;
+
+      filter.type = cfg.mode === 'sweep' ? 'bandpass' : 'lowpass';
+      const cutoffStart = cfg.mode === 'acid' ? freq * 4.5 : freq * 3.2;
+      const cutoffEnd = cfg.mode === 'burst' ? 700 : Math.max(freq * 1.1, 260);
+      filter.frequency.setValueAtTime(cutoffStart, t);
+      filter.frequency.exponentialRampToValueAtTime(cutoffEnd, t + (cfg.stepMs / 1000) * 1.4);
+      filter.Q.value = cfg.q;
+
+      const stepGain = cfg.mode === 'burst' && i % 4 === 3 ? peak * 0.25 : peak * 0.65;
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.exponentialRampToValueAtTime(stepGain, t + 0.015);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + (cfg.stepMs / 1000) * 1.35);
+
+      osc.connect(filter);
+      sub.connect(filter);
+      filter.connect(env);
+      env.connect(audioCtx.destination);
+
+      osc.start(t);
+      sub.start(t);
+      osc.stop(t + (cfg.stepMs / 1000) * 1.45);
+      sub.stop(t + (cfg.stepMs / 1000) * 1.45);
+
+      stepIndex++;
+    };
+
+    setModalAudioUi(true, uiStrings[currentLang].playingFreqBtn);
+    clearTimeout(modalAudioTimer);
+
+    // Dispara el primer paso al instante y luego repite ad infinitum
+    triggerStep();
+    const loopId = setInterval(triggerStep, cfg.stepMs);
+    synthSeqTimers.push(loopId);
+  }
+  
     // Firma sonora híbrida por entidad: prioriza audio/<id>.mp3 en bucle y cae a Web Audio si no existe o es IA hoy
     function playEntityFrequency(item, forcePlay = false) {
       if (!forcePlay && !isAudioPlaying) return;
