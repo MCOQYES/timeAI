@@ -1191,12 +1191,13 @@
           mode: 'sweep'
         },
         gpt: {
-          stepMs: 95,
-          wave: 'square',
-          notes: [440.0, 659.25, 830.61, 440.0, 880.0, 523.25, 659.25, 987.77, 440.0],
-          glide: 0.015,
-          q: 2.2,
-          mode: 'burst'
+              
+          stepMs: 155, // antes 95 — mucho más respirable en loop
+            wave: 'square', // o 'triangle' si la quieres menos cortante
+            notes: [440.0, 659.25, 830.61, 440.0, 880.0, 523.25, 659.25, 987.77, 440.0],
+            glide: 0.02,
+            q: 2.2,
+            mode: 'burst'
         },
         claude: {
           stepMs: 175,
@@ -1282,7 +1283,7 @@
     const loopId = setInterval(triggerStep, cfg.stepMs);
     synthSeqTimers.push(loopId);
   }
-  
+
     // Firma sonora híbrida por entidad: prioriza audio/<id>.mp3 en bucle y cae a Web Audio si no existe o es IA hoy
     function playEntityFrequency(item, forcePlay = false) {
       if (!forcePlay && !isAudioPlaying) return;
