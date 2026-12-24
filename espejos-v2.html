@@ -1199,14 +1199,11 @@
             q: 2.2,
             mode: 'burst'
         },
-        claude: {
-          stepMs: 175,
-          wave: 'sine',
-          notes: [392.0, 587.33, 698.46, 880.0, 1046.5, 783.99, 587.33, 392.0],
-          glide: 0.05,
-          q: 1.4,
-          mode: 'bell'
-        },
+claude: {      // campana cálida que sube y se posa
+  stepMs: 150, wave: 'sine',
+  notes: [293.66, 440.0, 554.37, 659.26, 880.0, 739.99, 587.33],
+  glide: 0.03, q: 1.2, mode: 'bell'
+},
         deepseek: {
           stepMs: 130,
           wave: 'sawtooth',
