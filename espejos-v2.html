@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mcoqyes.github.io/timeAI/espejos.html" />
   <meta property="og:title" content="ARCHIVO SINTÉTICO — Espejos de la Inteligencia" />
-  <meta property="og:description" content="Catálogo interactivo de 28 espejos de la IA y la vida sintética: 24 arquetipos de la ficción y 4 modelos del presente (Gemini, GPT, Claude y DeepSeek)." />
+  <meta property="og:description" content="Catálogo interactivo de 32 espejos de la IA y la vida sintética: 24 arquetipos de la ficción y 8 modelos del presente (Gemini, GPT, Claude, DeepSeek, Copilot, Grok, Perplexity y Qwen)." />
   <meta property="og:image" content="https://mcoqyes.github.io/timeAI/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -20,7 +20,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ARCHIVO SINTÉTICO — Espejos de la Inteligencia" />
-  <meta name="twitter:description" content="Catálogo interactivo de 28 espejos de la IA y la vida sintética: 24 arquetipos de la ficción y 4 modelos del presente (Gemini, GPT, Claude y DeepSeek)." />
+  <meta name="twitter:description" content="Catálogo interactivo de 32 espejos de la IA y la vida sintética: 24 arquetipos de la ficción y 8 modelos del presente (Gemini, GPT, Claude, DeepSeek, Copilot, Grok, Perplexity y Qwen)." />
   <meta name="twitter:image" content="https://mcoqyes.github.io/timeAI/og-preview.png" />
 
   <!-- Tailwind CSS -->
@@ -186,7 +186,7 @@
 
       <div class="flex items-center gap-2 sm:gap-3">
         <span id="headerIndexBadge" class="hidden lg:inline-block font-mono text-[11px] uppercase tracking-widest text-slate-400 border border-slate-800 bg-slate-900/60 px-2.5 py-1 rounded-full">
-          28 Espejos Indexados
+          32 Espejos Indexados
         </span>
 
         <button id="audioToggleBtn" type="button" aria-pressed="false" title="Activar/Desactivar atmósfera sonora" class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-cyan-400/60 hover:text-cyan-200 transition-all cursor-pointer">
@@ -225,7 +225,7 @@
           Espejos de la Inteligencia: pasado imaginado, presente compartido y horizonte futuro.
         </p>
         <p id="heroDescription" class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne veinticuatro arquetipos de ficción y cuatro modelos del presente para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.
+          Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne veinticuatro arquetipos de ficción y ocho modelos del presente para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.
         </p>
       </div>
 
@@ -233,7 +233,7 @@
       <div class="mt-10 sm:mt-12 flex flex-col gap-4">
         <div class="flex items-center justify-between flex-wrap gap-3">
           <span id="filterLabel" class="font-mono text-xs uppercase tracking-widest text-slate-400">Filtrar por arquetipo:</span>
-          <span id="resultsCount" class="font-mono text-xs text-cyan-400/90">Mostrando 28 de 28 entidades</span>
+          <span id="resultsCount" class="font-mono text-xs text-cyan-400/90">Mostrando 32 de 32 entidades</span>
         </div>
         <div id="filterBar" class="flex flex-wrap gap-2.5" role="tablist" aria-label="Filtros por categoría">
           <button type="button" data-filter="Todos" class="filter-btn active font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 hover:text-white cursor-pointer">
@@ -899,6 +899,86 @@
         paradox: 'Democratizar las herramientas más capaces multiplica al mismo tiempo la innovación científica y la dificultad de gobernar sus riesgos.',
         accent: '#818cf8',
         svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-deep" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#818cf8" stop-opacity="0.3"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-deep)"/><ellipse cx="100" cy="75" rx="56" ry="26" fill="none" stroke="#818cf8" stroke-width="1.6" stroke-opacity="0.6"/><path d="M52 75 Q 76 48, 100 75 T 148 75" fill="none" stroke="#c7d2fe" stroke-width="2"/><path d="M62 86 Q 82 108, 102 86 T 142 86" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="100" cy="75" r="5" fill="#e0e7ff"/></svg>`
+      },
+      {
+        id: 'copilot',
+        name: 'Copilot',
+        work: 'Microsoft · IA embebida en el flujo de trabajo',
+        creatorYear: 'Presente compartido · 2023–2026',
+        year: 2023,
+        category: 'IA hoy',
+        relevance: 'Alta',
+        alignment: 90,
+        freq: 493.88,
+        note: 'B4',
+        wave: 'triangle',
+        shortDesc: 'El asistente incrustado en documentos, sistemas operativos y repositorios que convierte la oficina en una mesa de coedición.',
+        pastBelief: 'Se pensaba que la automatización corporativa llegaría como macros rígidas o paneles separados, no como una capa transversal dentro de cada archivo.',
+        presentMirror: 'Encarna la normalización institucional de la IA: gobernanza empresarial, permisos, productividad diaria y fricción entre velocidad y criterio.',
+        futureHorizon: 'Plantea si el trabajo del conocimiento se vuelve más creativo o más homogéneo cuando la redacción base ya viene prearmada.',
+        paradox: 'Su ambición es desaparecer en el margen de cada herramienta, pero su impacto real reescribe cómo se coordina el trabajo humano.',
+        accent: '#0ea5e9',
+        svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-cop" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.28"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-cop)"/><rect x="52" y="42" width="96" height="66" rx="14" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.7"/><rect x="66" y="56" width="30" height="38" rx="6" fill="#0ea5e9" fill-opacity="0.18" stroke="#bae6fd" stroke-width="1.4"/><rect x="104" y="56" width="30" height="38" rx="6" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.4"/><line x1="72" y1="68" x2="90" y2="68" stroke="#e0f2fe" stroke-width="1.4"/><line x1="110" y1="75" x2="128" y2="75" stroke="#38bdf8" stroke-width="1.4"/></svg>`
+      },
+      {
+        id: 'grok',
+        name: 'Grok',
+        work: 'xAI · Pulso en tiempo real y fricción cultural',
+        creatorYear: 'Presente compartido · 2023–2026',
+        year: 2023,
+        category: 'IA hoy',
+        relevance: 'Alta',
+        alignment: 84,
+        freq: 220.00,
+        note: 'A3',
+        wave: 'sawtooth',
+        shortDesc: 'El contrapunto irreverente conectado al flujo en vivo de la conversación pública, la sátira y la disputa informativa.',
+        pastBelief: 'La ficción solía retratar a las inteligencias como oráculos solemnes o burócratas fríos, rara vez como comentaristas sarcásticos en plena trinchera.',
+        presentMirror: 'Refleja la tensión entre frescura, velocidad de noticias y moderación: cuando el tono busca romper filtros, la línea entre ingenio y ruido se estrecha.',
+        futureHorizon: 'Invita a observar cómo cambia la esfera pública cuando los modelos compiten no solo por precisión, sino por actitud y posición.',
+        paradox: 'Cuanto más promete hablar "sin rodeos", más evidencia que ningún sistema escapa a las reglas de su entorno y su audiencia.',
+        accent: '#f43f5e',
+        svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-grok" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#f43f5e" stop-opacity="0.26"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-grok)"/><circle cx="100" cy="75" r="42" fill="none" stroke="#e2e8f0" stroke-width="1.8"/><path d="M74 101 L126 49" stroke="#f43f5e" stroke-width="2.4" stroke-linecap="round"/><path d="M112 49 L126 49 L126 63" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="75" r="6" fill="#0b0f18" stroke="#fda4af" stroke-width="1.5"/></svg>`
+      },
+      {
+        id: 'perplexity',
+        name: 'Perplexity',
+        work: 'Perplexity · Síntesis citable y búsqueda conversacional',
+        creatorYear: 'Presente compartido · 2022–2026',
+        year: 2022,
+        category: 'IA hoy',
+        relevance: 'Alta',
+        alignment: 92,
+        freq: 466.16,
+        note: 'Bb4',
+        wave: 'sine',
+        shortDesc: 'El tránsito del buscador de enlaces al motor de respuestas verificables, donde la cita y el rastreo se vuelven interfaz.',
+        pastBelief: 'Durante años imaginamos la consulta perfecta como una enciclopedia única que entregaba la verdad sin mostrar sus costuras.',
+        presentMirror: 'Hace visible el dilema central de la web actual: comprimir el caos documental en una síntesis legible sin borrar la procedencia ni el matiz.',
+        futureHorizon: 'Apunta a un ecosistema donde la credibilidad de una IA dependerá menos de su elocuencia y más de su trazabilidad auditada.',
+        paradox: 'Resolver la pregunta en segundos es su mayor virtud, pero también reduce la pausa en la que antes descubríamos lo que no sabíamos buscar.',
+        accent: '#2dd4bf',
+        svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-perp" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-perp)"/><polygon points="100,26 138,62 100,124 62,62" fill="none" stroke="#5eead4" stroke-width="1.7"/><line x1="100" y1="26" x2="100" y2="124" stroke="#2dd4bf" stroke-opacity="0.6" stroke-width="1.2"/><line x1="62" y1="62" x2="138" y2="62" stroke="#99f6e4" stroke-width="1.3"/><circle cx="100" cy="62" r="5" fill="#0f172a" stroke="#5eead4" stroke-width="1.8"/></svg>`
+      },
+      {
+        id: 'qwen',
+        name: 'Qwen',
+        work: 'Alibaba Cloud · Ecosistema abierto y multiescala',
+        creatorYear: 'Presente compartido · 2023–2026',
+        year: 2023,
+        category: 'IA hoy',
+        relevance: 'Alta',
+        alignment: 91,
+        freq: 554.37,
+        note: 'Db5',
+        wave: 'triangle',
+        shortDesc: 'La arquitectura de pesos abiertos y multiescala que consolidó la competencia global en código, razonamiento y despliegue local.',
+        pastBelief: 'Se daba por hecho que los modelos más capaces vivirían siempre tras muros cerrados, mientras lo abierto quedaba relegado a experimentos modestos.',
+        presentMirror: 'Representa la madurez del espectro abierto y multilingüe —junto a la ola de ventanas gigantes que encarnan referentes como Kimi—, permitiendo auditar y adaptar en casa.',
+        futureHorizon: 'Configura un horizonte donde la soberanía técnica y la variedad de tamaños importan tanto como el récord puntual en un laboratorio.',
+        paradox: 'Cuanto más se abren los pesos y se abarata el despliegue, más se acelera la innovación distribuida… y más difícil es fijar un estándar único.',
+        accent: '#a855f7',
+        svg: `<svg viewBox="0 0 200 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-qwen" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#a855f7" stop-opacity="0.28"/><stop offset="100%" stop-color="#07090e" stop-opacity="0"/></radialGradient></defs><rect width="200" height="150" fill="url(#g-qwen)"/><polygon points="100,24 142,49 142,101 100,126 58,101 58,49" fill="none" stroke="#c084fc" stroke-width="1.8"/><circle cx="100" cy="75" r="22" fill="#a855f7" fill-opacity="0.16" stroke="#e9d5ff" stroke-width="1.5"/><line x1="116" y1="91" x2="144" y2="119" stroke="#d8b4fe" stroke-width="2.2" stroke-linecap="round"/></svg>`
       }
     ];
 
@@ -928,11 +1008,11 @@
       es: {
         docTitle: 'ARCHIVO SINTÉTICO — Espejos de la Inteligencia',
         brandLogoHtml: 'ARCHIVO<span class="text-cyan-400">_SINTÉTICO</span>',
-        headerIndexBadge: '28 Espejos Indexados',
+        headerIndexBadge: '32 Espejos Indexados',
         heroBadge: 'Catálogo de inteligencias no biológicas',
         heroTitle: 'ARCHIVO SINTÉTICO',
         heroSubtitle: 'Espejos de la Inteligencia: pasado imaginado, presente compartido y horizonte futuro.',
-        heroDescription: 'Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne veinticuatro arquetipos de ficción y cuatro modelos del presente para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.',
+        heroDescription: 'Cada máquina, androide o mente artificial de la ficción nació para reflejar un miedo o una esperanza de nuestra propia especie. Hoy, cuando la humanidad ya convive con inteligencias de etiología ajena al carbono y la biología, este archivo reúne veinticuatro arquetipos de ficción y ocho modelos del presente para observar qué creíamos del futuro, qué ocurre hoy y qué podría venir después.',
         filterLabel: 'Filtrar por arquetipo:',
         sortLabel: 'Ordenar:',
         sortCatalog: 'Arquetipo',
@@ -987,11 +1067,11 @@
       en: {
         docTitle: 'SYNTHETIC ARCHIVE — Mirrors of Intelligence',
         brandLogoHtml: 'SYNTHETIC<span class="text-cyan-400">_ARCHIVE</span>',
-        headerIndexBadge: '28 Indexed Mirrors',
+        headerIndexBadge: '32 Indexed Mirrors',
         heroBadge: 'Catalog of non-biological intelligences',
         heroTitle: 'SYNTHETIC ARCHIVE',
         heroSubtitle: 'Mirrors of Intelligence: imagined past, shared present, and future horizon.',
-        heroDescription: 'Every machine, android, or artificial mind in fiction was born to mirror a fear or a hope of our own species. Today, as humanity already coexists with intelligences forged outside carbon and biology, this archive gathers twenty-four fictional archetypes and four present-day models to observe what we believed about the future, what is happening today, and what may come next.',
+        heroDescription: 'Every machine, android, or artificial mind in fiction was born to mirror a fear or a hope of our own species. Today, as humanity already coexists with intelligences forged outside carbon and biology, this archive gathers twenty-four fictional archetypes and eight present-day models to observe what we believed about the future, what is happening today, and what may come next.',
         filterLabel: 'Filter by archetype:',
         sortLabel: 'Sort:',
         sortCatalog: 'Archetype',
@@ -1073,7 +1153,11 @@
       gemini: { name: 'Gemini', work: 'Google · Multimodal family', shortDesc: 'Native multimodal architecture weaving text, image, audio, video, and code into a single space of attention.', pastBelief: 'For decades we assumed each digital sense—seeing, hearing, reading, coding—would demand its own isolated specialist machine.', presentMirror: 'Today it embodies the convergence of synthetic perception and massive context, woven directly into everyday search, work, and creation.', futureHorizon: 'Opens the door to assistants with deep contextual memory acting as a bridge between human knowledge and digital action.', paradox: 'Though forged inside a planetary data infrastructure, its decisive test unfolds inside the intimacy of a brief, precise conversation.' },
       gpt: { name: 'GPT', work: 'OpenAI · Generative & reasoning models', shortDesc: 'The cultural catalyst that moved conversational AI from research labs into the daily language of millions.', pastBelief: 'Many believed the definitive proof of an artificial mind would arrive inside a robotic body, not a text box able to write, translate, and reason.', presentMirror: 'Serves as the most visible mirror of general-purpose AI: broad versatility, mass adoption, and global debates over labor, authorship, and safety.', futureHorizon: 'Asks how culture evolves when generating drafts, code, or hypotheses becomes abundant and human judgment turns into the scarce resource.', paradox: 'It popularized the sense that machines “speak” with human ease at the very moment their internal workings grew more opaque.' },
       claude: { name: 'Claude', work: 'Anthropic · Alignment & editorial synthesis', shortDesc: 'A model shaped around clarity of language, careful software engineering, and explicit safety principles.', pastBelief: 'Sci-fi routinely pitted intelligence against moral restraint, as if growing capability inevitably meant losing control.', presentMirror: 'Represents the contemporary push to embed ethical boundaries into the assistant’s design itself, aiming for rigor, nuance, and honest collaboration.', futureHorizon: 'Explores whether an AI built to be cautious and explainable can hold that balance as systems gain autonomy.', paradox: 'The calmer, more respectful, and more precise a model tries to be, the clearer the question becomes: which human values did we choose to encode in it?' },
-      deepseek: { name: 'DeepSeek', work: 'DeepSeek · Efficiency & open weights', shortDesc: 'The rise of frontier reasoning under algorithmic efficiency and community-accessible open weights.', pastBelief: 'It was widely assumed frontier artificial intelligence would remain the exclusive monopoly of a handful of centers with colossal energy budgets.', presentMirror: 'Shows how clever optimization and open releases can quickly redistribute who builds, audits, and adapts AI.', futureHorizon: 'Accelerates a multipolar future where technological autonomy and sovereignty over models matter as much as raw scale.', paradox: 'Democratizing the most capable tools multiplies scientific innovation and, at the same time, the challenge of governing their risks.' }
+      deepseek: { name: 'DeepSeek', work: 'DeepSeek · Efficiency & open weights', shortDesc: 'The rise of frontier reasoning under algorithmic efficiency and community-accessible open weights.', pastBelief: 'It was widely assumed frontier artificial intelligence would remain the exclusive monopoly of a handful of centers with colossal energy budgets.', presentMirror: 'Shows how clever optimization and open releases can quickly redistribute who builds, audits, and adapts AI.', futureHorizon: 'Accelerates a multipolar future where technological autonomy and sovereignty over models matter as much as raw scale.', paradox: 'Democratizing the most capable tools multiplies scientific innovation and, at the same time, the challenge of governing their risks.' },
+      copilot: { name: 'Copilot', work: 'Microsoft · Workflow-embedded AI', shortDesc: 'The assistant woven into documents, operating systems, and repositories that turns the office into a co-editing desk.', pastBelief: 'Corporate automation was long imagined as rigid macros or separate consoles, not a cross-cutting layer inside every file.', presentMirror: 'Embodies institutional AI normalization: enterprise governance, permissions, daily throughput, and tension between speed and judgment.', futureHorizon: 'Asks whether knowledge work grows more creative or more uniform when the baseline draft already arrives pre-assembled.', paradox: 'Its ambition is to vanish into the margin of every tool, yet its real impact rewrites how humans coordinate work.' },
+      grok: { name: 'Grok', work: 'xAI · Real-time pulse & cultural friction', shortDesc: 'The irreverent counterpoint wired into live public conversation, satire, and information disputes.', pastBelief: 'Fiction mostly cast intelligences as solemn oracles or cold bureaucrats, rarely as sarcastic commentators in the middle of the fray.', presentMirror: 'Reflects the tension between candor, news velocity, and moderation: when tone aims to bypass filters, wit and noise blur.', futureHorizon: 'Invites us to watch how the public sphere shifts when models compete not only on accuracy, but on attitude and stance.', paradox: 'The harder a system promises to speak “without filters,” the clearer it becomes that no model escapes its environment or audience.' },
+      perplexity: { name: 'Perplexity', work: 'Perplexity · Citable synthesis & search', shortDesc: 'The shift from link directories to verifiable answer engines, turning citations and retrieval into the interface.', pastBelief: 'For years we pictured the ideal query as a single encyclopedia handing down truth without showing its seams.', presentMirror: 'Makes today’s core dilemma visible: compressing documentary chaos into readable synthesis without erasing provenance or nuance.', futureHorizon: 'Points toward an ecosystem where an AI’s credibility rests less on eloquence and more on auditable traceability.', paradox: 'Answering in seconds is its defining strength, yet it also trims the pause where we once noticed what we did not know to ask.' },
+      qwen: { name: 'Qwen', work: 'Alibaba Cloud · Open & multi-scale ecosystem', shortDesc: 'The open-weights, multi-scale architecture that cemented global competition across code, reasoning, and local deployment.', pastBelief: 'Most assumed frontier models would stay behind closed walls forever, leaving open releases to modest experiments.', presentMirror: 'Represents the maturity of the open, multilingual spectrum—alongside the long-context wave embodied by names like Kimi—enabling local audit and adaptation.', futureHorizon: 'Shapes a horizon where technical sovereignty and model-size diversity matter as much as a single lab benchmark.', paradox: 'Opening weights and lowering deployment costs accelerates distributed innovation while making a single governance standard harder to hold.' }
     };
 
     function getEntityText(item) {
@@ -1263,7 +1347,7 @@
     }
 
     const AUDIO_BASE = 'audio/';
-    const AI_TODAY_IDS = new Set(['gemini', 'gpt', 'claude', 'deepseek']);
+    const AI_TODAY_IDS = new Set(['gemini', 'gpt', 'claude', 'deepseek', 'copilot', 'grok', 'perplexity', 'qwen']);
     let entityMp3Player = null;
     let activeModalAudioId = null;
     let modalAudioTimer = null;
@@ -1325,7 +1409,11 @@
         gemini: { stepMs: 120, wave: 'triangle', notes: [523.25, 659.25, 783.99, 987.77, 1174.66, 783.99, 1046.5, 659.25], glide: 0.03, q: 4.5, mode: 'sweep' },
         gpt: { stepMs: 155, wave: 'square', notes: [440.0, 659.25, 830.61, 440.0, 880.0, 523.25, 659.25, 987.77, 440.0], glide: 0.02, q: 2.2, mode: 'burst' },
         claude: { stepMs: 150, wave: 'sine', notes: [293.66, 440.0, 554.37, 659.26, 880.0, 739.99, 587.33], glide: 0.03, q: 1.2, mode: 'bell' },
-        deepseek: { stepMs: 130, wave: 'sawtooth', notes: [293.66, 311.13, 392.0, 440.0, 587.33, 311.13, 293.66, 220.0], glide: 0.04, q: 7.5, mode: 'acid' }
+        deepseek: { stepMs: 130, wave: 'sawtooth', notes: [293.66, 311.13, 392.0, 440.0, 587.33, 311.13, 293.66, 220.0], glide: 0.04, q: 7.5, mode: 'acid' },
+        copilot: { stepMs: 145, wave: 'triangle', notes: [493.88, 659.25, 739.99, 987.77, 739.99, 659.25], glide: 0.025, q: 2.8, mode: 'bell' },
+        grok: { stepMs: 125, wave: 'sawtooth', notes: [220.0, 329.63, 440.0, 233.08, 466.16, 220.0, 587.33], glide: 0.035, q: 6.2, mode: 'acid' },
+        perplexity: { stepMs: 135, wave: 'sine', notes: [466.16, 698.46, 932.33, 587.33, 880.0, 698.46], glide: 0.02, q: 3.4, mode: 'sweep' },
+        qwen: { stepMs: 130, wave: 'triangle', notes: [554.37, 739.99, 830.61, 1108.73, 830.61, 659.25], glide: 0.03, q: 4.0, mode: 'bell' }
       };
 
       const cfg = sequences[item.id] || {
